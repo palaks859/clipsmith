@@ -25,7 +25,7 @@ def test_critic_catches_hallucination_and_revises(tmp_path: Path) -> None:
         duration_sec=30.0,
         sentence_start_idx=0,
         sentence_end_idx=1,
-        text="Neural networks learn weights using gradient descent. Each layer transforms features.",
+        text="Neural networks learn weights via gradient descent. Each layer transforms features.",
     )
     scored = ScoredClip(
         candidate=cand,

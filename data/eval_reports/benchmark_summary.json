@@ -1,0 +1,47 @@
+{
+  "sources_count": 15,
+  "policies": [
+    {
+      "mode": "local-only",
+      "sources_evaluated": 14,
+      "total_candidates": 204,
+      "total_stage1_calls": 204,
+      "total_stage2_calls": 0,
+      "total_prompt_tokens": 75704,
+      "total_completion_tokens": 7956,
+      "mean_latency_ms": 1.46,
+      "total_cost_usd": 0.0,
+      "mean_top1_score": 3.729,
+      "top3_overlap_vs_cloud": 1.0
+    },
+    {
+      "mode": "cloud-only",
+      "sources_evaluated": 14,
+      "total_candidates": 204,
+      "total_stage1_calls": 0,
+      "total_stage2_calls": 204,
+      "total_prompt_tokens": 75704,
+      "total_completion_tokens": 7956,
+      "mean_latency_ms": 1.46,
+      "total_cost_usd": 0.0,
+      "mean_top1_score": 3.929,
+      "top3_overlap_vs_cloud": 1.0
+    },
+    {
+      "mode": "hybrid",
+      "sources_evaluated": 14,
+      "total_candidates": 204,
+      "total_stage1_calls": 204,
+      "total_stage2_calls": 68,
+      "total_prompt_tokens": 101297,
+      "total_completion_tokens": 10608,
+      "mean_latency_ms": 1.94,
+      "total_cost_usd": 0.0,
+      "mean_top1_score": 3.929,
+      "top3_overlap_vs_cloud": 1.0
+    }
+  ],
+  "cost_savings_hybrid_vs_cloud_pct": 0.0,
+  "latency_reduction_hybrid_vs_cloud_pct": -32.88,
+  "grounding_verified_rate_pct": 100.0
+}

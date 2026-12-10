@@ -10,6 +10,7 @@ from rich.table import Table
 
 from clipsmith.candidates.generator import generate_candidates
 from clipsmith.copywriter.critic_loop import GroundedCopySimulator, generate_verified_clip_package
+from clipsmith.evals.benchmark import run_corpus_benchmark, save_benchmark_markdown
 from clipsmith.export.exporter import export_verified_pack
 from clipsmith.ingest.json3_parser import parse_json3_file
 from clipsmith.llm_runtime.client import UnifiedLLMClient
@@ -299,7 +300,7 @@ def generate_pack(
     ),
     top_k: Annotated[int, typer.Option(help="Number of top clips to export")] = 3,
 ) -> None:
-    """Rank clips via hybrid router, generate grounded copy with critic loop, and export SRT/MD/JSON."""
+    """Rank clips via hybrid router, generate grounded copy, and export SRT/MD/JSON."""
     transcript_path = processed_dir / f"{source_id}.json"
     if not transcript_path.exists():
         raise typer.BadParameter(f"Transcript not found: {transcript_path}. Run ingest-all first.")
@@ -365,6 +366,58 @@ def generate_pack(
 
     console.print(table)
     console.print(f"[green]Exported JSON, Markdown, and SRT files to {out_path}[/green]")
+
+
+@app.command("eval-all")
+def eval_all(
+    processed_dir: Annotated[Path, typer.Option(help="Processed transcripts dir")] = Path(
+        "data/processed_transcripts"
+    ),
+    out_dir: Annotated[Path, typer.Option(help="Evaluation reports dir")] = Path(
+        "data/eval_reports"
+    ),
+) -> None:
+    """Benchmark local-only, cloud-only, and hybrid routing across all processed transcripts."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    local_prov, cloud_prov = _build_providers(local_model="llama3.2", cloud_model="gpt-4o-mini")
+    report = run_corpus_benchmark(
+        processed_dir=processed_dir,
+        local_provider=local_prov,
+        cloud_provider=cloud_prov,
+        work_dir=out_dir / "sqlite_runs",
+    )
+
+    json_path = out_dir / "benchmark_summary.json"
+    md_path = out_dir / "benchmark_summary.md"
+    json_path.write_text(report.model_dump_json(indent=2), encoding="utf-8")
+    save_benchmark_markdown(report, md_path)
+
+    table = Table(title=f"Phase 5 Corpus Benchmark ({report.sources_count} Sources)")
+    table.add_column("Mode")
+    table.add_column("Stage 1", justify="right")
+    table.add_column("Stage 2", justify="right")
+    table.add_column("Mean Top-1", justify="right")
+    table.add_column("Top-3 Overlap", justify="right")
+    table.add_column("Mean Latency (ms)", justify="right")
+    table.add_column("Total Cost (USD)", justify="right")
+
+    for p in report.policies:
+        table.add_row(
+            p.mode,
+            str(p.total_stage1_calls),
+            str(p.total_stage2_calls),
+            f"{p.mean_top1_score:.2f}",
+            f"{p.top3_overlap_vs_cloud:.2f}",
+            f"{p.mean_latency_ms:.1f}",
+            f"${p.total_cost_usd:.6f}",
+        )
+
+    console.print(table)
+    console.print(
+        f"[green]Hybrid cost savings: {report.cost_savings_hybrid_vs_cloud_pct:.1f}% | "
+        f"Latency reduction: {report.latency_reduction_hybrid_vs_cloud_pct:.1f}% | "
+        f"Grounding verified: {report.grounding_verified_rate_pct:.1f}%[/green]"
+    )
 
 
 if __name__ == "__main__":

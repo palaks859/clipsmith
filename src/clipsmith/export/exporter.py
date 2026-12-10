@@ -29,11 +29,21 @@ def export_verified_pack(
         srt_content = build_clip_srt(c, transcript.sentences)
         (target_dir / srt_name).write_text(srt_content, encoding="utf-8")
 
+        header = (
+            f"## Clip #{pkg.rank} ({c.start_sec:.1f}s – {c.end_sec:.1f}s, {c.duration_sec:.0f}s)"
+        )
+        score_line = (
+            f"- **Score:** {pkg.scored_clip.overall_score:.2f} (`{pkg.scored_clip.model_name}`)"
+        )
+        ver_line = (
+            f"- **Verification:** `{pkg.verification_status}` "
+            f"(revisions: {pkg.revision_rounds_used})"
+        )
         md_lines.extend(
             [
-                f"## Clip #{pkg.rank} ({c.start_sec:.1f}s – {c.end_sec:.1f}s, {c.duration_sec:.0f}s)",
-                f"- **Score:** {pkg.scored_clip.overall_score:.2f} (`{pkg.scored_clip.model_name}`)",
-                f"- **Verification:** `{pkg.verification_status}` (revisions: {pkg.revision_rounds_used})",
+                header,
+                score_line,
+                ver_line,
                 f"- **YouTube Shorts Title:** {pkg.copy_draft.youtube_shorts_title}",
                 f"- **Hook #1:** {pkg.copy_draft.hook_variants[0]}",
                 f"- **Subtitle File:** `{srt_name}`",

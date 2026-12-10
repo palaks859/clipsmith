@@ -75,8 +75,9 @@ class GroundedCopySimulator:
             )
             clip_text = t_match.group(1).strip() if t_match else user_prompt
             sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clip_text) if s.strip()]
-            q1 = sents[0] if sents else clip_text[:90]
-            q2 = sents[1] if len(sents) > 1 else q1
+            long_sents = [s for s in sents if len(s) >= 15]
+            q1 = (long_sents[0] if long_sents else clip_text)[:450]
+            q2 = (long_sents[1] if len(long_sents) > 1 else q1)[:450]
 
             hallucination = ""
             if (
