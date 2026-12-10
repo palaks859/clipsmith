@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 from typing import Annotated
 
@@ -9,6 +10,16 @@ from rich.table import Table
 
 from clipsmith.candidates.generator import generate_candidates
 from clipsmith.ingest.json3_parser import parse_json3_file
+from clipsmith.llm_runtime.client import UnifiedLLMClient
+from clipsmith.llm_runtime.models import ModelPricing
+from clipsmith.llm_runtime.providers import (
+    LLMProvider,
+    OllamaProvider,
+    OpenAICompatibleCloudProvider,
+    SimulatedProvider,
+)
+from clipsmith.llm_runtime.storage import TelemetryStore
+from clipsmith.routing.hybrid_router import HybridClipRouter, RoutingPolicy
 from clipsmith.schemas.clip import ScoredClip
 from clipsmith.schemas.transcript import NormalizedTranscript
 from clipsmith.scoring.baseline_scorer import (
@@ -174,6 +185,104 @@ def baseline(
 
     console.print(table)
     console.print(f"[green]Saved baseline report to {report_path}[/green]")
+
+
+def _build_providers(local_model: str, cloud_model: str) -> tuple[LLMProvider, LLMProvider]:
+    local_prov: LLMProvider
+    try:
+        probe = httpx.post(
+            "http://localhost:11434/api/chat",
+            json={
+                "model": local_model,
+                "stream": False,
+                "messages": [{"role": "user", "content": "ping"}],
+                "options": {"num_predict": 1},
+            },
+            timeout=4.0,
+        )
+        if probe.status_code == 200:
+            local_prov = OllamaProvider(model_name=local_model)
+        else:
+            raise RuntimeError("Ollama returned non-200")
+    except Exception:
+        local_prov = SimulatedProvider(
+            provider_name="ollama_sim",
+            model_name=local_model,
+            pricing=ModelPricing(input_per_1m_usd=0.0, output_per_1m_usd=0.0),
+            simulated_latency_ms=14.0,
+        )
+
+    if os.getenv("CLIPSMITH_CLOUD_API_KEY"):
+        cloud_prov: LLMProvider = OpenAICompatibleCloudProvider(model_name=cloud_model)
+    else:
+        cloud_prov = SimulatedProvider(
+            provider_name="cloud_sim",
+            model_name=cloud_model,
+            pricing=ModelPricing(input_per_1m_usd=0.15, output_per_1m_usd=0.60),
+            simulated_latency_ms=165.0,
+            quality_boost=1,
+        )
+    return local_prov, cloud_prov
+
+
+@app.command("route-compare")
+def route_compare(
+    source_id: Annotated[str, typer.Option(help="Source ID (e.g., src_08)")] = "src_08",
+    processed_dir: Annotated[Path, typer.Option(help="Processed transcripts dir")] = Path(
+        "data/processed_transcripts"
+    ),
+    out_dir: Annotated[Path, typer.Option(help="Router reports dir")] = Path("data/router_reports"),
+    max_candidates: Annotated[int, typer.Option(help="Max candidates to evaluate")] = 20,
+) -> None:
+    """Compare local-only, cloud-only, and two-stage hybrid routing with SQLite cost tracking."""
+    transcript_path = processed_dir / f"{source_id}.json"
+    if not transcript_path.exists():
+        raise typer.BadParameter(f"Transcript not found: {transcript_path}. Run ingest-all first.")
+
+    transcript = NormalizedTranscript.model_validate_json(
+        transcript_path.read_text(encoding="utf-8")
+    )
+    candidates = generate_candidates(transcript)[:max_candidates]
+    local_prov, cloud_prov = _build_providers(local_model="llama3.2", cloud_model="gpt-4o-mini")
+
+    table = Table(title=f"Phase 3 Routing Comparison — {source_id} ({len(candidates)} candidates)")
+    table.add_column("Mode")
+    table.add_column("Stage 1 Calls", justify="right")
+    table.add_column("Stage 2 Calls", justify="right")
+    table.add_column("Tokens (P/C)", justify="right")
+    table.add_column("Latency (ms)", justify="right")
+    table.add_column("Cost (USD)", justify="right")
+    table.add_column("Top Score", justify="right")
+
+    summaries: dict[str, object] = {}
+    for mode in ("local-only", "cloud-only", "hybrid"):
+        store = TelemetryStore(db_path=Path(f"data/clipsmith_{mode.replace('-', '_')}.db"))
+        client = UnifiedLLMClient(store=store, use_cache=True)
+        router = HybridClipRouter(
+            local_provider=local_prov,
+            cloud_provider=cloud_prov,
+            client=client,
+            policy=RoutingPolicy(mode=mode, stage1_keep_ratio=0.30, max_run_budget_usd=0.25),
+        )
+        metrics = router.rank_candidates(candidates)
+        summaries[mode] = metrics.model_dump()
+        top_score = metrics.top_clips[0].overall_score if metrics.top_clips else 0.0
+        table.add_row(
+            mode,
+            str(metrics.stage1_calls),
+            str(metrics.stage2_calls),
+            f"{metrics.prompt_tokens}/{metrics.completion_tokens}",
+            f"{metrics.total_latency_ms:.1f}",
+            f"${metrics.total_cost_usd:.6f}",
+            f"{top_score:.2f}",
+        )
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    report_path = out_dir / f"{source_id}_routing.json"
+    report_path.write_text(json.dumps(summaries, indent=2), encoding="utf-8")
+
+    console.print(table)
+    console.print(f"[green]Saved routing report to {report_path}[/green]")
 
 
 if __name__ == "__main__":
