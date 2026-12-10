@@ -10,6 +10,7 @@ data/raw_transcripts/*.mp3
 data/raw_transcripts/*.wav
 data/raw_transcripts/*.m4a
 data/raw_transcripts/*.webm
+data/processed_transcripts/*.json
 data/exports/
 *.db
 *.sqlite
