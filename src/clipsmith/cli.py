@@ -378,6 +378,9 @@ def eval_all(
     ),
 ) -> None:
     """Benchmark local-only, cloud-only, and hybrid routing across all processed transcripts."""
+    import shutil
+
+    shutil.rmtree(out_dir / "sqlite_runs", ignore_errors=True)
     out_dir.mkdir(parents=True, exist_ok=True)
     local_prov, cloud_prov = _build_providers(local_model="llama3.2", cloud_model="gpt-4o-mini")
     report = run_corpus_benchmark(
