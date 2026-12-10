@@ -9,6 +9,8 @@ from rich.console import Console
 from rich.table import Table
 
 from clipsmith.candidates.generator import generate_candidates
+from clipsmith.copywriter.critic_loop import GroundedCopySimulator, generate_verified_clip_package
+from clipsmith.export.exporter import export_verified_pack
 from clipsmith.ingest.json3_parser import parse_json3_file
 from clipsmith.llm_runtime.client import UnifiedLLMClient
 from clipsmith.llm_runtime.models import ModelPricing
@@ -21,6 +23,7 @@ from clipsmith.llm_runtime.providers import (
 from clipsmith.llm_runtime.storage import TelemetryStore
 from clipsmith.routing.hybrid_router import HybridClipRouter, RoutingPolicy
 from clipsmith.schemas.clip import ScoredClip
+from clipsmith.schemas.copy_pack import VerifiedClipPackage
 from clipsmith.schemas.transcript import NormalizedTranscript
 from clipsmith.scoring.baseline_scorer import (
     HeuristicFallbackCompleter,
@@ -283,6 +286,85 @@ def route_compare(
 
     console.print(table)
     console.print(f"[green]Saved routing report to {report_path}[/green]")
+
+
+@app.command("generate-pack")
+def generate_pack(
+    source_id: Annotated[str, typer.Option(help="Source ID (e.g., src_08)")] = "src_08",
+    processed_dir: Annotated[Path, typer.Option(help="Processed transcripts dir")] = Path(
+        "data/processed_transcripts"
+    ),
+    export_dir: Annotated[Path, typer.Option(help="Exports output directory")] = Path(
+        "data/exports"
+    ),
+    top_k: Annotated[int, typer.Option(help="Number of top clips to export")] = 3,
+) -> None:
+    """Rank clips via hybrid router, generate grounded copy with critic loop, and export SRT/MD/JSON."""
+    transcript_path = processed_dir / f"{source_id}.json"
+    if not transcript_path.exists():
+        raise typer.BadParameter(f"Transcript not found: {transcript_path}. Run ingest-all first.")
+
+    transcript = NormalizedTranscript.model_validate_json(
+        transcript_path.read_text(encoding="utf-8")
+    )
+    candidates = generate_candidates(transcript)[:20]
+    local_prov, cloud_prov = _build_providers(local_model="llama3.2", cloud_model="gpt-4o-mini")
+    store = TelemetryStore(db_path=Path("data/clipsmith.db"))
+    client = UnifiedLLMClient(store=store, use_cache=True)
+
+    router = HybridClipRouter(
+        local_provider=local_prov,
+        cloud_provider=cloud_prov,
+        client=client,
+        policy=RoutingPolicy(mode="hybrid", stage1_keep_ratio=0.30, max_run_budget_usd=0.25),
+    )
+    metrics = router.rank_candidates(candidates)
+    selected = metrics.top_clips[:top_k]
+
+    writer_prov: LLMProvider = (
+        cloud_prov if os.getenv("CLIPSMITH_CLOUD_API_KEY") else GroundedCopySimulator()
+    )
+    critic_prov: LLMProvider = (
+        cloud_prov if os.getenv("CLIPSMITH_CLOUD_API_KEY") else GroundedCopySimulator()
+    )
+
+    packages: list[VerifiedClipPackage] = []
+    for idx, scored in enumerate(selected, start=1):
+        packages.append(
+            generate_verified_clip_package(
+                rank=idx,
+                scored_clip=scored,
+                writer_provider=writer_prov,
+                critic_provider=critic_prov,
+                client=client,
+                run_id=metrics.run_id,
+                max_revisions=2,
+            )
+        )
+
+    out_path = export_verified_pack(transcript, packages, out_root=export_dir)
+
+    table = Table(title=f"Phase 4 Verified Clip Export Pack — {source_id}")
+    table.add_column("Rank", justify="right")
+    table.add_column("Window (s)")
+    table.add_column("Score", justify="right")
+    table.add_column("Status")
+    table.add_column("Revisions", justify="right")
+    table.add_column("Shorts Title")
+
+    for pkg in packages:
+        c = pkg.scored_clip.candidate
+        table.add_row(
+            str(pkg.rank),
+            f"{c.start_sec:.1f}–{c.end_sec:.1f}",
+            f"{pkg.scored_clip.overall_score:.2f}",
+            pkg.verification_status,
+            str(pkg.revision_rounds_used),
+            pkg.copy_draft.youtube_shorts_title[:55],
+        )
+
+    console.print(table)
+    console.print(f"[green]Exported JSON, Markdown, and SRT files to {out_path}[/green]")
 
 
 if __name__ == "__main__":

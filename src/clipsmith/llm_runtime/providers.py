@@ -125,7 +125,7 @@ class OpenAICompatibleCloudProvider:
 
 
 class SimulatedProvider:
-    """Deterministic local/cloud simulator with realistic token & cost accounting for offline runs."""
+    """Deterministic local/cloud simulator with realistic token and cost accounting."""
 
     def __init__(
         self,
