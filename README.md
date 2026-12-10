@@ -18,7 +18,7 @@
 | `cloud-only` | 0 | 204 | 3.93 / 5.00 | 1.00 | - |
 | `hybrid` (Stage 1 30% gate) | 204 | 68 | 3.93 / 5.00 | 1.00 | **100.0%** |
 
-Routing only the top 30% of local-screened candidates to Stage 2 cuts cloud reranking calls by **66.7%** (68 vs. 204 calls) while preserving **3.93 / 5.00** mean top-1 clip quality and **100.0%** grounding verification across exported packages.
+Routing only the top 30% of local-screened candidates to Stage 2 cuts cloud reranking calls by **66.7%** (68 vs. 204 calls), reduces total API cost by **66.3%** ($0.005430 vs. $0.016129), and lowers mean latency by **58.2%** (1005.4 ms vs. 2404.3 ms) while preserving **3.93 / 5.00** mean top-1 clip quality and **100.0%** grounding verification across exported packages.
 
 ## Quickstart (Windows PowerShell)
 
