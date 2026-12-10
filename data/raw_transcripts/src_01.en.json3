@@ -1,0 +1,817 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  } ],
+  "wpWinPositions": [ {
+  
+  } ],
+  "events": [ {
+    "tStartMs": 80,
+    "dDurationMs": 4000,
+    "segs": [ {
+      "utf8": "tim welcome back to computer files slightly \ndifferent circumstances we were doing  "
+    } ]
+  }, {
+    "tStartMs": 4080,
+    "dDurationMs": 4400,
+    "segs": [ {
+      "utf8": "mega fave numbers in the last one right \nthat's right yes i was talking about  "
+    } ]
+  }, {
+    "tStartMs": 8480,
+    "dDurationMs": 5120,
+    "segs": [ {
+      "utf8": "my favorite number um which many people \nwere disappointed i didn't know by heart  "
+    } ]
+  }, {
+    "tStartMs": 13600,
+    "dDurationMs": 6960,
+    "segs": [ {
+      "utf8": "um but it is still my favorite topic to talk \nabout big numbers um in the video i mentioned  "
+    } ]
+  }, {
+    "tStartMs": 20560,
+    "dDurationMs": 4800,
+    "segs": [ {
+      "utf8": "uh prime numbers in particular and the big \nnumber i selected for that video was a prime  "
+    } ]
+  }, {
+    "tStartMs": 25360,
+    "dDurationMs": 4480,
+    "segs": [ {
+      "utf8": "number and i said i'll come back and talk \nabout how they relate to computer science"
+    } ]
+  }, {
+    "tStartMs": 32640,
+    "dDurationMs": 3520,
+    "segs": [ {
+      "utf8": "prime numbers in computer science \nare interesting for various reasons  "
+    } ]
+  }, {
+    "tStartMs": 37840,
+    "dDurationMs": 6000,
+    "segs": [ {
+      "utf8": "one of them is it's not always easy to find \nwhether something is a prime number or not  "
+    } ]
+  }, {
+    "tStartMs": 44400,
+    "dDurationMs": 5680,
+    "segs": [ {
+      "utf8": "and if i give you a number not like 91 can you \ninstantly tell whether it's a prime number or not  "
+    } ]
+  }, {
+    "tStartMs": 50800,
+    "dDurationMs": 7520,
+    "segs": [ {
+      "utf8": "um then again if i tell you that 7 times 13 is 91 \nyou can quite quickly verify that that's right and  "
+    } ]
+  }, {
+    "tStartMs": 58960,
+    "dDurationMs": 7360,
+    "segs": [ {
+      "utf8": "therefore 91 is not a prime number um so there's \nvarious shortcuts that people found to quickly be  "
+    } ]
+  }, {
+    "tStartMs": 66320,
+    "dDurationMs": 6880,
+    "segs": [ {
+      "utf8": "able to determine whether something is a prime \nnumber but no one has found a shortcut to be  "
+    } ]
+  }, {
+    "tStartMs": 73200,
+    "dDurationMs": 7600,
+    "segs": [ {
+      "utf8": "able to find the actual prime factors so telling \nthat 91 is not a prime number is fairly easy for  "
+    } ]
+  }, {
+    "tStartMs": 80800,
+    "dDurationMs": 7200,
+    "segs": [ {
+      "utf8": "a computer to do finding the number 7 and 13 is \nrelatively difficult of course i say relatively  "
+    } ]
+  }, {
+    "tStartMs": 88000,
+    "dDurationMs": 6240,
+    "segs": [ {
+      "utf8": "here because for a computer it's peanuts to \nfind seven and thirteen um so that makes it  "
+    } ]
+  }, {
+    "tStartMs": 94240,
+    "dDurationMs": 6000,
+    "segs": [ {
+      "utf8": "interesting for computer science um but what \nmakes it even more interesting is its application"
+    } ]
+  }, {
+    "tStartMs": 102320,
+    "dDurationMs": 6560,
+    "segs": [ {
+      "utf8": "its application is mostly in cryptography \nif i want to communicate in secret with you  "
+    } ]
+  }, {
+    "tStartMs": 109680,
+    "dDurationMs": 5520,
+    "segs": [ {
+      "utf8": "then i want to be able to do that so one example \nof where prime numbers are used in cryptography  "
+    } ]
+  }, {
+    "tStartMs": 115840,
+    "dDurationMs": 4240,
+    "segs": [ {
+      "utf8": "is the diffie-hellman key \nexchange which is something that  "
+    } ]
+  }, {
+    "tStartMs": 120080,
+    "dDurationMs": 5600,
+    "segs": [ {
+      "utf8": "mike pound was spoke about about three years \nago on this channel a very interesting video  "
+    } ]
+  }, {
+    "tStartMs": 125680,
+    "dDurationMs": 7520,
+    "segs": [ {
+      "utf8": "watch it but another important application that \nuses prime numbers is rsa which stands for revest  "
+    } ]
+  }, {
+    "tStartMs": 133760,
+    "dDurationMs": 6560,
+    "segs": [ {
+      "utf8": "shamir edelman the three developers of the \nalgorithm and it's heavily based on prime  "
+    } ]
+  }, {
+    "tStartMs": 140320,
+    "dDurationMs": 5040,
+    "segs": [ {
+      "utf8": "numbers we see rsa everywhere don't we it's \nconnecting to the internet we are almost always  "
+    } ]
+  }, {
+    "tStartMs": 145360,
+    "dDurationMs": 4800,
+    "segs": [ {
+      "utf8": "using rsa at some point is that would i be right \nin saying that exactly right yes thank you um  "
+    } ]
+  }, {
+    "tStartMs": 151040,
+    "dDurationMs": 6240,
+    "segs": [ {
+      "utf8": "so public key cryptography is the general class \nthat rsa is in there was a video about this  "
+    } ]
+  }, {
+    "tStartMs": 157280,
+    "dDurationMs": 5600,
+    "segs": [ {
+      "utf8": "a long time ago by robert miles and he explains \nwhat public key crypto is but one of the most  "
+    } ]
+  }, {
+    "tStartMs": 162880,
+    "dDurationMs": 7760,
+    "segs": [ {
+      "utf8": "important modern applications i would say crucial \nto the internet is the fact that https is built on  "
+    } ]
+  }, {
+    "tStartMs": 170640,
+    "dDurationMs": 5680,
+    "segs": [ {
+      "utf8": "top of this kind of technology now there are \ntwo main flavors to implement it there's rsa  "
+    } ]
+  }, {
+    "tStartMs": 176320,
+    "dDurationMs": 5920,
+    "segs": [ {
+      "utf8": "which is the older more established algorithm \nand there's elliptic curve cryptography again a  "
+    } ]
+  }, {
+    "tStartMs": 182240,
+    "dDurationMs": 6160,
+    "segs": [ {
+      "utf8": "topic of a different video and those are basically \nthe two competing algorithms and of the two rsas  "
+    } ]
+  }, {
+    "tStartMs": 188400,
+    "dDurationMs": 6960,
+    "segs": [ {
+      "utf8": "based on prime numbers which is why i'm talking \nabout those today in fact i would like to give a  "
+    } ]
+  }, {
+    "tStartMs": 195360,
+    "dDurationMs": 7600,
+    "segs": [ {
+      "utf8": "quick demonstration of how rsa is used by going \nto our university's website so the browser i'm  "
+    } ]
+  }, {
+    "tStartMs": 202960,
+    "dDurationMs": 5200,
+    "segs": [ {
+      "utf8": "using is firefox but all browsers will have \nthis functionality what you can see is this  "
+    } ]
+  }, {
+    "tStartMs": 208160,
+    "dDurationMs": 5440,
+    "segs": [ {
+      "utf8": "little padlock in the top left next to the \naddress which means that your connection is  "
+    } ]
+  }, {
+    "tStartMs": 213600,
+    "dDurationMs": 5840,
+    "segs": [ {
+      "utf8": "secure now you can actually investigate how the \nconnection is set up by clicking on the padlock  "
+    } ]
+  }, {
+    "tStartMs": 220000,
+    "dDurationMs": 5520,
+    "segs": [ {
+      "utf8": "clicking on the right buttons and then here's a \nbutton that says more information and then there's  "
+    } ]
+  }, {
+    "tStartMs": 225520,
+    "dDurationMs": 4880,
+    "segs": [ {
+      "utf8": "the option to view the certificate which is what \nwe're going to do now and here we see information  "
+    } ]
+  }, {
+    "tStartMs": 230400,
+    "dDurationMs": 4480,
+    "segs": [ {
+      "utf8": "about these certificates and the relevant \ninformation that i want to talk about is right  "
+    } ]
+  }, {
+    "tStartMs": 234880,
+    "dDurationMs": 6320,
+    "segs": [ {
+      "utf8": "here public key info and so it says the algorithm \nis rsa which is the algorithm i want to talk about  "
+    } ]
+  }, {
+    "tStartMs": 241760,
+    "dDurationMs": 8080,
+    "segs": [ {
+      "utf8": "it says something about the key size being 2048 \nbits then it says exponent which is roughly 65 000  "
+    } ]
+  }, {
+    "tStartMs": 250400,
+    "dDurationMs": 5040,
+    "segs": [ {
+      "utf8": "and then there is this number which is the modulus \nwhich is a massive number it's cut off here  "
+    } ]
+  }, {
+    "tStartMs": 256000,
+    "dDurationMs": 6480,
+    "segs": [ {
+      "utf8": "in hexadecimal and if we translate this to \na decimal number the number we end up with  "
+    } ]
+  }, {
+    "tStartMs": 263040,
+    "dDurationMs": 7440,
+    "segs": [ {
+      "utf8": "is this number so what you end up with is this \n600 digit decimal number it's a massive number  "
+    } ]
+  }, {
+    "tStartMs": 270480,
+    "dDurationMs": 6000,
+    "segs": [ {
+      "utf8": "and it's not a prime number actually but it is \nthe product of two very very large prime numbers  "
+    } ]
+  }, {
+    "tStartMs": 276480,
+    "dDurationMs": 7440,
+    "segs": [ {
+      "utf8": "and two 300 digit prime numbers now the idea is \nthat nobody knows what these two prime numbers are  "
+    } ]
+  }, {
+    "tStartMs": 283920,
+    "dDurationMs": 5040,
+    "segs": [ {
+      "utf8": "if you can figure out what these two big \n300 digit prime numbers are that make up  "
+    } ]
+  }, {
+    "tStartMs": 288960,
+    "dDurationMs": 7280,
+    "segs": [ {
+      "utf8": "this larger number i will offer you a fully funded \nphd and a guaranteed spot in the newspapers and  "
+    } ]
+  }, {
+    "tStartMs": 296880,
+    "dDurationMs": 6960,
+    "segs": [ {
+      "utf8": "perhaps even a big prize here and there and on \ntop of that you get to hack the nottingham website  "
+    } ]
+  }, {
+    "tStartMs": 303840,
+    "dDurationMs": 7360,
+    "segs": [ {
+      "utf8": "but how come then this idea that it's difficult \nto find prime factors actually lays the foundation  "
+    } ]
+  }, {
+    "tStartMs": 311200,
+    "dDurationMs": 4960,
+    "segs": [ {
+      "utf8": "for a cryptographic protocol in order to explain \nhow it works we need to talk about a slightly  "
+    } ]
+  }, {
+    "tStartMs": 316160,
+    "dDurationMs": 5120,
+    "segs": [ {
+      "utf8": "different topic first it's called modular \narithmetic now it sounds complicated but it's  "
+    } ]
+  }, {
+    "tStartMs": 321280,
+    "dDurationMs": 6720,
+    "segs": [ {
+      "utf8": "actually very easy in fact we do it every day if \nwe're using an analog clock because a clock every  "
+    } ]
+  }, {
+    "tStartMs": 328000,
+    "dDurationMs": 6320,
+    "segs": [ {
+      "utf8": "12 hours it goes back to its original position \nso if i ask you what is 15 hours on the clock  "
+    } ]
+  }, {
+    "tStartMs": 334320,
+    "dDurationMs": 6400,
+    "segs": [ {
+      "utf8": "you will know it's three hours because it's the \nremainder after division by 12. we do it often for  "
+    } ]
+  }, {
+    "tStartMs": 340720,
+    "dDurationMs": 6240,
+    "segs": [ {
+      "utf8": "24 hour to 12 hour clock conversions but you can \neven do things like minus one hour which would be  "
+    } ]
+  }, {
+    "tStartMs": 346960,
+    "dDurationMs": 6720,
+    "segs": [ {
+      "utf8": "11 on the clock or 25 hours which would be one \non the clock now the clock we are going to be  "
+    } ]
+  }, {
+    "tStartMs": 353680,
+    "dDurationMs": 6320,
+    "segs": [ {
+      "utf8": "talking about is not a 12 hour clock but a 91 \nhour clock because 91 is the product of the two  "
+    } ]
+  }, {
+    "tStartMs": 360000,
+    "dDurationMs": 5840,
+    "segs": [ {
+      "utf8": "prime numbers we're interested in the magic \nthat actually happens is that if you think  "
+    } ]
+  }, {
+    "tStartMs": 366400,
+    "dDurationMs": 10000,
+    "segs": [ {
+      "utf8": "of a magic number between 0 and 90 then i can \ninstruct you to take that number and raise it  "
+    } ]
+  }, {
+    "tStartMs": 376400,
+    "dDurationMs": 8080,
+    "segs": [ {
+      "utf8": "to the fifth power so can you think of any number \nshould we go for let's go for number 18. okay 18.  "
+    } ]
+  }, {
+    "tStartMs": 384480,
+    "dDurationMs": 6000,
+    "segs": [ {
+      "utf8": "so what i instruct you to do is to take the \nnumber 18 raise it to the fifth power but do  "
+    } ]
+  }, {
+    "tStartMs": 390480,
+    "dDurationMs": 8560,
+    "segs": [ {
+      "utf8": "that on a 91 hour clock so this is like 18 times \n80 five times and then so it will always be a  "
+    } ]
+  }, {
+    "tStartMs": 399040,
+    "dDurationMs": 6480,
+    "segs": [ {
+      "utf8": "number between 0 and 90. for a human this is a bit \ncomplicated i don't expect you to know the answer  "
+    } ]
+  }, {
+    "tStartMs": 405520,
+    "dDurationMs": 5760,
+    "segs": [ {
+      "utf8": "but the answer will be 44 which is you know it's \na normal number between 0 and 19. and then what i  "
+    } ]
+  }, {
+    "tStartMs": 411280,
+    "dDurationMs": 9200,
+    "segs": [ {
+      "utf8": "do is i take that number 44 and i raise it to the \n29th power so i multiply it with itself 29 times  "
+    } ]
+  }, {
+    "tStartMs": 421200,
+    "dDurationMs": 6960,
+    "segs": [ {
+      "utf8": "on the clock and the number i end up with is \n18. so i know in normal arithmetic you have this  "
+    } ]
+  }, {
+    "tStartMs": 428160,
+    "dDurationMs": 3920,
+    "segs": [ {
+      "utf8": "idea of inverse operations is that a bit like \nthat have we got back to the start doing that  "
+    } ]
+  }, {
+    "tStartMs": 432800,
+    "dDurationMs": 8560,
+    "segs": [ {
+      "utf8": "yes that's exactly right so 29 is a magical number \nthat we found that will reverse you're doing the  "
+    } ]
+  }, {
+    "tStartMs": 441360,
+    "dDurationMs": 5120,
+    "segs": [ {
+      "utf8": "power to the s taking the number to the power five \nso whenever you take a number to the power of five  "
+    } ]
+  }, {
+    "tStartMs": 447200,
+    "dDurationMs": 6320,
+    "segs": [ {
+      "utf8": "if i take that result to the power 29 the result i \nend up with is the original and it will always be  "
+    } ]
+  }, {
+    "tStartMs": 453520,
+    "dDurationMs": 5920,
+    "segs": [ {
+      "utf8": "the case on a 91 hour clock so that's something \nspecial about 91 hour clocks and i know they're  "
+    } ]
+  }, {
+    "tStartMs": 459440,
+    "dDurationMs": 6880,
+    "segs": [ {
+      "utf8": "different numbers for different clocks that's \nright so it's a special property of 5 and 29 and  "
+    } ]
+  }, {
+    "tStartMs": 466960,
+    "dDurationMs": 5280,
+    "segs": [ {
+      "utf8": "if you can figure out that the number in question \nis number 29 you can read the secret messages  "
+    } ]
+  }, {
+    "tStartMs": 473120,
+    "dDurationMs": 8480,
+    "segs": [ {
+      "utf8": "so it is important that no one knows the number \n29. um so let's there's three questions we can  "
+    } ]
+  }, {
+    "tStartMs": 481600,
+    "dDurationMs": 6080,
+    "segs": [ {
+      "utf8": "ask ourselves when when we see this equation the \nfirst one is where did the magic number 29 come  "
+    } ]
+  }, {
+    "tStartMs": 487680,
+    "dDurationMs": 8720,
+    "segs": [ {
+      "utf8": "from how do we get that the second one is how \ndoes the computation work why does it reverse  "
+    } ]
+  }, {
+    "tStartMs": 496400,
+    "dDurationMs": 6320,
+    "segs": [ {
+      "utf8": "the operation and number three is is this secure \nwhy is this secure let's answer question one  "
+    } ]
+  }, {
+    "tStartMs": 503360,
+    "dDurationMs": 5600,
+    "segs": [ {
+      "utf8": "so question one is where does the magic number 29 \ncome from now to see where it comes from we need  "
+    } ]
+  }, {
+    "tStartMs": 508960,
+    "dDurationMs": 5840,
+    "segs": [ {
+      "utf8": "to construct a different clock so we had a 91 hour \nclock which was constructed by multiplying the two  "
+    } ]
+  }, {
+    "tStartMs": 514800,
+    "dDurationMs": 8880,
+    "segs": [ {
+      "utf8": "prime numbers 7 and 13. we're going to construct \nthe different clock by taking the number before  "
+    } ]
+  }, {
+    "tStartMs": 523680,
+    "dDurationMs": 7360,
+    "segs": [ {
+      "utf8": "the prime number so 6 because it's 7 minus \n1 and 12 because it's 13 minus 1. multiply  "
+    } ]
+  }, {
+    "tStartMs": 531040,
+    "dDurationMs": 7520,
+    "segs": [ {
+      "utf8": "them to get 72. so we're going to work now in \na 72 hour clock and then we're going to pick a  "
+    } ]
+  }, {
+    "tStartMs": 539360,
+    "dDurationMs": 6880,
+    "segs": [ {
+      "utf8": "prime number which does not divide 72 so we're \nnot allowed to pick two of three because they  "
+    } ]
+  }, {
+    "tStartMs": 546240,
+    "dDurationMs": 8160,
+    "segs": [ {
+      "utf8": "divide 72 but 5 is allowed so let's say we pick \nthe number 5 that is our encryption value e  "
+    } ]
+  }, {
+    "tStartMs": 556080,
+    "dDurationMs": 5040,
+    "segs": [ {
+      "utf8": "and that is the 5 that we saw before we took 18 \nto the power 5. so that's an arbitrarily chosen  "
+    } ]
+  }, {
+    "tStartMs": 561120,
+    "dDurationMs": 6560,
+    "segs": [ {
+      "utf8": "number to some extent but the number 29 is not \narbitrarily chosen because what we want to do is  "
+    } ]
+  }, {
+    "tStartMs": 567680,
+    "dDurationMs": 10800,
+    "segs": [ {
+      "utf8": "we want to valid find a value d such that e in our \ncase 5 times d is equal to 1 on our 72-hour clock  "
+    } ]
+  }, {
+    "tStartMs": 579920,
+    "dDurationMs": 6240,
+    "segs": [ {
+      "utf8": "now finding that by computer is very easy it \nuses an algorithm called the extended euclidean  "
+    } ]
+  }, {
+    "tStartMs": 586160,
+    "dDurationMs": 6480,
+    "segs": [ {
+      "utf8": "algorithm i'm going to give you the answer because \nwe know what the answer is going to be it's 29 a  "
+    } ]
+  }, {
+    "tStartMs": 592640,
+    "dDurationMs": 8720,
+    "segs": [ {
+      "utf8": "computer can find it quickly and indeed if we \nmultiply 5 times 29 what we get is 145 which is  "
+    } ]
+  }, {
+    "tStartMs": 601360,
+    "dDurationMs": 11280,
+    "segs": [ {
+      "utf8": "one more than 144 and 144 is a multiple of 72 in \nother words 5 times 29 is indeed equal to 1 on a  "
+    } ]
+  }, {
+    "tStartMs": 612640,
+    "dDurationMs": 6720,
+    "segs": [ {
+      "utf8": "72 hour clock and this is where that magic value \n29 that we used before comes from so that brings  "
+    } ]
+  }, {
+    "tStartMs": 619360,
+    "dDurationMs": 8640,
+    "segs": [ {
+      "utf8": "us then to the second question how does it work \nwe came up with this magic value 29 and and it  "
+    } ]
+  }, {
+    "tStartMs": 629120,
+    "dDurationMs": 13200,
+    "segs": [ {
+      "utf8": "it has a property that five times 29 is equal to \n1 on our 72 hour clock right um so what this means  "
+    } ]
+  }, {
+    "tStartMs": 642320,
+    "dDurationMs": 7680,
+    "segs": [ {
+      "utf8": "is that if we subtract 1 from 5 times 29 \nwhat we end up with is a multiple of 72.  "
+    } ]
+  }, {
+    "tStartMs": 650000,
+    "dDurationMs": 7840,
+    "segs": [ {
+      "utf8": "now let me just tell you what e times d is without \nany clocks it's 145. so on a 72 hour clock okay  "
+    } ]
+  }, {
+    "tStartMs": 657840,
+    "dDurationMs": 6320,
+    "segs": [ {
+      "utf8": "we go once around we go second time around and \nthen we have one hour more okay works perfectly  "
+    } ]
+  }, {
+    "tStartMs": 664160,
+    "dDurationMs": 7920,
+    "segs": [ {
+      "utf8": "so if we subtract one we end up with the \nnumber 144 so 5 times 29 minus 1 is a multiple  "
+    } ]
+  }, {
+    "tStartMs": 672080,
+    "dDurationMs": 6080,
+    "segs": [ {
+      "utf8": "of 72 but that also means it's a multiple \nof this number six which is seven minus one  "
+    } ]
+  }, {
+    "tStartMs": 678720,
+    "dDurationMs": 10720,
+    "segs": [ {
+      "utf8": "and it's a multiple of uh 12 which is 13 \nminus one so eb minus 1 is a multiple of both  "
+    } ]
+  }, {
+    "tStartMs": 691200,
+    "dDurationMs": 6480,
+    "segs": [ {
+      "utf8": "our left prime number minus 1 and our right prime \nnumber minus 1 7 and 13 respectively now because  "
+    } ]
+  }, {
+    "tStartMs": 697680,
+    "dDurationMs": 7280,
+    "segs": [ {
+      "utf8": "it is a multiple uh of both of those numbers for \neach of them individually we can apply a theorem  "
+    } ]
+  }, {
+    "tStartMs": 704960,
+    "dDurationMs": 6640,
+    "segs": [ {
+      "utf8": "known as fermat's little theorem fermat was a \nfamous mathematician living hundreds of years ago  "
+    } ]
+  }, {
+    "tStartMs": 711600,
+    "dDurationMs": 5520,
+    "segs": [ {
+      "utf8": "never having heard of cryptography of course yet \nhis results are very useful today so using that  "
+    } ]
+  }, {
+    "tStartMs": 717120,
+    "dDurationMs": 8480,
+    "segs": [ {
+      "utf8": "we can actually deduce that this value m to the \npower e d minus one simplifies to one on our clock  "
+    } ]
+  }, {
+    "tStartMs": 726640,
+    "dDurationMs": 5120,
+    "segs": [ {
+      "utf8": "now because we have this minus one we have \none little m left over so what we end up  "
+    } ]
+  }, {
+    "tStartMs": 731760,
+    "dDurationMs": 9120,
+    "segs": [ {
+      "utf8": "with is one times m which is m uh which is how \nit cancels out in the end okay so that's quite  "
+    } ]
+  }, {
+    "tStartMs": 741520,
+    "dDurationMs": 7600,
+    "segs": [ {
+      "utf8": "difficult to to follow i would say but it's \nquite elegant like things that are not clear  "
+    } ]
+  }, {
+    "tStartMs": 749120,
+    "dDurationMs": 5920,
+    "segs": [ {
+      "utf8": "somehow fit together as puzzle pieces and they all \ncancel out and what we end up with is exactly our  "
+    } ]
+  }, {
+    "tStartMs": 755040,
+    "dDurationMs": 5920,
+    "segs": [ {
+      "utf8": "original value now there's one remaining question \nis it secure so we know that it works we know why  "
+    } ]
+  }, {
+    "tStartMs": 760960,
+    "dDurationMs": 6720,
+    "segs": [ {
+      "utf8": "our magic numbers are chosen the way they are but \nthe question is is is it secure so how come that  "
+    } ]
+  }, {
+    "tStartMs": 767680,
+    "dDurationMs": 6960,
+    "segs": [ {
+      "utf8": "i as in this case the university of nottingham am \nable to deduce this value d but strangers cannot  "
+    } ]
+  }, {
+    "tStartMs": 776000,
+    "dDurationMs": 5280,
+    "segs": [ {
+      "utf8": "now if we look at the way in which the magic \nnumbers were chosen remember that we found  "
+    } ]
+  }, {
+    "tStartMs": 781280,
+    "dDurationMs": 5200,
+    "segs": [ {
+      "utf8": "the number 72 by taking one prime number seven \nsubtracting one and the other part number thirteen  "
+    } ]
+  }, {
+    "tStartMs": 786480,
+    "dDurationMs": 6560,
+    "segs": [ {
+      "utf8": "subtracting one and multiplying them how will you \ndo that if you don't know the prime factors of 91  "
+    } ]
+  }, {
+    "tStartMs": 794400,
+    "dDurationMs": 8240,
+    "segs": [ {
+      "utf8": "so you cannot find number 72 simply because \nyou don't know the prime factors of 91 and we  "
+    } ]
+  }, {
+    "tStartMs": 802640,
+    "dDurationMs": 5280,
+    "segs": [ {
+      "utf8": "established the very beginning that finding prime \nfactors was a difficult problem but computing a  "
+    } ]
+  }, {
+    "tStartMs": 807920,
+    "dDurationMs": 4880,
+    "segs": [ {
+      "utf8": "number which consists of two prime factors is an \neasy problem so the university of nottingham came  "
+    } ]
+  }, {
+    "tStartMs": 812800,
+    "dDurationMs": 5920,
+    "segs": [ {
+      "utf8": "up with two 300 digit prime numbers multiplied \nthem which was relatively easy found the numbers e  "
+    } ]
+  }, {
+    "tStartMs": 818720,
+    "dDurationMs": 4720,
+    "segs": [ {
+      "utf8": "and d the magic numbers and then forgot about the \nprime numbers because they are no longer relevant  "
+    } ]
+  }, {
+    "tStartMs": 824560,
+    "dDurationMs": 7440,
+    "segs": [ {
+      "utf8": "and then it's secure because only people that \nhave the numbers p and q will be able to deduce  "
+    } ]
+  }, {
+    "tStartMs": 832000,
+    "dDurationMs": 6560,
+    "segs": [ {
+      "utf8": "the secret magic numbers and nobody else can know \nthe magic numbers if i go to the site will i see  "
+    } ]
+  }, {
+    "tStartMs": 838560,
+    "dDurationMs": 5120,
+    "segs": [ {
+      "utf8": "those same magic numbers do you see what i mean \nso you will see two of the three magic numbers  "
+    } ]
+  }, {
+    "tStartMs": 843680,
+    "dDurationMs": 6160,
+    "segs": [ {
+      "utf8": "which is the product p times q but you won't \nknow what the original values p and q were  "
+    } ]
+  }, {
+    "tStartMs": 850880,
+    "dDurationMs": 6160,
+    "segs": [ {
+      "utf8": "you will see the number e which in our little \nproblem was in number five but you will not see  "
+    } ]
+  }, {
+    "tStartMs": 857040,
+    "dDurationMs": 3440,
+    "segs": [ {
+      "utf8": "the other magic value which in \nour example was the number 29  "
+    } ]
+  }, {
+    "tStartMs": 862080,
+    "dDurationMs": 6400,
+    "segs": [ {
+      "utf8": "so the number e is usually a small number and \nthe number d is usually quite a large number  "
+    } ]
+  }, {
+    "tStartMs": 868480,
+    "dDurationMs": 6960,
+    "segs": [ {
+      "utf8": "so that's why we found for nottingham that the \nnumber e was 65 500 something but the number  "
+    } ]
+  }, {
+    "tStartMs": 875440,
+    "dDurationMs": 5840,
+    "segs": [ {
+      "utf8": "d which is a secret number could really be \nany number that is roughly 300 digits long  "
+    } ]
+  }, {
+    "tStartMs": 882320,
+    "dDurationMs": 3600,
+    "segs": [ {
+      "utf8": "we have no idea which number it is you're \nnot going to be able to search them all  "
+    } ]
+  }, {
+    "tStartMs": 887440,
+    "dDurationMs": 5760,
+    "segs": [ {
+      "utf8": "quite quickly 2 to the 16 operations 65 000 \noperations even on a laptop not going to take  "
+    } ]
+  }, {
+    "tStartMs": 893200,
+    "dDurationMs": 7440,
+    "segs": [ {
+      "utf8": "very long so i go through and i find all the \npossible x's that means that any device which is  "
+    } ]
+  }, {
+    "tStartMs": 900640,
+    "dDurationMs": 5200,
+    "segs": [ {
+      "utf8": "keeping track of time in that way will get really \nconfused and we basically get the millennium"
+    } ]
+  }, {
+    "tStartMs": 905840,
+    "dDurationMs": 781,
+    "segs": [ {
+      "utf8": "[MANUAL PUBLISH]"
+    } ]
+  } ]
+}

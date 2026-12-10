@@ -1,0 +1,787 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  } ],
+  "wpWinPositions": [ {
+  
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 4500,
+    "segs": [ {
+      "utf8": "People expect computers to be \nentirely accurate and precise with numbers."
+    } ]
+  }, {
+    "tStartMs": 4600,
+    "dDurationMs": 2720,
+    "segs": [ {
+      "utf8": "You know, you grow up with calculators.\nYou expect that if you type in:"
+    } ]
+  }, {
+    "tStartMs": 7320,
+    "dDurationMs": 4560,
+    "segs": [ {
+      "utf8": "\"0.1 + 0.2\", you expect it to come out to \"0.3\"."
+    } ]
+  }, {
+    "tStartMs": 12000,
+    "dDurationMs": 3440,
+    "segs": [ {
+      "utf8": "And sooner or later \nevery programmer, as they're learning,"
+    } ]
+  }, {
+    "tStartMs": 15440,
+    "dDurationMs": 3860,
+    "segs": [ {
+      "utf8": "tries something like that. \nAnd they type it into a programming language."
+    } ]
+  }, {
+    "tStartMs": 19460,
+    "dDurationMs": 5200,
+    "segs": [ {
+      "utf8": "Something like \"0.1 + 0.2\",\nand they will hit Enter,"
+    } ]
+  }, {
+    "tStartMs": 24660,
+    "dDurationMs": 5740,
+    "segs": [ {
+      "utf8": "and what the computer will give them\nis something like \"0.300000000...1\"."
+    } ]
+  }, {
+    "tStartMs": 30400,
+    "dDurationMs": 4240,
+    "segs": [ {
+      "utf8": "And at that point, they will have started \nto learn about floating point numbers,"
+    } ]
+  }, {
+    "tStartMs": 34640,
+    "dDurationMs": 2620,
+    "segs": [ {
+      "utf8": "and they will be starting to tear their hair out."
+    } ]
+  }, {
+    "tStartMs": 39480,
+    "dDurationMs": 3480,
+    "segs": [ {
+      "utf8": "Floating point numbers are \nessentially scientific notation."
+    } ]
+  }, {
+    "tStartMs": 43120,
+    "dDurationMs": 4460,
+    "segs": [ {
+      "utf8": "For the uninitiated, let's say\nyou're an astrophysicist,"
+    } ]
+  }, {
+    "tStartMs": 47620,
+    "dDurationMs": 2060,
+    "segs": [ {
+      "utf8": "and you have the speed of light,"
+    } ]
+  }, {
+    "tStartMs": 49680,
+    "dDurationMs": 4200,
+    "segs": [ {
+      "utf8": "which is this enormous number with eight 0s after it."
+    } ]
+  }, {
+    "tStartMs": 54040,
+    "dDurationMs": 2320,
+    "segs": [ {
+      "utf8": "And you want to multiply it by a tiny distance."
+    } ]
+  }, {
+    "tStartMs": 56540,
+    "dDurationMs": 2740,
+    "segs": [ {
+      "utf8": "It doesn't really matter what we're measuring here, \nit's just a big number and a small number."
+    } ]
+  }, {
+    "tStartMs": 59440,
+    "dDurationMs": 4720,
+    "segs": [ {
+      "utf8": "Let's say, 0.00000015."
+    } ]
+  }, {
+    "tStartMs": 64160,
+    "dDurationMs": 4480,
+    "segs": [ {
+      "utf8": "Let's say you want to multiply these two together.\n(I may have made this a bit deliberately easy.)"
+    } ]
+  }, {
+    "tStartMs": 68640,
+    "dDurationMs": 3500,
+    "segs": [ {
+      "utf8": "You could try and do some \nreally complicated maths and work it all out,"
+    } ]
+  }, {
+    "tStartMs": 72140,
+    "dDurationMs": 3000,
+    "segs": [ {
+      "utf8": "but you don't need to.\nBecause in scientific notation,"
+    } ]
+  }, {
+    "tStartMs": 75320,
+    "dDurationMs": 3700,
+    "segs": [ {
+      "utf8": "this is 3 times 10 to the 8,"
+    } ]
+  }, {
+    "tStartMs": 79360,
+    "dDurationMs": 4420,
+    "segs": [ {
+      "utf8": "and this one is 1.5 times 10 to the -7."
+    } ]
+  }, {
+    "tStartMs": 83780,
+    "dDurationMs": 3580,
+    "segs": [ {
+      "utf8": "So you don't need to do anything particularly complicated to multiply these two together."
+    } ]
+  }, {
+    "tStartMs": 87420,
+    "dDurationMs": 4360,
+    "segs": [ {
+      "utf8": "All you have to do is multiply these,\nwhich is 4.5,"
+    } ]
+  }, {
+    "tStartMs": 91920,
+    "dDurationMs": 3800,
+    "segs": [ {
+      "utf8": "and then add these exponents together here."
+    } ]
+  }, {
+    "tStartMs": 95880,
+    "dDurationMs": 4580,
+    "segs": [ {
+      "utf8": "So, 8 add -7, eight minus seven \nmeans that's 1."
+    } ]
+  }, {
+    "tStartMs": 100460,
+    "dDurationMs": 5880,
+    "segs": [ {
+      "utf8": "So we'll have 4.5 times 10 to the 1, \nor 4.5 times 10, or 45."
+    } ]
+  }, {
+    "tStartMs": 106500,
+    "dDurationMs": 4920,
+    "segs": [ {
+      "utf8": "Brilliant. That's much easier than \ntrying to actually handle large numbers."
+    } ]
+  }, {
+    "tStartMs": 111580,
+    "dDurationMs": 3380,
+    "segs": [ {
+      "utf8": "And it also brings us to \nthe concept of significant figures."
+    } ]
+  }, {
+    "tStartMs": 114980,
+    "dDurationMs": 3480,
+    "segs": [ {
+      "utf8": "Because the speed of light isn't\nexactly 3 times 10 to the 8."
+    } ]
+  }, {
+    "tStartMs": 118460,
+    "dDurationMs": 5560,
+    "segs": [ {
+      "utf8": "It's 2.997[something], and there's \na lot of digits on the end of there"
+    } ]
+  }, {
+    "tStartMs": 124160,
+    "dDurationMs": 2920,
+    "segs": [ {
+      "utf8": "which don't really matter \nfor everyday calculations."
+    } ]
+  }, {
+    "tStartMs": 127140,
+    "dDurationMs": 3020,
+    "segs": [ {
+      "utf8": "We round it up. We say it's 3 times 10 to the 8."
+    } ]
+  }, {
+    "tStartMs": 130300,
+    "dDurationMs": 5340,
+    "segs": [ {
+      "utf8": "Or maybe, for being precise, \nwe say it's 2.997 times 10 to the 8,"
+    } ]
+  }, {
+    "tStartMs": 135640,
+    "dDurationMs": 2760,
+    "segs": [ {
+      "utf8": "but we don't really worry \nabout the numbers beyond that."
+    } ]
+  }, {
+    "tStartMs": 138400,
+    "dDurationMs": 3540,
+    "segs": [ {
+      "utf8": "Hold that thought. \nSo, we'll come back to significant digits later."
+    } ]
+  }, {
+    "tStartMs": 141940,
+    "dDurationMs": 3720,
+    "segs": [ {
+      "utf8": "The two main advantages to floating point \nare speed and efficiency."
+    } ]
+  }, {
+    "tStartMs": 145660,
+    "dDurationMs": 3100,
+    "segs": [ {
+      "utf8": "Speed, because floating point \nhas been built over many, many years."
+    } ]
+  }, {
+    "tStartMs": 148760,
+    "dDurationMs": 3700,
+    "segs": [ {
+      "utf8": "It is now lightning fast \nfor computers to deal with."
+    } ]
+  }, {
+    "tStartMs": 152540,
+    "dDurationMs": 3080,
+    "segs": [ {
+      "utf8": "And efficiency, because \nit can deal with really big numbers --"
+    } ]
+  }, {
+    "tStartMs": 155620,
+    "dDurationMs": 2820,
+    "segs": [ {
+      "utf8": "massive numbers, \"size of the universe\" numbers --"
+    } ]
+  }, {
+    "tStartMs": 158440,
+    "dDurationMs": 3160,
+    "segs": [ {
+      "utf8": "and really small numbers -- \n\"size of an atom\" numbers --"
+    } ]
+  }, {
+    "tStartMs": 161740,
+    "dDurationMs": 2360,
+    "segs": [ {
+      "utf8": "without needing enormous amounts of space."
+    } ]
+  }, {
+    "tStartMs": 164100,
+    "dDurationMs": 4200,
+    "segs": [ {
+      "utf8": "If you had a format that needed \nto include the size of the universe"
+    } ]
+  }, {
+    "tStartMs": 168300,
+    "dDurationMs": 6220,
+    "segs": [ {
+      "utf8": "and the size of an atom, you'd need \nso many zeroes stored on both ends"
+    } ]
+  }, {
+    "tStartMs": 174520,
+    "dDurationMs": 3800,
+    "segs": [ {
+      "utf8": "or you'd need something particularly \ncomplicated for a computer to work out"
+    } ]
+  }, {
+    "tStartMs": 178360,
+    "dDurationMs": 4940,
+    "segs": [ {
+      "utf8": "that it would either be really inefficient, \nstoring one number as a megabyte,"
+    } ]
+  }, {
+    "tStartMs": 183300,
+    "dDurationMs": 3880,
+    "segs": [ {
+      "utf8": "or you would need something that would be\nreally fiddly for a computer"
+    } ]
+  }, {
+    "tStartMs": 187180,
+    "dDurationMs": 3580,
+    "segs": [ {
+      "utf8": "to work out as it tries to place \nall the zeroes and the numbers everywhere."
+    } ]
+  }, {
+    "tStartMs": 190760,
+    "dDurationMs": 2980,
+    "segs": [ {
+      "utf8": "Let's talk about base 10. \nLet's talk about us - people."
+    } ]
+  }, {
+    "tStartMs": 193740,
+    "dDurationMs": 3400,
+    "segs": [ {
+      "utf8": "(Let's talk about the lights being on \nall of a sudden. That's weird.)"
+    } ]
+  }, {
+    "tStartMs": 197300,
+    "dDurationMs": 4600,
+    "segs": [ {
+      "utf8": "In base 10, in our normal human numbers,"
+    } ]
+  }, {
+    "tStartMs": 201900,
+    "dDurationMs": 2180,
+    "segs": [ {
+      "utf8": "so you know ten digits - base 10,"
+    } ]
+  }, {
+    "tStartMs": 204080,
+    "dDurationMs": 3700,
+    "segs": [ {
+      "utf8": "we have hundreds, tens, and units.\nYou learn that in primary school."
+    } ]
+  }, {
+    "tStartMs": 207780,
+    "dDurationMs": 5520,
+    "segs": [ {
+      "utf8": "And over here, you have tenths, \nhundredths, and thousandths."
+    } ]
+  }, {
+    "tStartMs": 213300,
+    "dDurationMs": 5860,
+    "segs": [ {
+      "utf8": "So if you want to say \"one tenth\" in decimal,\nyou say \"0.1\","
+    } ]
+  }, {
+    "tStartMs": 219180,
+    "dDurationMs": 2220,
+    "segs": [ {
+      "utf8": "and that's normal, and that's natural."
+    } ]
+  }, {
+    "tStartMs": 221400,
+    "dDurationMs": 3620,
+    "segs": [ {
+      "utf8": "Base 2, on the other hand, binary..., computers..., they don't do that."
+    } ]
+  }, {
+    "tStartMs": 225020,
+    "dDurationMs": 3440,
+    "segs": [ {
+      "utf8": "Because what they see are fours, twos, and ones."
+    } ]
+  }, {
+    "tStartMs": 228500,
+    "dDurationMs": 4420,
+    "segs": [ {
+      "utf8": "And then over here: halves, quarters, eighths and sixteenths."
+    } ]
+  }, {
+    "tStartMs": 232920,
+    "dDurationMs": 1980,
+    "segs": [ {
+      "utf8": "There's no 0.1 in there."
+    } ]
+  }, {
+    "tStartMs": 235100,
+    "dDurationMs": 9460,
+    "segs": [ {
+      "utf8": "In fact, 0.1 in binary is \"0.00011\", \nand that \"0011\" is recurring."
+    } ]
+  }, {
+    "tStartMs": 244680,
+    "dDurationMs": 6580,
+    "segs": [ {
+      "utf8": "It's actually 0.00011001100110011... \nall the way to infinity."
+    } ]
+  }, {
+    "tStartMs": 251260,
+    "dDurationMs": 4060,
+    "segs": [ {
+      "utf8": "Which is interesting, \nbecause 32-bit computers,"
+    } ]
+  }, {
+    "tStartMs": 255320,
+    "dDurationMs": 2440,
+    "segs": [ {
+      "utf8": "the ones we generally use,\n(we've moved a bit on now)"
+    } ]
+  }, {
+    "tStartMs": 257760,
+    "dDurationMs": 5180,
+    "segs": [ {
+      "utf8": "32-bit computers only store 23 significant digits."
+    } ]
+  }, {
+    "tStartMs": 263200,
+    "dDurationMs": 2060,
+    "segs": [ {
+      "utf8": "They also store where the decimal point is."
+    } ]
+  }, {
+    "tStartMs": 265380,
+    "dDurationMs": 4920,
+    "segs": [ {
+      "utf8": "They basically do scientific notation in base 2.\nThat's what floating point is."
+    } ]
+  }, {
+    "tStartMs": 270300,
+    "dDurationMs": 3880,
+    "segs": [ {
+      "utf8": "So they say, \"All right, so we've got \nthis long binary number,"
+    } ]
+  }, {
+    "tStartMs": 274180,
+    "dDurationMs": 4040,
+    "segs": [ {
+      "utf8": "times 2 to the something.\""
+    } ]
+  }, {
+    "tStartMs": 278220,
+    "dDurationMs": 2760,
+    "segs": [ {
+      "utf8": "And that's a problem. \nBecause what it loses is precision."
+    } ]
+  }, {
+    "tStartMs": 280980,
+    "dDurationMs": 2180,
+    "segs": [ {
+      "utf8": "It doesn't understand recursion."
+    } ]
+  }, {
+    "tStartMs": 283160,
+    "dDurationMs": 2760,
+    "segs": [ {
+      "utf8": "I have an analogy for that in base 10:"
+    } ]
+  }, {
+    "tStartMs": 286040,
+    "dDurationMs": 3600,
+    "segs": [ {
+      "utf8": "if you try to write \"a third\" as a decimal, we go:"
+    } ]
+  }, {
+    "tStartMs": 289640,
+    "dDurationMs": 5660,
+    "segs": [ {
+      "utf8": "hundreds, tens, units, tenths, hundredths, thousandths,"
+    } ]
+  }, {
+    "tStartMs": 295300,
+    "dDurationMs": 7720,
+    "segs": [ {
+      "utf8": "and then, we try and do this and we end up with\n0.333333333... recurring."
+    } ]
+  }, {
+    "tStartMs": 303020,
+    "dDurationMs": 3840,
+    "segs": [ {
+      "utf8": "Now imagine you don't understand \nrecurring numbers, like a computer,"
+    } ]
+  }, {
+    "tStartMs": 306860,
+    "dDurationMs": 2860,
+    "segs": [ {
+      "utf8": "like scientific notation \nif you take away that recursion,"
+    } ]
+  }, {
+    "tStartMs": 309720,
+    "dDurationMs": 2920,
+    "segs": [ {
+      "utf8": "like floating point arithmetic doesn't."
+    } ]
+  }, {
+    "tStartMs": 312640,
+    "dDurationMs": 2280,
+    "segs": [ {
+      "utf8": "So this is where we bring everything together."
+    } ]
+  }, {
+    "tStartMs": 314920,
+    "dDurationMs": 8300,
+    "segs": [ {
+      "utf8": "If you're in base 10, if you're in decimal,\nlet's say you have 1/3 + 1/3 + 1/3."
+    } ]
+  }, {
+    "tStartMs": 323280,
+    "dDurationMs": 4740,
+    "segs": [ {
+      "utf8": "As humans we go, \"Well that's 0.3 recurring,\nplus 0.3 recurring,"
+    } ]
+  }, {
+    "tStartMs": 328020,
+    "dDurationMs": 2680,
+    "segs": [ {
+      "utf8": "plus 0.3 recurring, which is 1.\""
+    } ]
+  }, {
+    "tStartMs": 330700,
+    "dDurationMs": 3320,
+    "segs": [ {
+      "utf8": "But say you're a computer \nand you don't understand recursion,"
+    } ]
+  }, {
+    "tStartMs": 334040,
+    "dDurationMs": 3980,
+    "segs": [ {
+      "utf8": "because floating point math \nis essentially significant figures."
+    } ]
+  }, {
+    "tStartMs": 338200,
+    "dDurationMs": 5480,
+    "segs": [ {
+      "utf8": "So a computer would look at that and go,\n\"0.333333333..."
+    } ]
+  }, {
+    "tStartMs": 344700,
+    "dDurationMs": 2600,
+    "segs": [ {
+      "utf8": "plus 333..., plus 333...\", \nand it will say,"
+    } ]
+  }, {
+    "tStartMs": 347300,
+    "dDurationMs": 6000,
+    "segs": [ {
+      "utf8": "\"Well, a third plus a third plus a third.\nTotal it to 0.99999999...\""
+    } ]
+  }, {
+    "tStartMs": 353300,
+    "dDurationMs": 4400,
+    "segs": [ {
+      "utf8": "But after a while, you'll stop. \nBecause you've run out of digits."
+    } ]
+  }, {
+    "tStartMs": 357700,
+    "dDurationMs": 4640,
+    "segs": [ {
+      "utf8": "What you've just got there \nis a floating point rounding error."
+    } ]
+  }, {
+    "tStartMs": 362460,
+    "dDurationMs": 4580,
+    "segs": [ {
+      "utf8": "Let's take it down again to base 2. \nLet's do 1/10 + 2/10."
+    } ]
+  }, {
+    "tStartMs": 367040,
+    "dDurationMs": 7480,
+    "segs": [ {
+      "utf8": "Which is 0.00011001100110011...\nOh! We've run out of digits!"
+    } ]
+  }, {
+    "tStartMs": 374520,
+    "dDurationMs": 6180,
+    "segs": [ {
+      "utf8": "Because floating point arithmetic \non 32-bit computers only stores 23 digits."
+    } ]
+  }, {
+    "tStartMs": 380780,
+    "dDurationMs": 8560,
+    "segs": [ {
+      "utf8": "And then you try and add 2/10, which is\n0.001100110011..."
+    } ]
+  }, {
+    "tStartMs": 389340,
+    "dDurationMs": 2960,
+    "segs": [ {
+      "utf8": "I'm not going to try and do that maths,\nbecause it's going to take ages"
+    } ]
+  }, {
+    "tStartMs": 392300,
+    "dDurationMs": 3940,
+    "segs": [ {
+      "utf8": "but what happens is exactly the same\nas back here."
+    } ]
+  }, {
+    "tStartMs": 396240,
+    "dDurationMs": 5560,
+    "segs": [ {
+      "utf8": "After 23 digits in 32-bit arithmetic\n(I think we've got 56 on 64-bit computers)"
+    } ]
+  }, {
+    "tStartMs": 401800,
+    "dDurationMs": 3000,
+    "segs": [ {
+      "utf8": "it cuts. \nIt doesn't understand recurring,"
+    } ]
+  }, {
+    "tStartMs": 404820,
+    "dDurationMs": 4780,
+    "segs": [ {
+      "utf8": "which means that floating point looks at \n1/10 + 2/10, what you just typed in,"
+    } ]
+  }, {
+    "tStartMs": 409600,
+    "dDurationMs": 6120,
+    "segs": [ {
+      "utf8": "\"0.1 + 0.2\" in decimal, \nand it says that 1/10 + 2/10"
+    } ]
+  }, {
+    "tStartMs": 415720,
+    "dDurationMs": 3600,
+    "segs": [ {
+      "utf8": "does NOT quite equal 3/10."
+    } ]
+  }, {
+    "tStartMs": 419320,
+    "dDurationMs": 3800,
+    "segs": [ {
+      "utf8": "Because, to its mind, it doesn't."
+    } ]
+  }, {
+    "tStartMs": 423160,
+    "dDurationMs": 3060,
+    "segs": [ {
+      "utf8": "For nearly all cases, it IS close enough."
+    } ]
+  }, {
+    "tStartMs": 426220,
+    "dDurationMs": 4740,
+    "segs": [ {
+      "utf8": "In most cases, you don't need \nmore than 23 binary digits of precision."
+    } ]
+  }, {
+    "tStartMs": 430960,
+    "dDurationMs": 2220,
+    "segs": [ {
+      "utf8": "If you do, you go to 64-bit."
+    } ]
+  }, {
+    "tStartMs": 433180,
+    "dDurationMs": 4780,
+    "segs": [ {
+      "utf8": "If you are doing a 3D game and you need to know \nwhere to point something on the screen,"
+    } ]
+  }, {
+    "tStartMs": 437960,
+    "dDurationMs": 4240,
+    "segs": [ {
+      "utf8": "it doesn't matter if it's 1/100000 of a pixel out"
+    } ]
+  }, {
+    "tStartMs": 442200,
+    "dDurationMs": 1880,
+    "segs": [ {
+      "utf8": "because it will be in the right place."
+    } ]
+  }, {
+    "tStartMs": 444080,
+    "dDurationMs": 4220,
+    "segs": [ {
+      "utf8": "And if you're doing big calculations, \nit doesn't matter if a tiny, tiny, tiny fraction --"
+    } ]
+  }, {
+    "tStartMs": 448300,
+    "dDurationMs": 2800,
+    "segs": [ {
+      "utf8": "something smaller than a molecule -- is out,"
+    } ]
+  }, {
+    "tStartMs": 451100,
+    "dDurationMs": 2440,
+    "segs": [ {
+      "utf8": "because it will look more or less right:"
+    } ]
+  }, {
+    "tStartMs": 453540,
+    "dDurationMs": 5800,
+    "segs": [ {
+      "utf8": "right beyond any precision or tolerance \nthat the real world could possibly manage."
+    } ]
+  }, {
+    "tStartMs": 459380,
+    "dDurationMs": 3560,
+    "segs": [ {
+      "utf8": "But it means that if you're dealing with currency, \nand you say that"
+    } ]
+  }, {
+    "tStartMs": 462940,
+    "dDurationMs": 7800,
+    "segs": [ {
+      "utf8": "you are adding 10p (or £0.1) to 20p, \nevery programmer hits this sooner or later,"
+    } ]
+  }, {
+    "tStartMs": 470740,
+    "dDurationMs": 1820,
+    "segs": [ {
+      "utf8": "we just go like that. That's easy."
+    } ]
+  }, {
+    "tStartMs": 472700,
+    "dDurationMs": 5440,
+    "segs": [ {
+      "utf8": "A computer will come back and say, \n\"That's actually... that many pence.\""
+    } ]
+  }, {
+    "tStartMs": 478140,
+    "dDurationMs": 4460,
+    "segs": [ {
+      "utf8": "And in these particular human things, \nwe will notice the error"
+    } ]
+  }, {
+    "tStartMs": 482600,
+    "dDurationMs": 3900,
+    "segs": [ {
+      "utf8": "because suddenly to us\nit's very, very obvious."
+    } ]
+  }, {
+    "tStartMs": 487100,
+    "dDurationMs": 3460,
+    "segs": [ {
+      "utf8": "That's the problem with floating point. \nTo fix that, by the way, if you're doing currency,"
+    } ]
+  }, {
+    "tStartMs": 490560,
+    "dDurationMs": 3300,
+    "segs": [ {
+      "utf8": "you either use a decimal type \nin more advanced programming languages"
+    } ]
+  }, {
+    "tStartMs": 493880,
+    "dDurationMs": 4680,
+    "segs": [ {
+      "utf8": "or you just store everything as an integer \nin terms of pence, cents, or whatever"
+    } ]
+  }, {
+    "tStartMs": 498680,
+    "dDurationMs": 2220,
+    "segs": [ {
+      "utf8": "and then divide by 100 at the end."
+    } ]
+  }, {
+    "tStartMs": 500900,
+    "dDurationMs": 3100,
+    "segs": [ {
+      "utf8": "Floating point is something \nthat really, really confuses a lot of people."
+    } ]
+  }, {
+    "tStartMs": 504000,
+    "dDurationMs": 4420,
+    "segs": [ {
+      "utf8": "It's tough to get your head around\nuntil you realize that it is just scientific notation."
+    } ]
+  }, {
+    "tStartMs": 508420,
+    "dDurationMs": 5220,
+    "segs": [ {
+      "utf8": "It's the same thing that we learned \nin maths class at school, only in base 2."
+    } ]
+  }, {
+    "tStartMs": 513640,
+    "dDurationMs": 2860,
+    "segs": [ {
+      "utf8": "It's halves and quarters and eighths,"
+    } ]
+  }, {
+    "tStartMs": 516500,
+    "dDurationMs": 5320,
+    "segs": [ {
+      "utf8": "and once you crack that, once you realize that \nit's storing a set length of number"
+    } ]
+  }, {
+    "tStartMs": 521820,
+    "dDurationMs": 4840,
+    "segs": [ {
+      "utf8": "and then working out where the decimal point could be\nand it's just significant figures,"
+    } ]
+  }, {
+    "tStartMs": 526740,
+    "dDurationMs": 2800,
+    "segs": [ {
+      "utf8": "it starts to become a lot easier.\nAnd you start to realize,"
+    } ]
+  }, {
+    "tStartMs": 529560,
+    "dDurationMs": 6320,
+    "segs": [ {
+      "utf8": "\"Oh, that's why if i type 0.1 + 0.2, what I get isn't 0.3.\""
+    } ]
+  } ]
+}

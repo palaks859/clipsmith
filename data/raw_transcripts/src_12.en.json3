@@ -1,0 +1,2773 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  } ],
+  "wpWinPositions": [ {
+  
+  } ],
+  "events": [ {
+    "tStartMs": 13460,
+    "dDurationMs": 2175,
+    "segs": [ {
+      "utf8": "Chris Anderson: This is such\na strange thing."
+    } ]
+  }, {
+    "tStartMs": 15659,
+    "dDurationMs": 3158,
+    "segs": [ {
+      "utf8": "Your software, Linux,\nis in millions of computers,"
+    } ]
+  }, {
+    "tStartMs": 18841,
+    "dDurationMs": 3547,
+    "segs": [ {
+      "utf8": "it probably powers much of the Internet."
+    } ]
+  }, {
+    "tStartMs": 22412,
+    "dDurationMs": 1763,
+    "segs": [ {
+      "utf8": "And I think that there are, like,"
+    } ]
+  }, {
+    "tStartMs": 24199,
+    "dDurationMs": 3345,
+    "segs": [ {
+      "utf8": "a billion and a half active\nAndroid devices out there."
+    } ]
+  }, {
+    "tStartMs": 27568,
+    "dDurationMs": 2601,
+    "segs": [ {
+      "utf8": "Your software is in every\nsingle one of them."
+    } ]
+  }, {
+    "tStartMs": 30808,
+    "dDurationMs": 1150,
+    "segs": [ {
+      "utf8": "It's kind of amazing."
+    } ]
+  }, {
+    "tStartMs": 31982,
+    "dDurationMs": 5035,
+    "segs": [ {
+      "utf8": "You must have some amazing\nsoftware headquarters driving all this."
+    } ]
+  }, {
+    "tStartMs": 37041,
+    "dDurationMs": 3306,
+    "segs": [ {
+      "utf8": "That's what I thought -- and I was shocked\nwhen I saw a picture of it."
+    } ]
+  }, {
+    "tStartMs": 40371,
+    "dDurationMs": 1200,
+    "segs": [ {
+      "utf8": "I mean, this is --"
+    } ]
+  }, {
+    "tStartMs": 41595,
+    "dDurationMs": 2250,
+    "segs": [ {
+      "utf8": "this is the Linux world headquarters."
+    } ]
+  }, {
+    "tStartMs": 43869,
+    "dDurationMs": 1990,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 45883,
+    "dDurationMs": 4006,
+    "segs": [ {
+      "utf8": "(Applause)"
+    } ]
+  }, {
+    "tStartMs": 49913,
+    "dDurationMs": 2286,
+    "segs": [ {
+      "utf8": "Linus Torvalds: It really\ndoesn't look like much."
+    } ]
+  }, {
+    "tStartMs": 52223,
+    "dDurationMs": 1676,
+    "segs": [ {
+      "utf8": "And I have to say,"
+    } ]
+  }, {
+    "tStartMs": 53923,
+    "dDurationMs": 3820,
+    "segs": [ {
+      "utf8": "the most interesting part in this picture,"
+    } ]
+  }, {
+    "tStartMs": 57767,
+    "dDurationMs": 1703,
+    "segs": [ {
+      "utf8": "that people mostly react to,"
+    } ]
+  }, {
+    "tStartMs": 59494,
+    "dDurationMs": 1443,
+    "segs": [ {
+      "utf8": "is the walking desk."
+    } ]
+  }, {
+    "tStartMs": 60961,
+    "dDurationMs": 2699,
+    "segs": [ {
+      "utf8": "It is the most interesting\npart in my office"
+    } ]
+  }, {
+    "tStartMs": 63684,
+    "dDurationMs": 1960,
+    "segs": [ {
+      "utf8": "and I'm not actually using it anymore."
+    } ]
+  }, {
+    "tStartMs": 65668,
+    "dDurationMs": 2292,
+    "segs": [ {
+      "utf8": "And I think the two things are related."
+    } ]
+  }, {
+    "tStartMs": 69206,
+    "dDurationMs": 2325,
+    "segs": [ {
+      "utf8": "The way I work is ..."
+    } ]
+  }, {
+    "tStartMs": 73245,
+    "dDurationMs": 4349,
+    "segs": [ {
+      "utf8": "I want to not have external stimulation."
+    } ]
+  }, {
+    "tStartMs": 78170,
+    "dDurationMs": 5267,
+    "segs": [ {
+      "utf8": "You can kind of see,\non the walls are this light green."
+    } ]
+  }, {
+    "tStartMs": 83461,
+    "dDurationMs": 4464,
+    "segs": [ {
+      "utf8": "I'm told that at mental institutions\nthey use that on the walls."
+    } ]
+  }, {
+    "tStartMs": 87949,
+    "dDurationMs": 1047,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 89020,
+    "dDurationMs": 1785,
+    "segs": [ {
+      "utf8": "It's like a calming color,"
+    } ]
+  }, {
+    "tStartMs": 90829,
+    "dDurationMs": 3117,
+    "segs": [ {
+      "utf8": "it's not something\nthat really stimulates you."
+    } ]
+  }, {
+    "tStartMs": 95064,
+    "dDurationMs": 4425,
+    "segs": [ {
+      "utf8": "What you can't see is the computer here,\nyou only see the screen,"
+    } ]
+  }, {
+    "tStartMs": 99513,
+    "dDurationMs": 3381,
+    "segs": [ {
+      "utf8": "but the main thing I worry\nabout in my computer is --"
+    } ]
+  }, {
+    "tStartMs": 102918,
+    "dDurationMs": 3335,
+    "segs": [ {
+      "utf8": "it doesn't have to be big\nand powerful, although I like that --"
+    } ]
+  }, {
+    "tStartMs": 106277,
+    "dDurationMs": 2832,
+    "segs": [ {
+      "utf8": "it really has to be completely silent."
+    } ]
+  }, {
+    "tStartMs": 109975,
+    "dDurationMs": 2011,
+    "segs": [ {
+      "utf8": "I know people who work for Google"
+    } ]
+  }, {
+    "tStartMs": 112010,
+    "dDurationMs": 3207,
+    "segs": [ {
+      "utf8": "and they have their own\nsmall data center at home,"
+    } ]
+  }, {
+    "tStartMs": 115241,
+    "dDurationMs": 1152,
+    "segs": [ {
+      "utf8": "and I don't do that."
+    } ]
+  }, {
+    "tStartMs": 116417,
+    "dDurationMs": 3705,
+    "segs": [ {
+      "utf8": "My office is the most\nboring office you'll ever see."
+    } ]
+  }, {
+    "tStartMs": 120146,
+    "dDurationMs": 3514,
+    "segs": [ {
+      "utf8": "And I sit there alone in the quiet."
+    } ]
+  }, {
+    "tStartMs": 124136,
+    "dDurationMs": 2037,
+    "segs": [ {
+      "utf8": "If the cat comes up,"
+    } ]
+  }, {
+    "tStartMs": 126197,
+    "dDurationMs": 1837,
+    "segs": [ {
+      "utf8": "it sits in my lap."
+    } ]
+  }, {
+    "tStartMs": 128058,
+    "dDurationMs": 2190,
+    "segs": [ {
+      "utf8": "And I want to hear the cat purring,"
+    } ]
+  }, {
+    "tStartMs": 130272,
+    "dDurationMs": 3174,
+    "segs": [ {
+      "utf8": "not the sound of the fans in the computer."
+    } ]
+  }, {
+    "tStartMs": 133470,
+    "dDurationMs": 1309,
+    "segs": [ {
+      "utf8": "CA: So this is astonishing,"
+    } ]
+  }, {
+    "tStartMs": 134803,
+    "dDurationMs": 2678,
+    "segs": [ {
+      "utf8": "because working this way,"
+    } ]
+  }, {
+    "tStartMs": 137505,
+    "dDurationMs": 2988,
+    "segs": [ {
+      "utf8": "you're able to run this vast\ntechnology empire --"
+    } ]
+  }, {
+    "tStartMs": 140517,
+    "dDurationMs": 1221,
+    "segs": [ {
+      "utf8": "it is an empire --"
+    } ]
+  }, {
+    "tStartMs": 141762,
+    "dDurationMs": 3700,
+    "segs": [ {
+      "utf8": "so that's an amazing testament\nto the power of open source."
+    } ]
+  }, {
+    "tStartMs": 145486,
+    "dDurationMs": 4176,
+    "segs": [ {
+      "utf8": "Tell us how you got\nto understand open source"
+    } ]
+  }, {
+    "tStartMs": 149686,
+    "dDurationMs": 2252,
+    "segs": [ {
+      "utf8": "and how it lead\nto the development of Linux."
+    } ]
+  }, {
+    "tStartMs": 153546,
+    "dDurationMs": 1505,
+    "segs": [ {
+      "utf8": "LT: I mean, I still work alone."
+    } ]
+  }, {
+    "tStartMs": 155075,
+    "dDurationMs": 3567,
+    "segs": [ {
+      "utf8": "Really -- I work alone in my house,"
+    } ]
+  }, {
+    "tStartMs": 158666,
+    "dDurationMs": 1390,
+    "segs": [ {
+      "utf8": "often in my bathrobe."
+    } ]
+  }, {
+    "tStartMs": 160080,
+    "dDurationMs": 2561,
+    "segs": [ {
+      "utf8": "When a photographer shows up, I dress up,"
+    } ]
+  }, {
+    "tStartMs": 162665,
+    "dDurationMs": 1286,
+    "segs": [ {
+      "utf8": "so I have clothes on."
+    } ]
+  }, {
+    "tStartMs": 163975,
+    "dDurationMs": 1237,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 165236,
+    "dDurationMs": 2072,
+    "segs": [ {
+      "utf8": "And that's how I've always worked."
+    } ]
+  }, {
+    "tStartMs": 167332,
+    "dDurationMs": 2008,
+    "segs": [ {
+      "utf8": "I mean, this was how I started Linux, too."
+    } ]
+  }, {
+    "tStartMs": 169364,
+    "dDurationMs": 3649,
+    "segs": [ {
+      "utf8": "I did not start Linux\nas a collaborative project."
+    } ]
+  }, {
+    "tStartMs": 173037,
+    "dDurationMs": 4878,
+    "segs": [ {
+      "utf8": "I started it as one\nin a series of many projects"
+    } ]
+  }, {
+    "tStartMs": 177939,
+    "dDurationMs": 3957,
+    "segs": [ {
+      "utf8": "I had done at the time for myself,"
+    } ]
+  }, {
+    "tStartMs": 181920,
+    "dDurationMs": 1902,
+    "segs": [ {
+      "utf8": "partly because I needed the end result,"
+    } ]
+  }, {
+    "tStartMs": 183846,
+    "dDurationMs": 2302,
+    "segs": [ {
+      "utf8": "but even more because I just\nenjoyed programming."
+    } ]
+  }, {
+    "tStartMs": 186172,
+    "dDurationMs": 4374,
+    "segs": [ {
+      "utf8": "So it was about the end of the journey,"
+    } ]
+  }, {
+    "tStartMs": 190570,
+    "dDurationMs": 3346,
+    "segs": [ {
+      "utf8": "which, 25 years later,\nwe still have not reached."
+    } ]
+  }, {
+    "tStartMs": 193940,
+    "dDurationMs": 3717,
+    "segs": [ {
+      "utf8": "But it was really about the fact\nthat I was looking for a project on my own"
+    } ]
+  }, {
+    "tStartMs": 197681,
+    "dDurationMs": 3829,
+    "segs": [ {
+      "utf8": "and there was no open source,\nreally, on my radar at all."
+    } ]
+  }, {
+    "tStartMs": 201988,
+    "dDurationMs": 2012,
+    "segs": [ {
+      "utf8": "And what happened is ..."
+    } ]
+  }, {
+    "tStartMs": 204668,
+    "dDurationMs": 4552,
+    "segs": [ {
+      "utf8": "the project grows and becomes something\nyou want to show off to people."
+    } ]
+  }, {
+    "tStartMs": 210552,
+    "dDurationMs": 4117,
+    "segs": [ {
+      "utf8": "Really, this is more of a, \"Wow,\nlook at what I did!\""
+    } ]
+  }, {
+    "tStartMs": 214693,
+    "dDurationMs": 2555,
+    "segs": [ {
+      "utf8": "And trust me -- it was not\nthat great back then."
+    } ]
+  }, {
+    "tStartMs": 218128,
+    "dDurationMs": 1874,
+    "segs": [ {
+      "utf8": "I made it publicly available,"
+    } ]
+  }, {
+    "tStartMs": 220026,
+    "dDurationMs": 2106,
+    "segs": [ {
+      "utf8": "and it wasn't even\nopen source at that point."
+    } ]
+  }, {
+    "tStartMs": 222156,
+    "dDurationMs": 5169,
+    "segs": [ {
+      "utf8": "At that point it was source that was open,\nbut there was no intention"
+    } ]
+  }, {
+    "tStartMs": 227349,
+    "dDurationMs": 5114,
+    "segs": [ {
+      "utf8": "behind using the kind of open-source\nmethodology that we think of today"
+    } ]
+  }, {
+    "tStartMs": 232487,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "to improve it."
+    } ]
+  }, {
+    "tStartMs": 233662,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "It was more like,"
+    } ]
+  }, {
+    "tStartMs": 234837,
+    "dDurationMs": 2937,
+    "segs": [ {
+      "utf8": "\"Look, I've been working\non this for half a year,"
+    } ]
+  }, {
+    "tStartMs": 238459,
+    "dDurationMs": 1739,
+    "segs": [ {
+      "utf8": "I'd love to have comments.\""
+    } ]
+  }, {
+    "tStartMs": 240717,
+    "dDurationMs": 2000,
+    "segs": [ {
+      "utf8": "And other people approached me."
+    } ]
+  }, {
+    "tStartMs": 243217,
+    "dDurationMs": 1652,
+    "segs": [ {
+      "utf8": "At the University of Helsinki,"
+    } ]
+  }, {
+    "tStartMs": 244893,
+    "dDurationMs": 3715,
+    "segs": [ {
+      "utf8": "I had a friend who was one\nof the open source --"
+    } ]
+  }, {
+    "tStartMs": 248632,
+    "dDurationMs": 3656,
+    "segs": [ {
+      "utf8": "it was called mainly\n\"free software\" back then --"
+    } ]
+  }, {
+    "tStartMs": 252312,
+    "dDurationMs": 4274,
+    "segs": [ {
+      "utf8": "and he actually introduced me\nto the notion that, hey,"
+    } ]
+  }, {
+    "tStartMs": 256610,
+    "dDurationMs": 5357,
+    "segs": [ {
+      "utf8": "you can use these open-source\nlicenses that had been around."
+    } ]
+  }, {
+    "tStartMs": 264114,
+    "dDurationMs": 2041,
+    "segs": [ {
+      "utf8": "And I thought about it for a while."
+    } ]
+  }, {
+    "tStartMs": 266179,
+    "dDurationMs": 3491,
+    "segs": [ {
+      "utf8": "I was actually worried about the whole\ncommercial interests coming in."
+    } ]
+  }, {
+    "tStartMs": 269694,
+    "dDurationMs": 4474,
+    "segs": [ {
+      "utf8": "I mean, that's one of the worries\nI think most people who start out have,"
+    } ]
+  }, {
+    "tStartMs": 274192,
+    "dDurationMs": 4960,
+    "segs": [ {
+      "utf8": "is that they worry about somebody\ntaking advantage of their work, right?"
+    } ]
+  }, {
+    "tStartMs": 279603,
+    "dDurationMs": 3256,
+    "segs": [ {
+      "utf8": "And I decided, \"What the hell?\""
+    } ]
+  }, {
+    "tStartMs": 283740,
+    "dDurationMs": 1150,
+    "segs": [ {
+      "utf8": "And --"
+    } ]
+  }, {
+    "tStartMs": 284914,
+    "dDurationMs": 1295,
+    "segs": [ {
+      "utf8": "CA: And then at some point,"
+    } ]
+  }, {
+    "tStartMs": 286233,
+    "dDurationMs": 2460,
+    "segs": [ {
+      "utf8": "someone contributed\nsome code that you thought,"
+    } ]
+  }, {
+    "tStartMs": 288717,
+    "dDurationMs": 3171,
+    "segs": [ {
+      "utf8": "\"Wow, that really is interesting,\nI would not have thought of that."
+    } ]
+  }, {
+    "tStartMs": 291912,
+    "dDurationMs": 1651,
+    "segs": [ {
+      "utf8": "This could actually improve this.\""
+    } ]
+  }, {
+    "tStartMs": 293587,
+    "dDurationMs": 2525,
+    "segs": [ {
+      "utf8": "LT: It didn't even start\nby people contributing code,"
+    } ]
+  }, {
+    "tStartMs": 296136,
+    "dDurationMs": 2979,
+    "segs": [ {
+      "utf8": "it was more that people\nstarted contributing ideas."
+    } ]
+  }, {
+    "tStartMs": 299748,
+    "dDurationMs": 3246,
+    "segs": [ {
+      "utf8": "And just the fact that somebody else\ntakes a look at your project --"
+    } ]
+  }, {
+    "tStartMs": 303018,
+    "dDurationMs": 2548,
+    "segs": [ {
+      "utf8": "and I'm sure it's true\nof other things, too,"
+    } ]
+  }, {
+    "tStartMs": 305590,
+    "dDurationMs": 1837,
+    "segs": [ {
+      "utf8": "but it's definitely true in code --"
+    } ]
+  }, {
+    "tStartMs": 307451,
+    "dDurationMs": 3499,
+    "segs": [ {
+      "utf8": "is that somebody else\ntakes an interest in your code,"
+    } ]
+  }, {
+    "tStartMs": 310974,
+    "dDurationMs": 2522,
+    "segs": [ {
+      "utf8": "looks at it enough to actually\ngive you feedback"
+    } ]
+  }, {
+    "tStartMs": 313520,
+    "dDurationMs": 1889,
+    "segs": [ {
+      "utf8": "and give you ideas."
+    } ]
+  }, {
+    "tStartMs": 315433,
+    "dDurationMs": 1701,
+    "segs": [ {
+      "utf8": "That was a huge thing for me."
+    } ]
+  }, {
+    "tStartMs": 317158,
+    "dDurationMs": 3192,
+    "segs": [ {
+      "utf8": "I was 21 at the time, so I was young,"
+    } ]
+  }, {
+    "tStartMs": 320374,
+    "dDurationMs": 3237,
+    "segs": [ {
+      "utf8": "but I had already programmed\nfor half my life, basically."
+    } ]
+  }, {
+    "tStartMs": 324372,
+    "dDurationMs": 3972,
+    "segs": [ {
+      "utf8": "And every project before that\nhad been completely personal"
+    } ]
+  }, {
+    "tStartMs": 328368,
+    "dDurationMs": 3107,
+    "segs": [ {
+      "utf8": "and it was a revelation when people\njust started commenting,"
+    } ]
+  }, {
+    "tStartMs": 331499,
+    "dDurationMs": 3301,
+    "segs": [ {
+      "utf8": "started giving feedback on your code."
+    } ]
+  }, {
+    "tStartMs": 334824,
+    "dDurationMs": 3772,
+    "segs": [ {
+      "utf8": "And even before they started\ngiving code back,"
+    } ]
+  }, {
+    "tStartMs": 338620,
+    "dDurationMs": 2741,
+    "segs": [ {
+      "utf8": "that was, I think, one of the big\nmoments where I said,"
+    } ]
+  }, {
+    "tStartMs": 341385,
+    "dDurationMs": 1873,
+    "segs": [ {
+      "utf8": "\"I love other people!\""
+    } ]
+  }, {
+    "tStartMs": 343282,
+    "dDurationMs": 1157,
+    "segs": [ {
+      "utf8": "Don't get me wrong --"
+    } ]
+  }, {
+    "tStartMs": 344463,
+    "dDurationMs": 1624,
+    "segs": [ {
+      "utf8": "I'm actually not a people person."
+    } ]
+  }, {
+    "tStartMs": 346111,
+    "dDurationMs": 3365,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 349500,
+    "dDurationMs": 2552,
+    "segs": [ {
+      "utf8": "I don't really love other people --"
+    } ]
+  }, {
+    "tStartMs": 352076,
+    "dDurationMs": 1020,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 353120,
+    "dDurationMs": 1626,
+    "segs": [ {
+      "utf8": "But I love computers,"
+    } ]
+  }, {
+    "tStartMs": 354770,
+    "dDurationMs": 2215,
+    "segs": [ {
+      "utf8": "I love interacting with other\npeople on email,"
+    } ]
+  }, {
+    "tStartMs": 357009,
+    "dDurationMs": 3332,
+    "segs": [ {
+      "utf8": "because it kind of gives you that buffer."
+    } ]
+  }, {
+    "tStartMs": 360365,
+    "dDurationMs": 6501,
+    "segs": [ {
+      "utf8": "But I do love other people who comment\nand get involved in my project."
+    } ]
+  }, {
+    "tStartMs": 366890,
+    "dDurationMs": 1653,
+    "segs": [ {
+      "utf8": "And it made it so much more."
+    } ]
+  }, {
+    "tStartMs": 369273,
+    "dDurationMs": 2834,
+    "segs": [ {
+      "utf8": "CA: So was there a moment\nwhen you saw what was being built"
+    } ]
+  }, {
+    "tStartMs": 372131,
+    "dDurationMs": 2207,
+    "segs": [ {
+      "utf8": "and it suddenly started taking off,"
+    } ]
+  }, {
+    "tStartMs": 374362,
+    "dDurationMs": 3290,
+    "segs": [ {
+      "utf8": "and you thought, \"Wait a sec,\nthis actually could be something huge,"
+    } ]
+  }, {
+    "tStartMs": 377676,
+    "dDurationMs": 2912,
+    "segs": [ {
+      "utf8": "not just a personal project\nthat I'm getting nice feedback on,"
+    } ]
+  }, {
+    "tStartMs": 380612,
+    "dDurationMs": 4320,
+    "segs": [ {
+      "utf8": "but a kind of explosive development\nin the whole technology world\"?"
+    } ]
+  }, {
+    "tStartMs": 385821,
+    "dDurationMs": 1159,
+    "segs": [ {
+      "utf8": "LT: Not really."
+    } ]
+  }, {
+    "tStartMs": 387004,
+    "dDurationMs": 3572,
+    "segs": [ {
+      "utf8": "I mean, the big point for me, really,\nwas not when it was becoming huge,"
+    } ]
+  }, {
+    "tStartMs": 390600,
+    "dDurationMs": 2134,
+    "segs": [ {
+      "utf8": "it was when it was becoming little."
+    } ]
+  }, {
+    "tStartMs": 393709,
+    "dDurationMs": 3517,
+    "segs": [ {
+      "utf8": "The big point for me was not being alone"
+    } ]
+  }, {
+    "tStartMs": 397250,
+    "dDurationMs": 3717,
+    "segs": [ {
+      "utf8": "and having 10, maybe 100\npeople being involved --"
+    } ]
+  }, {
+    "tStartMs": 400991,
+    "dDurationMs": 1479,
+    "segs": [ {
+      "utf8": "that was a big point."
+    } ]
+  }, {
+    "tStartMs": 402494,
+    "dDurationMs": 3039,
+    "segs": [ {
+      "utf8": "Then everything else was very gradual."
+    } ]
+  }, {
+    "tStartMs": 405557,
+    "dDurationMs": 4259,
+    "segs": [ {
+      "utf8": "Going from 100 people to a million people\nis not a big deal -- to me."
+    } ]
+  }, {
+    "tStartMs": 409840,
+    "dDurationMs": 1833,
+    "segs": [ {
+      "utf8": "Well, I mean, maybe it is if you're --"
+    } ]
+  }, {
+    "tStartMs": 411697,
+    "dDurationMs": 1001,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 412722,
+    "dDurationMs": 2718,
+    "segs": [ {
+      "utf8": "If you want to sell your result\nthen it's a huge deal --"
+    } ]
+  }, {
+    "tStartMs": 415464,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "don't get me wrong."
+    } ]
+  }, {
+    "tStartMs": 416639,
+    "dDurationMs": 2127,
+    "segs": [ {
+      "utf8": "But if you're interested in the technology"
+    } ]
+  }, {
+    "tStartMs": 418790,
+    "dDurationMs": 1855,
+    "segs": [ {
+      "utf8": "and you're interested in the project,"
+    } ]
+  }, {
+    "tStartMs": 420669,
+    "dDurationMs": 1881,
+    "segs": [ {
+      "utf8": "the big part was getting the community."
+    } ]
+  }, {
+    "tStartMs": 422574,
+    "dDurationMs": 1624,
+    "segs": [ {
+      "utf8": "Then the community grew gradually."
+    } ]
+  }, {
+    "tStartMs": 424222,
+    "dDurationMs": 3348,
+    "segs": [ {
+      "utf8": "And there's actually not\na single point where I went like,"
+    } ]
+  }, {
+    "tStartMs": 428166,
+    "dDurationMs": 2176,
+    "segs": [ {
+      "utf8": "\"Wow, that just took off!\" because it --"
+    } ]
+  }, {
+    "tStartMs": 430366,
+    "dDurationMs": 3324,
+    "segs": [ {
+      "utf8": "I mean -- it took a long time, relatively."
+    } ]
+  }, {
+    "tStartMs": 433714,
+    "dDurationMs": 2976,
+    "segs": [ {
+      "utf8": "CA: So all the technologists\nthat I talk to really credit you"
+    } ]
+  }, {
+    "tStartMs": 436714,
+    "dDurationMs": 2874,
+    "segs": [ {
+      "utf8": "with massively changing their work."
+    } ]
+  }, {
+    "tStartMs": 439612,
+    "dDurationMs": 1623,
+    "segs": [ {
+      "utf8": "And it's not just Linux,"
+    } ]
+  }, {
+    "tStartMs": 441259,
+    "dDurationMs": 1446,
+    "segs": [ {
+      "utf8": "it's this thing called Git,"
+    } ]
+  }, {
+    "tStartMs": 442729,
+    "dDurationMs": 4012,
+    "segs": [ {
+      "utf8": "which is this management system\nfor software development."
+    } ]
+  }, {
+    "tStartMs": 446765,
+    "dDurationMs": 2785,
+    "segs": [ {
+      "utf8": "Tell us briefly about that\nand your role in that."
+    } ]
+  }, {
+    "tStartMs": 450481,
+    "dDurationMs": 1789,
+    "segs": [ {
+      "utf8": "LT: So one of the issues we had,"
+    } ]
+  }, {
+    "tStartMs": 452294,
+    "dDurationMs": 3052,
+    "segs": [ {
+      "utf8": "and this took a while to start to appear,"
+    } ]
+  }, {
+    "tStartMs": 455370,
+    "dDurationMs": 1155,
+    "segs": [ {
+      "utf8": "is when you ..."
+    } ]
+  }, {
+    "tStartMs": 457708,
+    "dDurationMs": 5332,
+    "segs": [ {
+      "utf8": "When you grow from having 10 people\nor 100 people working on a project"
+    } ]
+  }, {
+    "tStartMs": 463064,
+    "dDurationMs": 2388,
+    "segs": [ {
+      "utf8": "to having 10,000 people, which --"
+    } ]
+  }, {
+    "tStartMs": 465476,
+    "dDurationMs": 3466,
+    "segs": [ {
+      "utf8": "I mean, right now we're in the situation\nwhere just on the kernel,"
+    } ]
+  }, {
+    "tStartMs": 468966,
+    "dDurationMs": 3174,
+    "segs": [ {
+      "utf8": "we have 1,000 people involved\nin every single release"
+    } ]
+  }, {
+    "tStartMs": 472164,
+    "dDurationMs": 3586,
+    "segs": [ {
+      "utf8": "and that's every two months,\nroughly two or three months."
+    } ]
+  }, {
+    "tStartMs": 476336,
+    "dDurationMs": 2421,
+    "segs": [ {
+      "utf8": "Some of those people don't do a lot."
+    } ]
+  }, {
+    "tStartMs": 478781,
+    "dDurationMs": 2583,
+    "segs": [ {
+      "utf8": "There's a lot of people\nwho make small, small changes."
+    } ]
+  }, {
+    "tStartMs": 481388,
+    "dDurationMs": 2246,
+    "segs": [ {
+      "utf8": "But to maintain this,"
+    } ]
+  }, {
+    "tStartMs": 483658,
+    "dDurationMs": 2889,
+    "segs": [ {
+      "utf8": "the scale changes how\nyou have to maintain it."
+    } ]
+  }, {
+    "tStartMs": 486571,
+    "dDurationMs": 2398,
+    "segs": [ {
+      "utf8": "And we went through a lot of pain."
+    } ]
+  }, {
+    "tStartMs": 490713,
+    "dDurationMs": 6529,
+    "segs": [ {
+      "utf8": "And there are whole projects\nthat do only source-code maintenance."
+    } ]
+  }, {
+    "tStartMs": 497266,
+    "dDurationMs": 3292,
+    "segs": [ {
+      "utf8": "CVS is the one that used to be\nthe most commonly used,"
+    } ]
+  }, {
+    "tStartMs": 500582,
+    "dDurationMs": 3897,
+    "segs": [ {
+      "utf8": "and I hated CVS with a passion\nand refused to touch it"
+    } ]
+  }, {
+    "tStartMs": 504503,
+    "dDurationMs": 3063,
+    "segs": [ {
+      "utf8": "and tried something else\nthat was radical and interesting"
+    } ]
+  }, {
+    "tStartMs": 507590,
+    "dDurationMs": 2656,
+    "segs": [ {
+      "utf8": "and everybody else hated."
+    } ]
+  }, {
+    "tStartMs": 511004,
+    "dDurationMs": 1374,
+    "segs": [ {
+      "utf8": "CA: (Laughs)"
+    } ]
+  }, {
+    "tStartMs": 512402,
+    "dDurationMs": 2088,
+    "segs": [ {
+      "utf8": "LT: And we were in this bad spot,"
+    } ]
+  }, {
+    "tStartMs": 514514,
+    "dDurationMs": 2817,
+    "segs": [ {
+      "utf8": "where we had thousands of people\nwho wanted to participate,"
+    } ]
+  }, {
+    "tStartMs": 517355,
+    "dDurationMs": 5041,
+    "segs": [ {
+      "utf8": "but in many ways,\nI was the kind of break point,"
+    } ]
+  }, {
+    "tStartMs": 522420,
+    "dDurationMs": 2524,
+    "segs": [ {
+      "utf8": "where I could not scale to the point"
+    } ]
+  }, {
+    "tStartMs": 524968,
+    "dDurationMs": 2800,
+    "segs": [ {
+      "utf8": "where I could work\nwith thousands of people."
+    } ]
+  }, {
+    "tStartMs": 527792,
+    "dDurationMs": 2452,
+    "segs": [ {
+      "utf8": "So Git is my second big project,"
+    } ]
+  }, {
+    "tStartMs": 530268,
+    "dDurationMs": 4538,
+    "segs": [ {
+      "utf8": "which was only created for me\nto maintain my first big project."
+    } ]
+  }, {
+    "tStartMs": 535433,
+    "dDurationMs": 2247,
+    "segs": [ {
+      "utf8": "And this is literally how I work."
+    } ]
+  }, {
+    "tStartMs": 537704,
+    "dDurationMs": 2505,
+    "segs": [ {
+      "utf8": "I don't code for --"
+    } ]
+  }, {
+    "tStartMs": 540233,
+    "dDurationMs": 1722,
+    "segs": [ {
+      "utf8": "well, I do code for fun --"
+    } ]
+  }, {
+    "tStartMs": 541979,
+    "dDurationMs": 2381,
+    "segs": [ {
+      "utf8": "but I want to code\nfor something meaningful"
+    } ]
+  }, {
+    "tStartMs": 544384,
+    "dDurationMs": 4047,
+    "segs": [ {
+      "utf8": "so every single project I've ever done\nhas been something I needed"
+    } ]
+  }, {
+    "tStartMs": 548455,
+    "dDurationMs": 1376,
+    "segs": [ {
+      "utf8": "and --"
+    } ]
+  }, {
+    "tStartMs": 549855,
+    "dDurationMs": 3433,
+    "segs": [ {
+      "utf8": "CA: So really, both Linux\nand Git kind of arose"
+    } ]
+  }, {
+    "tStartMs": 553312,
+    "dDurationMs": 2336,
+    "segs": [ {
+      "utf8": "almost as an unintended consequence"
+    } ]
+  }, {
+    "tStartMs": 555672,
+    "dDurationMs": 2671,
+    "segs": [ {
+      "utf8": "of your desire not to have\nto work with too many people."
+    } ]
+  }, {
+    "tStartMs": 558367,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "LT: Absolutely. Yes."
+    } ]
+  }, {
+    "tStartMs": 559542,
+    "dDurationMs": 1080,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 560646,
+    "dDurationMs": 1650,
+    "segs": [ {
+      "utf8": "CA: That's amazing.\nLT: Yeah."
+    } ]
+  }, {
+    "tStartMs": 562320,
+    "dDurationMs": 1492,
+    "segs": [ {
+      "utf8": "(Applause)"
+    } ]
+  }, {
+    "tStartMs": 563836,
+    "dDurationMs": 3391,
+    "segs": [ {
+      "utf8": "And yet, you're the man\nwho's transformed technology"
+    } ]
+  }, {
+    "tStartMs": 567251,
+    "dDurationMs": 1317,
+    "segs": [ {
+      "utf8": "not just once but twice,"
+    } ]
+  }, {
+    "tStartMs": 568592,
+    "dDurationMs": 2583,
+    "segs": [ {
+      "utf8": "and we have to try\nand understand why it is."
+    } ]
+  }, {
+    "tStartMs": 571199,
+    "dDurationMs": 1684,
+    "segs": [ {
+      "utf8": "You've given us some clues, but ..."
+    } ]
+  }, {
+    "tStartMs": 572907,
+    "dDurationMs": 4641,
+    "segs": [ {
+      "utf8": "Here's a picture of you as a kid,\nwith a Rubik's Cube."
+    } ]
+  }, {
+    "tStartMs": 577572,
+    "dDurationMs": 4120,
+    "segs": [ {
+      "utf8": "You mentioned that you've been\nprogramming since you were like 10 or 11,"
+    } ]
+  }, {
+    "tStartMs": 581716,
+    "dDurationMs": 1365,
+    "segs": [ {
+      "utf8": "half your life."
+    } ]
+  }, {
+    "tStartMs": 583105,
+    "dDurationMs": 3816,
+    "segs": [ {
+      "utf8": "Were you this sort of computer\ngenius, you know, übernerd,"
+    } ]
+  }, {
+    "tStartMs": 586945,
+    "dDurationMs": 2485,
+    "segs": [ {
+      "utf8": "were you the star at school\nwho could do everything?"
+    } ]
+  }, {
+    "tStartMs": 589454,
+    "dDurationMs": 1532,
+    "segs": [ {
+      "utf8": "What were you like as a kid?"
+    } ]
+  }, {
+    "tStartMs": 592130,
+    "dDurationMs": 2493,
+    "segs": [ {
+      "utf8": "LT: Yeah, I think I was\nthe prototypical nerd."
+    } ]
+  }, {
+    "tStartMs": 594647,
+    "dDurationMs": 1269,
+    "segs": [ {
+      "utf8": "I mean, I was ..."
+    } ]
+  }, {
+    "tStartMs": 597130,
+    "dDurationMs": 1962,
+    "segs": [ {
+      "utf8": "I was not a people person back then."
+    } ]
+  }, {
+    "tStartMs": 599116,
+    "dDurationMs": 2580,
+    "segs": [ {
+      "utf8": "That's my younger brother."
+    } ]
+  }, {
+    "tStartMs": 601720,
+    "dDurationMs": 2787,
+    "segs": [ {
+      "utf8": "I was clearly more interested\nin the Rubik's Cube"
+    } ]
+  }, {
+    "tStartMs": 604531,
+    "dDurationMs": 1525,
+    "segs": [ {
+      "utf8": "than my younger brother."
+    } ]
+  }, {
+    "tStartMs": 606080,
+    "dDurationMs": 1087,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 607191,
+    "dDurationMs": 3120,
+    "segs": [ {
+      "utf8": "My younger sister,\nwho's not in the picture,"
+    } ]
+  }, {
+    "tStartMs": 610335,
+    "dDurationMs": 2414,
+    "segs": [ {
+      "utf8": "when we had family meetings --"
+    } ]
+  }, {
+    "tStartMs": 612773,
+    "dDurationMs": 3792,
+    "segs": [ {
+      "utf8": "and it's not a huge family, but I have,\nlike, a couple of cousins --"
+    } ]
+  }, {
+    "tStartMs": 616589,
+    "dDurationMs": 2864,
+    "segs": [ {
+      "utf8": "she would prep me beforehand."
+    } ]
+  }, {
+    "tStartMs": 619477,
+    "dDurationMs": 2566,
+    "segs": [ {
+      "utf8": "Like, before I stepped\ninto the room she would say,"
+    } ]
+  }, {
+    "tStartMs": 622067,
+    "dDurationMs": 2543,
+    "segs": [ {
+      "utf8": "\"OK. That's so-and-so ...\""
+    } ]
+  }, {
+    "tStartMs": 625925,
+    "dDurationMs": 2329,
+    "segs": [ {
+      "utf8": "Because I was not --"
+    } ]
+  }, {
+    "tStartMs": 628278,
+    "dDurationMs": 1215,
+    "segs": [ {
+      "utf8": "I was a geek."
+    } ]
+  }, {
+    "tStartMs": 629517,
+    "dDurationMs": 1166,
+    "segs": [ {
+      "utf8": "I was into computers,"
+    } ]
+  }, {
+    "tStartMs": 630707,
+    "dDurationMs": 1159,
+    "segs": [ {
+      "utf8": "I was into math,"
+    } ]
+  }, {
+    "tStartMs": 631890,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "I was into physics."
+    } ]
+  }, {
+    "tStartMs": 633065,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "I was good at that."
+    } ]
+  }, {
+    "tStartMs": 634240,
+    "dDurationMs": 2786,
+    "segs": [ {
+      "utf8": "I don't think I was\nparticularly exceptional."
+    } ]
+  }, {
+    "tStartMs": 637554,
+    "dDurationMs": 2391,
+    "segs": [ {
+      "utf8": "Apparently, my sister said"
+    } ]
+  }, {
+    "tStartMs": 639969,
+    "dDurationMs": 6851,
+    "segs": [ {
+      "utf8": "that my biggest exceptional quality\nwas that I would not let go."
+    } ]
+  }, {
+    "tStartMs": 647618,
+    "dDurationMs": 2557,
+    "segs": [ {
+      "utf8": "CA: OK, so let's go there,\nbecause that's interesting."
+    } ]
+  }, {
+    "tStartMs": 650199,
+    "dDurationMs": 1174,
+    "segs": [ {
+      "utf8": "You would not let go."
+    } ]
+  }, {
+    "tStartMs": 651397,
+    "dDurationMs": 2865,
+    "segs": [ {
+      "utf8": "So that's not about being\na geek and being smart,"
+    } ]
+  }, {
+    "tStartMs": 654286,
+    "dDurationMs": 3105,
+    "segs": [ {
+      "utf8": "that's about being ... stubborn?"
+    } ]
+  }, {
+    "tStartMs": 657415,
+    "dDurationMs": 1527,
+    "segs": [ {
+      "utf8": "LT: That's about being stubborn."
+    } ]
+  }, {
+    "tStartMs": 658966,
+    "dDurationMs": 1388,
+    "segs": [ {
+      "utf8": "That's about, like,"
+    } ]
+  }, {
+    "tStartMs": 661093,
+    "dDurationMs": 2200,
+    "segs": [ {
+      "utf8": "just starting something"
+    } ]
+  }, {
+    "tStartMs": 663317,
+    "dDurationMs": 5450,
+    "segs": [ {
+      "utf8": "and not saying, \"OK, I'm done,\nlet's do something else --"
+    } ]
+  }, {
+    "tStartMs": 668791,
+    "dDurationMs": 1187,
+    "segs": [ {
+      "utf8": "Look: shiny!\""
+    } ]
+  }, {
+    "tStartMs": 670954,
+    "dDurationMs": 3381,
+    "segs": [ {
+      "utf8": "And I notice that in many\nother parts in my life, too."
+    } ]
+  }, {
+    "tStartMs": 675470,
+    "dDurationMs": 3250,
+    "segs": [ {
+      "utf8": "I lived in Silicon Valley for seven years."
+    } ]
+  }, {
+    "tStartMs": 678744,
+    "dDurationMs": 4112,
+    "segs": [ {
+      "utf8": "And I worked for the same\ncompany, in Silicon Valley,"
+    } ]
+  }, {
+    "tStartMs": 682880,
+    "dDurationMs": 1714,
+    "segs": [ {
+      "utf8": "for the whole time."
+    } ]
+  }, {
+    "tStartMs": 684618,
+    "dDurationMs": 1538,
+    "segs": [ {
+      "utf8": "That is unheard of."
+    } ]
+  }, {
+    "tStartMs": 687204,
+    "dDurationMs": 1767,
+    "segs": [ {
+      "utf8": "That's not how Silicon Valley works."
+    } ]
+  }, {
+    "tStartMs": 688995,
+    "dDurationMs": 3579,
+    "segs": [ {
+      "utf8": "The whole point of Silicon Valley\nis that people jump between jobs"
+    } ]
+  }, {
+    "tStartMs": 692598,
+    "dDurationMs": 2627,
+    "segs": [ {
+      "utf8": "to kind of mix up the pot."
+    } ]
+  }, {
+    "tStartMs": 695249,
+    "dDurationMs": 1880,
+    "segs": [ {
+      "utf8": "And that's not the kind of person I am."
+    } ]
+  }, {
+    "tStartMs": 697153,
+    "dDurationMs": 2571,
+    "segs": [ {
+      "utf8": "CA: But during the actual\ndevelopment of Linux itself,"
+    } ]
+  }, {
+    "tStartMs": 699748,
+    "dDurationMs": 4296,
+    "segs": [ {
+      "utf8": "that stubbornness sometimes brought\nyou in conflict with other people."
+    } ]
+  }, {
+    "tStartMs": 704445,
+    "dDurationMs": 1654,
+    "segs": [ {
+      "utf8": "Talk about that a bit."
+    } ]
+  }, {
+    "tStartMs": 706123,
+    "dDurationMs": 5544,
+    "segs": [ {
+      "utf8": "Was that essential to sort of maintain\nthe quality of what was being built?"
+    } ]
+  }, {
+    "tStartMs": 711691,
+    "dDurationMs": 2165,
+    "segs": [ {
+      "utf8": "How would you describe what happened?"
+    } ]
+  }, {
+    "tStartMs": 714392,
+    "dDurationMs": 2083,
+    "segs": [ {
+      "utf8": "LT: I don't know if it's essential."
+    } ]
+  }, {
+    "tStartMs": 717239,
+    "dDurationMs": 3145,
+    "segs": [ {
+      "utf8": "Going back to the \"I'm not\na people person,\" --"
+    } ]
+  }, {
+    "tStartMs": 720408,
+    "dDurationMs": 1788,
+    "segs": [ {
+      "utf8": "sometimes I'm also ..."
+    } ]
+  }, {
+    "tStartMs": 724100,
+    "dDurationMs": 1533,
+    "segs": [ {
+      "utf8": "shall we say,"
+    } ]
+  }, {
+    "tStartMs": 725657,
+    "dDurationMs": 3420,
+    "segs": [ {
+      "utf8": "\"myopic\" when it comes\nto other people's feelings,"
+    } ]
+  }, {
+    "tStartMs": 729667,
+    "dDurationMs": 5278,
+    "segs": [ {
+      "utf8": "and that sometimes makes you\nsay things that hurt other people."
+    } ]
+  }, {
+    "tStartMs": 734969,
+    "dDurationMs": 3768,
+    "segs": [ {
+      "utf8": "And I'm not proud of that."
+    } ]
+  }, {
+    "tStartMs": 738761,
+    "dDurationMs": 1114,
+    "segs": [ {
+      "utf8": "(Applause)"
+    } ]
+  }, {
+    "tStartMs": 739899,
+    "dDurationMs": 1798,
+    "segs": [ {
+      "utf8": "But, at the same time, it's --"
+    } ]
+  }, {
+    "tStartMs": 742978,
+    "dDurationMs": 3076,
+    "segs": [ {
+      "utf8": "I get people who tell me\nthat I should be nice."
+    } ]
+  }, {
+    "tStartMs": 746796,
+    "dDurationMs": 5668,
+    "segs": [ {
+      "utf8": "And then when I try to explain to them\nthat maybe you're nice,"
+    } ]
+  }, {
+    "tStartMs": 752488,
+    "dDurationMs": 2254,
+    "segs": [ {
+      "utf8": "maybe you should be more aggressive,"
+    } ]
+  }, {
+    "tStartMs": 754766,
+    "dDurationMs": 3542,
+    "segs": [ {
+      "utf8": "they see that as me being not nice."
+    } ]
+  }, {
+    "tStartMs": 758332,
+    "dDurationMs": 2110,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 760466,
+    "dDurationMs": 2168,
+    "segs": [ {
+      "utf8": "What I'm trying to say\nis we are different."
+    } ]
+  }, {
+    "tStartMs": 762658,
+    "dDurationMs": 1810,
+    "segs": [ {
+      "utf8": "I'm not a people person;"
+    } ]
+  }, {
+    "tStartMs": 764492,
+    "dDurationMs": 2106,
+    "segs": [ {
+      "utf8": "it's not something\nI'm particularly proud of,"
+    } ]
+  }, {
+    "tStartMs": 766622,
+    "dDurationMs": 1540,
+    "segs": [ {
+      "utf8": "but it's part of me."
+    } ]
+  }, {
+    "tStartMs": 768186,
+    "dDurationMs": 2705,
+    "segs": [ {
+      "utf8": "And one of the things\nI really like about open source"
+    } ]
+  }, {
+    "tStartMs": 770915,
+    "dDurationMs": 5792,
+    "segs": [ {
+      "utf8": "is it really allows different\npeople to work together."
+    } ]
+  }, {
+    "tStartMs": 776731,
+    "dDurationMs": 1724,
+    "segs": [ {
+      "utf8": "We don't have to like each other --"
+    } ]
+  }, {
+    "tStartMs": 778479,
+    "dDurationMs": 2203,
+    "segs": [ {
+      "utf8": "and sometimes we really\ndon't like each other."
+    } ]
+  }, {
+    "tStartMs": 780706,
+    "dDurationMs": 3487,
+    "segs": [ {
+      "utf8": "Really -- I mean, there are very,\nvery heated arguments."
+    } ]
+  }, {
+    "tStartMs": 784217,
+    "dDurationMs": 2992,
+    "segs": [ {
+      "utf8": "But you can, actually,\nyou can find things that --"
+    } ]
+  }, {
+    "tStartMs": 788327,
+    "dDurationMs": 2227,
+    "segs": [ {
+      "utf8": "you don't even agree to disagree,"
+    } ]
+  }, {
+    "tStartMs": 790578,
+    "dDurationMs": 3046,
+    "segs": [ {
+      "utf8": "it's just that you're interested\nin really different things."
+    } ]
+  }, {
+    "tStartMs": 793648,
+    "dDurationMs": 2903,
+    "segs": [ {
+      "utf8": "And coming back to the point\nwhere I said earlier"
+    } ]
+  }, {
+    "tStartMs": 796575,
+    "dDurationMs": 4293,
+    "segs": [ {
+      "utf8": "that I was afraid of commercial people\ntaking advantage of your work,"
+    } ]
+  }, {
+    "tStartMs": 800892,
+    "dDurationMs": 2599,
+    "segs": [ {
+      "utf8": "it turned out, and very\nquickly turned out,"
+    } ]
+  }, {
+    "tStartMs": 803515,
+    "dDurationMs": 2966,
+    "segs": [ {
+      "utf8": "that those commercial people\nwere lovely, lovely people."
+    } ]
+  }, {
+    "tStartMs": 806505,
+    "dDurationMs": 3706,
+    "segs": [ {
+      "utf8": "And they did all the things that I was not\nat all interested in doing,"
+    } ]
+  }, {
+    "tStartMs": 810235,
+    "dDurationMs": 2057,
+    "segs": [ {
+      "utf8": "and they had completely different goals."
+    } ]
+  }, {
+    "tStartMs": 812316,
+    "dDurationMs": 5323,
+    "segs": [ {
+      "utf8": "And they used open source in ways\nthat I just did not want to go."
+    } ]
+  }, {
+    "tStartMs": 817663,
+    "dDurationMs": 2262,
+    "segs": [ {
+      "utf8": "But because it was open\nsource they could do it,"
+    } ]
+  }, {
+    "tStartMs": 819949,
+    "dDurationMs": 2352,
+    "segs": [ {
+      "utf8": "and it actually works\nreally beautifully together."
+    } ]
+  }, {
+    "tStartMs": 822325,
+    "dDurationMs": 2024,
+    "segs": [ {
+      "utf8": "And I actually think\nit works the same way."
+    } ]
+  }, {
+    "tStartMs": 824373,
+    "dDurationMs": 3205,
+    "segs": [ {
+      "utf8": "You need to have the people-people,\nthe communicators,"
+    } ]
+  }, {
+    "tStartMs": 827602,
+    "dDurationMs": 1427,
+    "segs": [ {
+      "utf8": "the warm and friendly people"
+    } ]
+  }, {
+    "tStartMs": 829053,
+    "dDurationMs": 1722,
+    "segs": [ {
+      "utf8": "who like --"
+    } ]
+  }, {
+    "tStartMs": 830799,
+    "dDurationMs": 1442,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 832265,
+    "dDurationMs": 3050,
+    "segs": [ {
+      "utf8": "really want to hug you\nand get you into the community."
+    } ]
+  }, {
+    "tStartMs": 835339,
+    "dDurationMs": 1571,
+    "segs": [ {
+      "utf8": "But that's not everybody."
+    } ]
+  }, {
+    "tStartMs": 836934,
+    "dDurationMs": 1432,
+    "segs": [ {
+      "utf8": "And that's not me."
+    } ]
+  }, {
+    "tStartMs": 838390,
+    "dDurationMs": 1457,
+    "segs": [ {
+      "utf8": "I care about the technology."
+    } ]
+  }, {
+    "tStartMs": 839871,
+    "dDurationMs": 1881,
+    "segs": [ {
+      "utf8": "There are people who care about the UI."
+    } ]
+  }, {
+    "tStartMs": 841776,
+    "dDurationMs": 3070,
+    "segs": [ {
+      "utf8": "I can't do UI to save my life."
+    } ]
+  }, {
+    "tStartMs": 844870,
+    "dDurationMs": 3021,
+    "segs": [ {
+      "utf8": "I mean, if I was stranded on an island"
+    } ]
+  }, {
+    "tStartMs": 847915,
+    "dDurationMs": 3400,
+    "segs": [ {
+      "utf8": "and the only way to get off that island\nwas the make a pretty UI,"
+    } ]
+  }, {
+    "tStartMs": 851339,
+    "dDurationMs": 1163,
+    "segs": [ {
+      "utf8": "I'd die there."
+    } ]
+  }, {
+    "tStartMs": 852526,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 853701,
+    "dDurationMs": 2139,
+    "segs": [ {
+      "utf8": "So there's different kinds of people,"
+    } ]
+  }, {
+    "tStartMs": 855864,
+    "dDurationMs": 2865,
+    "segs": [ {
+      "utf8": "and I'm not making excuses,\nI'm trying to explain."
+    } ]
+  }, {
+    "tStartMs": 858753,
+    "dDurationMs": 1666,
+    "segs": [ {
+      "utf8": "CA: Now, when we talked last week,"
+    } ]
+  }, {
+    "tStartMs": 860443,
+    "dDurationMs": 2485,
+    "segs": [ {
+      "utf8": "you talked about some\nother trait that you have,"
+    } ]
+  }, {
+    "tStartMs": 862952,
+    "dDurationMs": 1591,
+    "segs": [ {
+      "utf8": "which I found really interesting."
+    } ]
+  }, {
+    "tStartMs": 864567,
+    "dDurationMs": 1383,
+    "segs": [ {
+      "utf8": "It's this idea called taste."
+    } ]
+  }, {
+    "tStartMs": 865974,
+    "dDurationMs": 2002,
+    "segs": [ {
+      "utf8": "And I've just got a couple of images here."
+    } ]
+  }, {
+    "tStartMs": 868354,
+    "dDurationMs": 4003,
+    "segs": [ {
+      "utf8": "I think this is an example of not\nparticularly good taste in code,"
+    } ]
+  }, {
+    "tStartMs": 872381,
+    "dDurationMs": 2991,
+    "segs": [ {
+      "utf8": "and this one is better taste,"
+    } ]
+  }, {
+    "tStartMs": 875396,
+    "dDurationMs": 2063,
+    "segs": [ {
+      "utf8": "which one can immediately see."
+    } ]
+  }, {
+    "tStartMs": 877483,
+    "dDurationMs": 1973,
+    "segs": [ {
+      "utf8": "What is the difference between these two?"
+    } ]
+  }, {
+    "tStartMs": 880639,
+    "dDurationMs": 1182,
+    "segs": [ {
+      "utf8": "LT: So this is --"
+    } ]
+  }, {
+    "tStartMs": 881845,
+    "dDurationMs": 2677,
+    "segs": [ {
+      "utf8": "How many people here actually have coded?"
+    } ]
+  }, {
+    "tStartMs": 885671,
+    "dDurationMs": 1520,
+    "segs": [ {
+      "utf8": "CA: Oh my goodness."
+    } ]
+  }, {
+    "tStartMs": 887215,
+    "dDurationMs": 1155,
+    "segs": [ {
+      "utf8": "LT: So I guarantee you,"
+    } ]
+  }, {
+    "tStartMs": 888394,
+    "dDurationMs": 1545,
+    "segs": [ {
+      "utf8": "everybody who raised their hand,"
+    } ]
+  }, {
+    "tStartMs": 889963,
+    "dDurationMs": 2621,
+    "segs": [ {
+      "utf8": "they have done what's called\na singly-linked list."
+    } ]
+  }, {
+    "tStartMs": 892608,
+    "dDurationMs": 2009,
+    "segs": [ {
+      "utf8": "And it's taught --"
+    } ]
+  }, {
+    "tStartMs": 895115,
+    "dDurationMs": 3591,
+    "segs": [ {
+      "utf8": "This, the first not very\ngood taste approach,"
+    } ]
+  }, {
+    "tStartMs": 898730,
+    "dDurationMs": 4067,
+    "segs": [ {
+      "utf8": "is basically how it's taught to be done\nwhen you start out coding."
+    } ]
+  }, {
+    "tStartMs": 902821,
+    "dDurationMs": 2044,
+    "segs": [ {
+      "utf8": "And you don't have to understand the code."
+    } ]
+  }, {
+    "tStartMs": 904889,
+    "dDurationMs": 2056,
+    "segs": [ {
+      "utf8": "The most interesting part to me"
+    } ]
+  }, {
+    "tStartMs": 906969,
+    "dDurationMs": 2189,
+    "segs": [ {
+      "utf8": "is the last if statement."
+    } ]
+  }, {
+    "tStartMs": 910933,
+    "dDurationMs": 2260,
+    "segs": [ {
+      "utf8": "Because what happens\nin a singly-linked list --"
+    } ]
+  }, {
+    "tStartMs": 913217,
+    "dDurationMs": 3650,
+    "segs": [ {
+      "utf8": "this is trying to remove\nan existing entry from a list --"
+    } ]
+  }, {
+    "tStartMs": 916891,
+    "dDurationMs": 3842,
+    "segs": [ {
+      "utf8": "and there's a difference\nbetween if it's the first entry"
+    } ]
+  }, {
+    "tStartMs": 920757,
+    "dDurationMs": 1999,
+    "segs": [ {
+      "utf8": "or whether it's an entry in the middle."
+    } ]
+  }, {
+    "tStartMs": 922780,
+    "dDurationMs": 1605,
+    "segs": [ {
+      "utf8": "Because if it's the first entry,"
+    } ]
+  }, {
+    "tStartMs": 924409,
+    "dDurationMs": 3016,
+    "segs": [ {
+      "utf8": "you have to change\nthe pointer to the first entry."
+    } ]
+  }, {
+    "tStartMs": 927449,
+    "dDurationMs": 1198,
+    "segs": [ {
+      "utf8": "If it's in the middle,"
+    } ]
+  }, {
+    "tStartMs": 928671,
+    "dDurationMs": 2421,
+    "segs": [ {
+      "utf8": "you have to change the pointer\nof a previous entry."
+    } ]
+  }, {
+    "tStartMs": 931116,
+    "dDurationMs": 2024,
+    "segs": [ {
+      "utf8": "So they're two completely different cases."
+    } ]
+  }, {
+    "tStartMs": 933164,
+    "dDurationMs": 1152,
+    "segs": [ {
+      "utf8": "CA: And that's better."
+    } ]
+  }, {
+    "tStartMs": 934340,
+    "dDurationMs": 1181,
+    "segs": [ {
+      "utf8": "LT: And this is better."
+    } ]
+  }, {
+    "tStartMs": 935940,
+    "dDurationMs": 2323,
+    "segs": [ {
+      "utf8": "It does not have the if statement."
+    } ]
+  }, {
+    "tStartMs": 938637,
+    "dDurationMs": 2213,
+    "segs": [ {
+      "utf8": "And it doesn't really matter --"
+    } ]
+  }, {
+    "tStartMs": 940874,
+    "dDurationMs": 3201,
+    "segs": [ {
+      "utf8": "I don't want you understand\nwhy it doesn't have the if statement,"
+    } ]
+  }, {
+    "tStartMs": 944099,
+    "dDurationMs": 1342,
+    "segs": [ {
+      "utf8": "but I want you to understand"
+    } ]
+  }, {
+    "tStartMs": 945465,
+    "dDurationMs": 2625,
+    "segs": [ {
+      "utf8": "that sometimes you can see\na problem in a different way"
+    } ]
+  }, {
+    "tStartMs": 948114,
+    "dDurationMs": 3354,
+    "segs": [ {
+      "utf8": "and rewrite it so that\na special case goes away"
+    } ]
+  }, {
+    "tStartMs": 951492,
+    "dDurationMs": 1877,
+    "segs": [ {
+      "utf8": "and becomes the normal case."
+    } ]
+  }, {
+    "tStartMs": 953393,
+    "dDurationMs": 1539,
+    "segs": [ {
+      "utf8": "And that's good code."
+    } ]
+  }, {
+    "tStartMs": 955328,
+    "dDurationMs": 1550,
+    "segs": [ {
+      "utf8": "But this is simple code."
+    } ]
+  }, {
+    "tStartMs": 956902,
+    "dDurationMs": 1349,
+    "segs": [ {
+      "utf8": "This is CS 101."
+    } ]
+  }, {
+    "tStartMs": 958275,
+    "dDurationMs": 2856,
+    "segs": [ {
+      "utf8": "This is not important --\nalthough, details are important."
+    } ]
+  }, {
+    "tStartMs": 961798,
+    "dDurationMs": 4078,
+    "segs": [ {
+      "utf8": "To me, the sign of people\nI really want to work with"
+    } ]
+  }, {
+    "tStartMs": 965900,
+    "dDurationMs": 2673,
+    "segs": [ {
+      "utf8": "is that they have good taste,\nwhich is how ..."
+    } ]
+  }, {
+    "tStartMs": 969295,
+    "dDurationMs": 1597,
+    "segs": [ {
+      "utf8": "I sent you this stupid example"
+    } ]
+  }, {
+    "tStartMs": 970916,
+    "dDurationMs": 2344,
+    "segs": [ {
+      "utf8": "that is not relevant\nbecause it's too small."
+    } ]
+  }, {
+    "tStartMs": 973743,
+    "dDurationMs": 2142,
+    "segs": [ {
+      "utf8": "Good taste is much bigger than this."
+    } ]
+  }, {
+    "tStartMs": 975909,
+    "dDurationMs": 4021,
+    "segs": [ {
+      "utf8": "Good taste is about really\nseeing the big patterns"
+    } ]
+  }, {
+    "tStartMs": 979954,
+    "dDurationMs": 4458,
+    "segs": [ {
+      "utf8": "and kind of instinctively knowing\nwhat's the right way to do things."
+    } ]
+  }, {
+    "tStartMs": 984436,
+    "dDurationMs": 2657,
+    "segs": [ {
+      "utf8": "CA: OK, so we're putting\nthe pieces together here now."
+    } ]
+  }, {
+    "tStartMs": 987736,
+    "dDurationMs": 1467,
+    "segs": [ {
+      "utf8": "You have taste,"
+    } ]
+  }, {
+    "tStartMs": 990057,
+    "dDurationMs": 2337,
+    "segs": [ {
+      "utf8": "in a way that's meaningful\nto software people."
+    } ]
+  }, {
+    "tStartMs": 992418,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "You're --"
+    } ]
+  }, {
+    "tStartMs": 993593,
+    "dDurationMs": 1816,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 995433,
+    "dDurationMs": 2561,
+    "segs": [ {
+      "utf8": "LT: I think it was meaningful\nto some people here."
+    } ]
+  }, {
+    "tStartMs": 999967,
+    "dDurationMs": 2917,
+    "segs": [ {
+      "utf8": "CA: You're a very smart computer coder,"
+    } ]
+  }, {
+    "tStartMs": 1002908,
+    "dDurationMs": 1697,
+    "segs": [ {
+      "utf8": "and you're hellish stubborn."
+    } ]
+  }, {
+    "tStartMs": 1005622,
+    "dDurationMs": 1586,
+    "segs": [ {
+      "utf8": "But there must be something else."
+    } ]
+  }, {
+    "tStartMs": 1007232,
+    "dDurationMs": 1623,
+    "segs": [ {
+      "utf8": "I mean, you've changed the future."
+    } ]
+  }, {
+    "tStartMs": 1008879,
+    "dDurationMs": 2963,
+    "segs": [ {
+      "utf8": "You must have the ability\nof these grand visions of the future."
+    } ]
+  }, {
+    "tStartMs": 1011866,
+    "dDurationMs": 1261,
+    "segs": [ {
+      "utf8": "You're a visionary, right?"
+    } ]
+  }, {
+    "tStartMs": 1013151,
+    "dDurationMs": 2591,
+    "segs": [ {
+      "utf8": "LT: I've actually felt slightly\nuncomfortable at TED"
+    } ]
+  }, {
+    "tStartMs": 1015766,
+    "dDurationMs": 2160,
+    "segs": [ {
+      "utf8": "for the last two days,"
+    } ]
+  }, {
+    "tStartMs": 1017950,
+    "dDurationMs": 2595,
+    "segs": [ {
+      "utf8": "because there's a lot\nof vision going on, right?"
+    } ]
+  }, {
+    "tStartMs": 1020569,
+    "dDurationMs": 1697,
+    "segs": [ {
+      "utf8": "And I am not a visionary."
+    } ]
+  }, {
+    "tStartMs": 1022290,
+    "dDurationMs": 2229,
+    "segs": [ {
+      "utf8": "I do not have a five-year plan."
+    } ]
+  }, {
+    "tStartMs": 1024543,
+    "dDurationMs": 1358,
+    "segs": [ {
+      "utf8": "I'm an engineer."
+    } ]
+  }, {
+    "tStartMs": 1025925,
+    "dDurationMs": 1260,
+    "segs": [ {
+      "utf8": "And I think it's really --"
+    } ]
+  }, {
+    "tStartMs": 1027209,
+    "dDurationMs": 2319,
+    "segs": [ {
+      "utf8": "I mean -- I'm perfectly\nhappy with all the people"
+    } ]
+  }, {
+    "tStartMs": 1029552,
+    "dDurationMs": 2751,
+    "segs": [ {
+      "utf8": "who are walking around\nand just staring at the clouds"
+    } ]
+  }, {
+    "tStartMs": 1032327,
+    "dDurationMs": 2851,
+    "segs": [ {
+      "utf8": "and looking at the stars\nand saying, \"I want to go there.\""
+    } ]
+  }, {
+    "tStartMs": 1035202,
+    "dDurationMs": 1452,
+    "segs": [ {
+      "utf8": "But I'm looking at the ground,"
+    } ]
+  }, {
+    "tStartMs": 1036678,
+    "dDurationMs": 2855,
+    "segs": [ {
+      "utf8": "and I want to fix the pothole\nthat's right in front of me"
+    } ]
+  }, {
+    "tStartMs": 1039557,
+    "dDurationMs": 1360,
+    "segs": [ {
+      "utf8": "before I fall in."
+    } ]
+  }, {
+    "tStartMs": 1040941,
+    "dDurationMs": 1619,
+    "segs": [ {
+      "utf8": "This is the kind of person I am."
+    } ]
+  }, {
+    "tStartMs": 1042584,
+    "dDurationMs": 1111,
+    "segs": [ {
+      "utf8": "(Cheers)"
+    } ]
+  }, {
+    "tStartMs": 1043719,
+    "dDurationMs": 1312,
+    "segs": [ {
+      "utf8": "(Applause)"
+    } ]
+  }, {
+    "tStartMs": 1045055,
+    "dDurationMs": 3611,
+    "segs": [ {
+      "utf8": "CA: So you spoke to me last week\nabout these two guys."
+    } ]
+  }, {
+    "tStartMs": 1049358,
+    "dDurationMs": 2435,
+    "segs": [ {
+      "utf8": "Who are they and how\ndo you relate to them?"
+    } ]
+  }, {
+    "tStartMs": 1052239,
+    "dDurationMs": 3602,
+    "segs": [ {
+      "utf8": "LT: Well, so this is kind\nof cliché in technology,"
+    } ]
+  }, {
+    "tStartMs": 1055865,
+    "dDurationMs": 2007,
+    "segs": [ {
+      "utf8": "the whole Tesla versus Edison,"
+    } ]
+  }, {
+    "tStartMs": 1057896,
+    "dDurationMs": 4941,
+    "segs": [ {
+      "utf8": "where Tesla is seen as the visionary\nscientist and crazy idea man."
+    } ]
+  }, {
+    "tStartMs": 1062861,
+    "dDurationMs": 2782,
+    "segs": [ {
+      "utf8": "And people love Tesla."
+    } ]
+  }, {
+    "tStartMs": 1065667,
+    "dDurationMs": 2987,
+    "segs": [ {
+      "utf8": "I mean, there are people who name\ntheir companies after him."
+    } ]
+  }, {
+    "tStartMs": 1068678,
+    "dDurationMs": 1150,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 1071365,
+    "dDurationMs": 2612,
+    "segs": [ {
+      "utf8": "The other person there is Edison,"
+    } ]
+  }, {
+    "tStartMs": 1074001,
+    "dDurationMs": 3507,
+    "segs": [ {
+      "utf8": "who is actually often vilified\nfor being kind of pedestrian"
+    } ]
+  }, {
+    "tStartMs": 1077532,
+    "dDurationMs": 1921,
+    "segs": [ {
+      "utf8": "and is --"
+    } ]
+  }, {
+    "tStartMs": 1079477,
+    "dDurationMs": 2722,
+    "segs": [ {
+      "utf8": "I mean, his most famous quote is,"
+    } ]
+  }, {
+    "tStartMs": 1082223,
+    "dDurationMs": 4714,
+    "segs": [ {
+      "utf8": "\"Genius is one percent inspiration\nand 99 percent perspiration.\""
+    } ]
+  }, {
+    "tStartMs": 1087394,
+    "dDurationMs": 1453,
+    "segs": [ {
+      "utf8": "And I'm in the Edison camp,"
+    } ]
+  }, {
+    "tStartMs": 1088871,
+    "dDurationMs": 2184,
+    "segs": [ {
+      "utf8": "even if people don't always like him."
+    } ]
+  }, {
+    "tStartMs": 1091079,
+    "dDurationMs": 3019,
+    "segs": [ {
+      "utf8": "Because if you actually compare the two,"
+    } ]
+  }, {
+    "tStartMs": 1094122,
+    "dDurationMs": 4533,
+    "segs": [ {
+      "utf8": "Tesla has kind of this mind\ngrab these days,"
+    } ]
+  }, {
+    "tStartMs": 1098679,
+    "dDurationMs": 1999,
+    "segs": [ {
+      "utf8": "but who actually changed the world?"
+    } ]
+  }, {
+    "tStartMs": 1101853,
+    "dDurationMs": 3382,
+    "segs": [ {
+      "utf8": "Edison may not have been a nice person,"
+    } ]
+  }, {
+    "tStartMs": 1105259,
+    "dDurationMs": 3132,
+    "segs": [ {
+      "utf8": "he did a lot of things --"
+    } ]
+  }, {
+    "tStartMs": 1108415,
+    "dDurationMs": 2429,
+    "segs": [ {
+      "utf8": "he was maybe not so intellectual,"
+    } ]
+  }, {
+    "tStartMs": 1110868,
+    "dDurationMs": 2227,
+    "segs": [ {
+      "utf8": "not so visionary."
+    } ]
+  }, {
+    "tStartMs": 1113119,
+    "dDurationMs": 3661,
+    "segs": [ {
+      "utf8": "But I think I'm more\nof an Edison than a Tesla."
+    } ]
+  }, {
+    "tStartMs": 1117669,
+    "dDurationMs": 2438,
+    "segs": [ {
+      "utf8": "CA: So our theme at TED\nthis week is dreams --"
+    } ]
+  }, {
+    "tStartMs": 1120131,
+    "dDurationMs": 1347,
+    "segs": [ {
+      "utf8": "big, bold, audacious dreams."
+    } ]
+  }, {
+    "tStartMs": 1121502,
+    "dDurationMs": 1802,
+    "segs": [ {
+      "utf8": "You're really the antidote to that."
+    } ]
+  }, {
+    "tStartMs": 1123328,
+    "dDurationMs": 2109,
+    "segs": [ {
+      "utf8": "LT: I'm trying to dial it down a bit, yes."
+    } ]
+  }, {
+    "tStartMs": 1125461,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "CA: That's good."
+    } ]
+  }, {
+    "tStartMs": 1126636,
+    "dDurationMs": 1080,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 1127740,
+    "dDurationMs": 1605,
+    "segs": [ {
+      "utf8": "We embrace you, we embrace you."
+    } ]
+  }, {
+    "tStartMs": 1131046,
+    "dDurationMs": 2749,
+    "segs": [ {
+      "utf8": "Companies like Google and many\nothers have made, arguably,"
+    } ]
+  }, {
+    "tStartMs": 1133819,
+    "dDurationMs": 2206,
+    "segs": [ {
+      "utf8": "like, billions of dollars\nout of your software."
+    } ]
+  }, {
+    "tStartMs": 1136049,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "Does that piss you off?"
+    } ]
+  }, {
+    "tStartMs": 1137224,
+    "dDurationMs": 1151,
+    "segs": [ {
+      "utf8": "LT: No."
+    } ]
+  }, {
+    "tStartMs": 1138399,
+    "dDurationMs": 2634,
+    "segs": [ {
+      "utf8": "No, it doesn't piss me off\nfor several reasons."
+    } ]
+  }, {
+    "tStartMs": 1141057,
+    "dDurationMs": 2010,
+    "segs": [ {
+      "utf8": "And one of them is, I'm doing fine."
+    } ]
+  }, {
+    "tStartMs": 1143091,
+    "dDurationMs": 1296,
+    "segs": [ {
+      "utf8": "I'm really doing fine."
+    } ]
+  }, {
+    "tStartMs": 1144942,
+    "dDurationMs": 1584,
+    "segs": [ {
+      "utf8": "But the other reason is --"
+    } ]
+  }, {
+    "tStartMs": 1146550,
+    "dDurationMs": 5327,
+    "segs": [ {
+      "utf8": "I mean, without doing the whole\nopen source and really letting go thing,"
+    } ]
+  }, {
+    "tStartMs": 1151901,
+    "dDurationMs": 2226,
+    "segs": [ {
+      "utf8": "Linux would never have been what it is."
+    } ]
+  }, {
+    "tStartMs": 1154151,
+    "dDurationMs": 5096,
+    "segs": [ {
+      "utf8": "And it's brought experiences\nI don't really enjoy, public talking,"
+    } ]
+  }, {
+    "tStartMs": 1159271,
+    "dDurationMs": 2151,
+    "segs": [ {
+      "utf8": "but at the same time,\nthis is an experience."
+    } ]
+  }, {
+    "tStartMs": 1161446,
+    "dDurationMs": 1280,
+    "segs": [ {
+      "utf8": "Trust me."
+    } ]
+  }, {
+    "tStartMs": 1163238,
+    "dDurationMs": 5143,
+    "segs": [ {
+      "utf8": "So there's a lot of things going on\nthat make me a very happy man"
+    } ]
+  }, {
+    "tStartMs": 1168405,
+    "dDurationMs": 2529,
+    "segs": [ {
+      "utf8": "and thinking I did the right choices."
+    } ]
+  }, {
+    "tStartMs": 1170958,
+    "dDurationMs": 1912,
+    "segs": [ {
+      "utf8": "CA: Is the open source idea --"
+    } ]
+  }, {
+    "tStartMs": 1172894,
+    "dDurationMs": 1636,
+    "segs": [ {
+      "utf8": "this is, I think we'll end here --"
+    } ]
+  }, {
+    "tStartMs": 1174554,
+    "dDurationMs": 4054,
+    "segs": [ {
+      "utf8": "is the open source idea\nfully realized now in the world,"
+    } ]
+  }, {
+    "tStartMs": 1178632,
+    "dDurationMs": 3018,
+    "segs": [ {
+      "utf8": "or is there more that it could go,"
+    } ]
+  }, {
+    "tStartMs": 1181674,
+    "dDurationMs": 2015,
+    "segs": [ {
+      "utf8": "are there more things that it could do?"
+    } ]
+  }, {
+    "tStartMs": 1184738,
+    "dDurationMs": 2234,
+    "segs": [ {
+      "utf8": "LT: So, I'm of two minds there."
+    } ]
+  }, {
+    "tStartMs": 1186996,
+    "dDurationMs": 4486,
+    "segs": [ {
+      "utf8": "I think one reason open source\nworks so well in code"
+    } ]
+  }, {
+    "tStartMs": 1191506,
+    "dDurationMs": 2409,
+    "segs": [ {
+      "utf8": "is that at the end of the day,"
+    } ]
+  }, {
+    "tStartMs": 1193939,
+    "dDurationMs": 3246,
+    "segs": [ {
+      "utf8": "code tends to be somewhat black and white."
+    } ]
+  }, {
+    "tStartMs": 1197209,
+    "dDurationMs": 4157,
+    "segs": [ {
+      "utf8": "There's often a fairly good way to decide,"
+    } ]
+  }, {
+    "tStartMs": 1201390,
+    "dDurationMs": 3946,
+    "segs": [ {
+      "utf8": "this is done correctly\nand this is not done well."
+    } ]
+  }, {
+    "tStartMs": 1205360,
+    "dDurationMs": 2378,
+    "segs": [ {
+      "utf8": "Code either works or it doesn't,"
+    } ]
+  }, {
+    "tStartMs": 1207762,
+    "dDurationMs": 4608,
+    "segs": [ {
+      "utf8": "which means that there's less\nroom for arguments."
+    } ]
+  }, {
+    "tStartMs": 1212394,
+    "dDurationMs": 3631,
+    "segs": [ {
+      "utf8": "And we have arguments despite this, right?"
+    } ]
+  }, {
+    "tStartMs": 1216049,
+    "dDurationMs": 1915,
+    "segs": [ {
+      "utf8": "In many other areas --"
+    } ]
+  }, {
+    "tStartMs": 1217988,
+    "dDurationMs": 3741,
+    "segs": [ {
+      "utf8": "I mean, people have talked about\nopen politics and things like that --"
+    } ]
+  }, {
+    "tStartMs": 1221753,
+    "dDurationMs": 2949,
+    "segs": [ {
+      "utf8": "and it's really hard sometimes to say"
+    } ]
+  }, {
+    "tStartMs": 1224726,
+    "dDurationMs": 3757,
+    "segs": [ {
+      "utf8": "that, yes, you can apply the same\nprinciples in some other areas"
+    } ]
+  }, {
+    "tStartMs": 1228507,
+    "dDurationMs": 5439,
+    "segs": [ {
+      "utf8": "just because the black and white\nturns into not just gray,"
+    } ]
+  }, {
+    "tStartMs": 1233970,
+    "dDurationMs": 1603,
+    "segs": [ {
+      "utf8": "but different colors."
+    } ]
+  }, {
+    "tStartMs": 1236339,
+    "dDurationMs": 4366,
+    "segs": [ {
+      "utf8": "So, obviously open source in science\nis making a comeback."
+    } ]
+  }, {
+    "tStartMs": 1240729,
+    "dDurationMs": 1634,
+    "segs": [ {
+      "utf8": "Science was there first."
+    } ]
+  }, {
+    "tStartMs": 1242387,
+    "dDurationMs": 2667,
+    "segs": [ {
+      "utf8": "But then science ended up\nbeing pretty closed,"
+    } ]
+  }, {
+    "tStartMs": 1245078,
+    "dDurationMs": 3624,
+    "segs": [ {
+      "utf8": "with very expensive journals\nand some of that going on."
+    } ]
+  }, {
+    "tStartMs": 1248726,
+    "dDurationMs": 3836,
+    "segs": [ {
+      "utf8": "And open source is making\na comeback in science,"
+    } ]
+  }, {
+    "tStartMs": 1252586,
+    "dDurationMs": 4147,
+    "segs": [ {
+      "utf8": "with things like arXiv and open journals."
+    } ]
+  }, {
+    "tStartMs": 1259262,
+    "dDurationMs": 1953,
+    "segs": [ {
+      "utf8": "Wikipedia changed the world, too."
+    } ]
+  }, {
+    "tStartMs": 1261239,
+    "dDurationMs": 1454,
+    "segs": [ {
+      "utf8": "So there are other examples,"
+    } ]
+  }, {
+    "tStartMs": 1262717,
+    "dDurationMs": 1633,
+    "segs": [ {
+      "utf8": "I'm sure there are more to come."
+    } ]
+  }, {
+    "tStartMs": 1265660,
+    "dDurationMs": 1567,
+    "segs": [ {
+      "utf8": "CA: But you're not a visionary,"
+    } ]
+  }, {
+    "tStartMs": 1267251,
+    "dDurationMs": 1953,
+    "segs": [ {
+      "utf8": "and so it's not up to you to name them."
+    } ]
+  }, {
+    "tStartMs": 1269228,
+    "dDurationMs": 1159,
+    "segs": [ {
+      "utf8": "LT: No."
+    } ]
+  }, {
+    "tStartMs": 1270411,
+    "dDurationMs": 1048,
+    "segs": [ {
+      "utf8": "(Laughter)"
+    } ]
+  }, {
+    "tStartMs": 1271483,
+    "dDurationMs": 1964,
+    "segs": [ {
+      "utf8": "It's up to you guys to make them, right?"
+    } ]
+  }, {
+    "tStartMs": 1273471,
+    "dDurationMs": 1263,
+    "segs": [ {
+      "utf8": "CA: Exactly."
+    } ]
+  }, {
+    "tStartMs": 1274758,
+    "dDurationMs": 1158,
+    "segs": [ {
+      "utf8": "Linus Torvalds,"
+    } ]
+  }, {
+    "tStartMs": 1275940,
+    "dDurationMs": 2245,
+    "segs": [ {
+      "utf8": "thank you for Linux,\nthank you for the Internet,"
+    } ]
+  }, {
+    "tStartMs": 1278209,
+    "dDurationMs": 1865,
+    "segs": [ {
+      "utf8": "thank you for all those Android phones."
+    } ]
+  }, {
+    "tStartMs": 1280098,
+    "dDurationMs": 3197,
+    "segs": [ {
+      "utf8": "Thank you for coming here to TED\nand revealing so much of yourself."
+    } ]
+  }, {
+    "tStartMs": 1283319,
+    "dDurationMs": 1152,
+    "segs": [ {
+      "utf8": "LT: Thank you."
+    } ]
+  }, {
+    "tStartMs": 1284495,
+    "dDurationMs": 4440,
+    "segs": [ {
+      "utf8": "(Applause)"
+    } ]
+  } ]
+}

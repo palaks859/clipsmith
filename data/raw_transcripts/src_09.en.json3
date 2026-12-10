@@ -1,0 +1,2551 @@
+{
+  "wireMagic": "pb3",
+  "pens": [ {
+  
+  } ],
+  "wsWinStyles": [ {
+  
+  } ],
+  "wpWinPositions": [ {
+  
+  } ],
+  "events": [ {
+    "tStartMs": 0,
+    "dDurationMs": 1967,
+    "segs": [ {
+      "utf8": "In the last chapter, you and I started to step"
+    } ]
+  }, {
+    "tStartMs": 1967,
+    "dDurationMs": 2053,
+    "segs": [ {
+      "utf8": "through the internal workings of a transformer."
+    } ]
+  }, {
+    "tStartMs": 4560,
+    "dDurationMs": 3320,
+    "segs": [ {
+      "utf8": "This is one of the key pieces of technology inside large language models,"
+    } ]
+  }, {
+    "tStartMs": 7880,
+    "dDurationMs": 2320,
+    "segs": [ {
+      "utf8": "and a lot of other tools in the modern wave of AI."
+    } ]
+  }, {
+    "tStartMs": 10980,
+    "dDurationMs": 4540,
+    "segs": [ {
+      "utf8": "It first hit the scene in a now-famous 2017 paper called Attention is All You Need,"
+    } ]
+  }, {
+    "tStartMs": 15520,
+    "dDurationMs": 4266,
+    "segs": [ {
+      "utf8": "and in this chapter you and I will dig into what this attention mechanism is,"
+    } ]
+  }, {
+    "tStartMs": 19786,
+    "dDurationMs": 1914,
+    "segs": [ {
+      "utf8": "visualizing how it processes data."
+    } ]
+  }, {
+    "tStartMs": 26140,
+    "dDurationMs": 3400,
+    "segs": [ {
+      "utf8": "As a quick recap, here's the important context I want you to have in mind."
+    } ]
+  }, {
+    "tStartMs": 30000,
+    "dDurationMs": 2950,
+    "segs": [ {
+      "utf8": "The goal of the model that you and I are studying is to"
+    } ]
+  }, {
+    "tStartMs": 32950,
+    "dDurationMs": 3110,
+    "segs": [ {
+      "utf8": "take in a piece of text and predict what word comes next."
+    } ]
+  }, {
+    "tStartMs": 36860,
+    "dDurationMs": 3477,
+    "segs": [ {
+      "utf8": "The input text is broken up into little pieces that we call tokens,"
+    } ]
+  }, {
+    "tStartMs": 40337,
+    "dDurationMs": 2646,
+    "segs": [ {
+      "utf8": "and these are very often words or pieces of words,"
+    } ]
+  }, {
+    "tStartMs": 42983,
+    "dDurationMs": 4256,
+    "segs": [ {
+      "utf8": "but just to make the examples in this video easier for you and me to think about,"
+    } ]
+  }, {
+    "tStartMs": 47239,
+    "dDurationMs": 3321,
+    "segs": [ {
+      "utf8": "let's simplify by pretending that tokens are always just words."
+    } ]
+  }, {
+    "tStartMs": 51480,
+    "dDurationMs": 3057,
+    "segs": [ {
+      "utf8": "The first step in a transformer is to associate each token"
+    } ]
+  }, {
+    "tStartMs": 54537,
+    "dDurationMs": 3163,
+    "segs": [ {
+      "utf8": "with a high-dimensional vector, what we call its embedding."
+    } ]
+  }, {
+    "tStartMs": 57700,
+    "dDurationMs": 4310,
+    "segs": [ {
+      "utf8": "The most important idea I want you to have in mind is how directions in this"
+    } ]
+  }, {
+    "tStartMs": 62010,
+    "dDurationMs": 4990,
+    "segs": [ {
+      "utf8": "high-dimensional space of all possible embeddings can correspond with semantic meaning."
+    } ]
+  }, {
+    "tStartMs": 67680,
+    "dDurationMs": 4036,
+    "segs": [ {
+      "utf8": "In the last chapter we saw an example for how direction can correspond to gender,"
+    } ]
+  }, {
+    "tStartMs": 71716,
+    "dDurationMs": 3788,
+    "segs": [ {
+      "utf8": "in the sense that adding a certain step in this space can take you from the"
+    } ]
+  }, {
+    "tStartMs": 75504,
+    "dDurationMs": 4136,
+    "segs": [ {
+      "utf8": "embedding of a masculine noun to the embedding of the corresponding feminine noun."
+    } ]
+  }, {
+    "tStartMs": 80160,
+    "dDurationMs": 3435,
+    "segs": [ {
+      "utf8": "That's just one example you could imagine how many other directions in this"
+    } ]
+  }, {
+    "tStartMs": 83595,
+    "dDurationMs": 3985,
+    "segs": [ {
+      "utf8": "high-dimensional space could correspond to numerous other aspects of a word's meaning."
+    } ]
+  }, {
+    "tStartMs": 88800,
+    "dDurationMs": 3735,
+    "segs": [ {
+      "utf8": "The aim of a transformer is to progressively adjust these embeddings"
+    } ]
+  }, {
+    "tStartMs": 92535,
+    "dDurationMs": 2910,
+    "segs": [ {
+      "utf8": "so that they don't merely encode an individual word,"
+    } ]
+  }, {
+    "tStartMs": 95445,
+    "dDurationMs": 3735,
+    "segs": [ {
+      "utf8": "but instead they bake in some much, much richer contextual meaning."
+    } ]
+  }, {
+    "tStartMs": 100140,
+    "dDurationMs": 3516,
+    "segs": [ {
+      "utf8": "I should say up front that a lot of people find the attention mechanism,"
+    } ]
+  }, {
+    "tStartMs": 103656,
+    "dDurationMs": 2394,
+    "segs": [ {
+      "utf8": "this key piece in a transformer, very confusing,"
+    } ]
+  }, {
+    "tStartMs": 106050,
+    "dDurationMs": 2930,
+    "segs": [ {
+      "utf8": "so don't worry if it takes some time for things to sink in."
+    } ]
+  }, {
+    "tStartMs": 109440,
+    "dDurationMs": 3256,
+    "segs": [ {
+      "utf8": "I think that before we dive into the computational details and all"
+    } ]
+  }, {
+    "tStartMs": 112696,
+    "dDurationMs": 3109,
+    "segs": [ {
+      "utf8": "the matrix multiplications, it's worth thinking about a couple"
+    } ]
+  }, {
+    "tStartMs": 115805,
+    "dDurationMs": 3355,
+    "segs": [ {
+      "utf8": "examples for the kind of behavior that we want attention to enable."
+    } ]
+  }, {
+    "tStartMs": 120140,
+    "dDurationMs": 4195,
+    "segs": [ {
+      "utf8": "Consider the phrases American shrew mole, one mole of carbon dioxide,"
+    } ]
+  }, {
+    "tStartMs": 124335,
+    "dDurationMs": 1885,
+    "segs": [ {
+      "utf8": "and take a biopsy of the mole."
+    } ]
+  }, {
+    "tStartMs": 126700,
+    "dDurationMs": 3276,
+    "segs": [ {
+      "utf8": "You and I know that the word mole has different meanings in each one of these,"
+    } ]
+  }, {
+    "tStartMs": 129976,
+    "dDurationMs": 924,
+    "segs": [ {
+      "utf8": "based on the context."
+    } ]
+  }, {
+    "tStartMs": 131360,
+    "dDurationMs": 3715,
+    "segs": [ {
+      "utf8": "But after the first step of a transformer, the one that breaks up the text"
+    } ]
+  }, {
+    "tStartMs": 135075,
+    "dDurationMs": 3765,
+    "segs": [ {
+      "utf8": "and associates each token with a vector, the vector that's associated with"
+    } ]
+  }, {
+    "tStartMs": 138840,
+    "dDurationMs": 2310,
+    "segs": [ {
+      "utf8": "mole would be the same in all of these cases,"
+    } ]
+  }, {
+    "tStartMs": 141150,
+    "dDurationMs": 3765,
+    "segs": [ {
+      "utf8": "because this initial token embedding is effectively a lookup table with no"
+    } ]
+  }, {
+    "tStartMs": 144915,
+    "dDurationMs": 1305,
+    "segs": [ {
+      "utf8": "reference to the context."
+    } ]
+  }, {
+    "tStartMs": 146620,
+    "dDurationMs": 3341,
+    "segs": [ {
+      "utf8": "It's only in the next step of the transformer that the surrounding"
+    } ]
+  }, {
+    "tStartMs": 149961,
+    "dDurationMs": 3139,
+    "segs": [ {
+      "utf8": "embeddings have the chance to pass information into this one."
+    } ]
+  }, {
+    "tStartMs": 153820,
+    "dDurationMs": 4468,
+    "segs": [ {
+      "utf8": "The picture you might have in mind is that there are multiple distinct directions in"
+    } ]
+  }, {
+    "tStartMs": 158288,
+    "dDurationMs": 4203,
+    "segs": [ {
+      "utf8": "this embedding space encoding the multiple distinct meanings of the word mole,"
+    } ]
+  }, {
+    "tStartMs": 162491,
+    "dDurationMs": 4628,
+    "segs": [ {
+      "utf8": "and that a well-trained attention block calculates what you need to add to the generic"
+    } ]
+  }, {
+    "tStartMs": 167119,
+    "dDurationMs": 4681,
+    "segs": [ {
+      "utf8": "embedding to move it to one of these specific directions, as a function of the context."
+    } ]
+  }, {
+    "tStartMs": 173300,
+    "dDurationMs": 2880,
+    "segs": [ {
+      "utf8": "To take another example, consider the embedding of the word tower."
+    } ]
+  }, {
+    "tStartMs": 177060,
+    "dDurationMs": 4007,
+    "segs": [ {
+      "utf8": "This is presumably some very generic, non-specific direction in the space,"
+    } ]
+  }, {
+    "tStartMs": 181067,
+    "dDurationMs": 2653,
+    "segs": [ {
+      "utf8": "associated with lots of other large, tall nouns."
+    } ]
+  }, {
+    "tStartMs": 184020,
+    "dDurationMs": 2569,
+    "segs": [ {
+      "utf8": "If this word was immediately preceded by Eiffel,"
+    } ]
+  }, {
+    "tStartMs": 186589,
+    "dDurationMs": 3747,
+    "segs": [ {
+      "utf8": "you could imagine wanting the mechanism to update this vector so that"
+    } ]
+  }, {
+    "tStartMs": 190336,
+    "dDurationMs": 3960,
+    "segs": [ {
+      "utf8": "it points in a direction that more specifically encodes the Eiffel tower,"
+    } ]
+  }, {
+    "tStartMs": 194296,
+    "dDurationMs": 4764,
+    "segs": [ {
+      "utf8": "maybe correlated with vectors associated with Paris and France and things made of steel."
+    } ]
+  }, {
+    "tStartMs": 199920,
+    "dDurationMs": 2309,
+    "segs": [ {
+      "utf8": "If it was also preceded by the word miniature,"
+    } ]
+  }, {
+    "tStartMs": 202229,
+    "dDurationMs": 2410,
+    "segs": [ {
+      "utf8": "then the vector should be updated even further,"
+    } ]
+  }, {
+    "tStartMs": 204639,
+    "dDurationMs": 2861,
+    "segs": [ {
+      "utf8": "so that it no longer correlates with large, tall things."
+    } ]
+  }, {
+    "tStartMs": 209480,
+    "dDurationMs": 2794,
+    "segs": [ {
+      "utf8": "More generally than just refining the meaning of a word,"
+    } ]
+  }, {
+    "tStartMs": 212274,
+    "dDurationMs": 3393,
+    "segs": [ {
+      "utf8": "the attention block allows the model to move information encoded in"
+    } ]
+  }, {
+    "tStartMs": 215667,
+    "dDurationMs": 3791,
+    "segs": [ {
+      "utf8": "one embedding to that of another, potentially ones that are quite far away,"
+    } ]
+  }, {
+    "tStartMs": 219458,
+    "dDurationMs": 3842,
+    "segs": [ {
+      "utf8": "and potentially with information that's much richer than just a single word."
+    } ]
+  }, {
+    "tStartMs": 223300,
+    "dDurationMs": 4631,
+    "segs": [ {
+      "utf8": "What we saw in the last chapter was how after all of the vectors flow through the"
+    } ]
+  }, {
+    "tStartMs": 227931,
+    "dDurationMs": 2973,
+    "segs": [ {
+      "utf8": "network, including many different attention blocks,"
+    } ]
+  }, {
+    "tStartMs": 230904,
+    "dDurationMs": 4803,
+    "segs": [ {
+      "utf8": "the computation you perform to produce a prediction of the next token is entirely a"
+    } ]
+  }, {
+    "tStartMs": 235707,
+    "dDurationMs": 2573,
+    "segs": [ {
+      "utf8": "function of the last vector in the sequence."
+    } ]
+  }, {
+    "tStartMs": 239100,
+    "dDurationMs": 4350,
+    "segs": [ {
+      "utf8": "Imagine, for example, that the text you input is most of an entire mystery novel,"
+    } ]
+  }, {
+    "tStartMs": 243450,
+    "dDurationMs": 4350,
+    "segs": [ {
+      "utf8": "all the way up to a point near the end, which reads, therefore the murderer was."
+    } ]
+  }, {
+    "tStartMs": 248400,
+    "dDurationMs": 3057,
+    "segs": [ {
+      "utf8": "If the model is going to accurately predict the next word,"
+    } ]
+  }, {
+    "tStartMs": 251457,
+    "dDurationMs": 4586,
+    "segs": [ {
+      "utf8": "that final vector in the sequence, which began its life simply embedding the word was,"
+    } ]
+  }, {
+    "tStartMs": 256043,
+    "dDurationMs": 4270,
+    "segs": [ {
+      "utf8": "will have to have been updated by all of the attention blocks to represent much,"
+    } ]
+  }, {
+    "tStartMs": 260313,
+    "dDurationMs": 4006,
+    "segs": [ {
+      "utf8": "much more than any individual word, somehow encoding all of the information"
+    } ]
+  }, {
+    "tStartMs": 264319,
+    "dDurationMs": 3901,
+    "segs": [ {
+      "utf8": "from the full context window that's relevant to predicting the next word."
+    } ]
+  }, {
+    "tStartMs": 269500,
+    "dDurationMs": 3080,
+    "segs": [ {
+      "utf8": "To step through the computations, though, let's take a much simpler example."
+    } ]
+  }, {
+    "tStartMs": 272980,
+    "dDurationMs": 2410,
+    "segs": [ {
+      "utf8": "Imagine that the input includes the phrase, a"
+    } ]
+  }, {
+    "tStartMs": 275390,
+    "dDurationMs": 2570,
+    "segs": [ {
+      "utf8": "fluffy blue creature roamed the verdant forest."
+    } ]
+  }, {
+    "tStartMs": 278460,
+    "dDurationMs": 4160,
+    "segs": [ {
+      "utf8": "And for the moment, suppose that the only type of update that we care about"
+    } ]
+  }, {
+    "tStartMs": 282620,
+    "dDurationMs": 4160,
+    "segs": [ {
+      "utf8": "is having the adjectives adjust the meanings of their corresponding nouns."
+    } ]
+  }, {
+    "tStartMs": 287000,
+    "dDurationMs": 3720,
+    "segs": [ {
+      "utf8": "What I'm about to describe is what we would call a single head of attention,"
+    } ]
+  }, {
+    "tStartMs": 290720,
+    "dDurationMs": 4210,
+    "segs": [ {
+      "utf8": "and later we will see how the attention block consists of many different heads run in"
+    } ]
+  }, {
+    "tStartMs": 294930,
+    "dDurationMs": 490,
+    "segs": [ {
+      "utf8": "parallel."
+    } ]
+  }, {
+    "tStartMs": 296140,
+    "dDurationMs": 3695,
+    "segs": [ {
+      "utf8": "Again, the initial embedding for each word is some high dimensional vector"
+    } ]
+  }, {
+    "tStartMs": 299835,
+    "dDurationMs": 3545,
+    "segs": [ {
+      "utf8": "that only encodes the meaning of that particular word with no context."
+    } ]
+  }, {
+    "tStartMs": 304000,
+    "dDurationMs": 1220,
+    "segs": [ {
+      "utf8": "Actually, that's not quite true."
+    } ]
+  }, {
+    "tStartMs": 305380,
+    "dDurationMs": 2260,
+    "segs": [ {
+      "utf8": "They also encode the position of the word."
+    } ]
+  }, {
+    "tStartMs": 307980,
+    "dDurationMs": 3640,
+    "segs": [ {
+      "utf8": "There's a lot more to say about the specific way that positions are encoded,"
+    } ]
+  }, {
+    "tStartMs": 311620,
+    "dDurationMs": 3592,
+    "segs": [ {
+      "utf8": "but right now, all you need to know is that the entries of this vector are"
+    } ]
+  }, {
+    "tStartMs": 315212,
+    "dDurationMs": 3688,
+    "segs": [ {
+      "utf8": "enough to tell you both what the word is and where it exists in the context."
+    } ]
+  }, {
+    "tStartMs": 319500,
+    "dDurationMs": 2160,
+    "segs": [ {
+      "utf8": "Let's go ahead and denote these embeddings with the letter e."
+    } ]
+  }, {
+    "tStartMs": 322420,
+    "dDurationMs": 3630,
+    "segs": [ {
+      "utf8": "The goal is to have a series of computations produce a new refined"
+    } ]
+  }, {
+    "tStartMs": 326050,
+    "dDurationMs": 3575,
+    "segs": [ {
+      "utf8": "set of embeddings where, for example, those corresponding to the"
+    } ]
+  }, {
+    "tStartMs": 329625,
+    "dDurationMs": 3795,
+    "segs": [ {
+      "utf8": "nouns have ingested the meaning from their corresponding adjectives."
+    } ]
+  }, {
+    "tStartMs": 333900,
+    "dDurationMs": 3249,
+    "segs": [ {
+      "utf8": "And playing the deep learning game, we want most of the computations"
+    } ]
+  }, {
+    "tStartMs": 337149,
+    "dDurationMs": 2197,
+    "segs": [ {
+      "utf8": "involved to look like matrix-vector products,"
+    } ]
+  }, {
+    "tStartMs": 339346,
+    "dDurationMs": 2341,
+    "segs": [ {
+      "utf8": "where the matrices are full of tuneable weights,"
+    } ]
+  }, {
+    "tStartMs": 341687,
+    "dDurationMs": 2293,
+    "segs": [ {
+      "utf8": "things that the model will learn based on data."
+    } ]
+  }, {
+    "tStartMs": 344660,
+    "dDurationMs": 3703,
+    "segs": [ {
+      "utf8": "To be clear, I'm making up this example of adjectives updating nouns just to"
+    } ]
+  }, {
+    "tStartMs": 348363,
+    "dDurationMs": 3897,
+    "segs": [ {
+      "utf8": "illustrate the type of behavior that you could imagine an attention head doing."
+    } ]
+  }, {
+    "tStartMs": 352860,
+    "dDurationMs": 4143,
+    "segs": [ {
+      "utf8": "As with so much deep learning, the true behavior is much harder to parse because it's"
+    } ]
+  }, {
+    "tStartMs": 357003,
+    "dDurationMs": 4337,
+    "segs": [ {
+      "utf8": "based on tweaking and tuning a huge number of parameters to minimize some cost function."
+    } ]
+  }, {
+    "tStartMs": 361680,
+    "dDurationMs": 3878,
+    "segs": [ {
+      "utf8": "It's just that as we step through all of different matrices filled with parameters"
+    } ]
+  }, {
+    "tStartMs": 365558,
+    "dDurationMs": 3926,
+    "segs": [ {
+      "utf8": "that are involved in this process, I think it's really helpful to have an imagined"
+    } ]
+  }, {
+    "tStartMs": 369484,
+    "dDurationMs": 3736,
+    "segs": [ {
+      "utf8": "example of something that it could be doing to help keep it all more concrete."
+    } ]
+  }, {
+    "tStartMs": 374140,
+    "dDurationMs": 4012,
+    "segs": [ {
+      "utf8": "For the first step of this process, you might imagine each noun, like creature,"
+    } ]
+  }, {
+    "tStartMs": 378152,
+    "dDurationMs": 3808,
+    "segs": [ {
+      "utf8": "asking the question, hey, are there any adjectives sitting in front of me?"
+    } ]
+  }, {
+    "tStartMs": 382160,
+    "dDurationMs": 3216,
+    "segs": [ {
+      "utf8": "And for the words fluffy and blue, to each be able to answer,"
+    } ]
+  }, {
+    "tStartMs": 385376,
+    "dDurationMs": 2584,
+    "segs": [ {
+      "utf8": "yeah, I'm an adjective and I'm in that position."
+    } ]
+  }, {
+    "tStartMs": 388960,
+    "dDurationMs": 3300,
+    "segs": [ {
+      "utf8": "That question is somehow encoded as yet another vector,"
+    } ]
+  }, {
+    "tStartMs": 392260,
+    "dDurationMs": 3840,
+    "segs": [ {
+      "utf8": "another list of numbers, which we call the query for this word."
+    } ]
+  }, {
+    "tStartMs": 396980,
+    "dDurationMs": 5040,
+    "segs": [ {
+      "utf8": "This query vector though has a much smaller dimension than the embedding vector, say 128."
+    } ]
+  }, {
+    "tStartMs": 402940,
+    "dDurationMs": 3360,
+    "segs": [ {
+      "utf8": "Computing this query looks like taking a certain matrix,"
+    } ]
+  }, {
+    "tStartMs": 406300,
+    "dDurationMs": 3480,
+    "segs": [ {
+      "utf8": "which I'll label wq, and multiplying it by the embedding."
+    } ]
+  }, {
+    "tStartMs": 410960,
+    "dDurationMs": 3210,
+    "segs": [ {
+      "utf8": "Compressing things a bit, let's write that query vector as q,"
+    } ]
+  }, {
+    "tStartMs": 414170,
+    "dDurationMs": 3842,
+    "segs": [ {
+      "utf8": "and then anytime you see me put a matrix next to an arrow like this one,"
+    } ]
+  }, {
+    "tStartMs": 418012,
+    "dDurationMs": 4630,
+    "segs": [ {
+      "utf8": "it's meant to represent that multiplying this matrix by the vector at the arrow's start"
+    } ]
+  }, {
+    "tStartMs": 422642,
+    "dDurationMs": 2158,
+    "segs": [ {
+      "utf8": "gives you the vector at the arrow's end."
+    } ]
+  }, {
+    "tStartMs": 425860,
+    "dDurationMs": 4351,
+    "segs": [ {
+      "utf8": "In this case, you multiply this matrix by all of the embeddings in the context,"
+    } ]
+  }, {
+    "tStartMs": 430211,
+    "dDurationMs": 2369,
+    "segs": [ {
+      "utf8": "producing one query vector for each token."
+    } ]
+  }, {
+    "tStartMs": 433740,
+    "dDurationMs": 2641,
+    "segs": [ {
+      "utf8": "The entries of this matrix are parameters of the model,"
+    } ]
+  }, {
+    "tStartMs": 436381,
+    "dDurationMs": 3313,
+    "segs": [ {
+      "utf8": "which means the true behavior is learned from data, and in practice,"
+    } ]
+  }, {
+    "tStartMs": 439694,
+    "dDurationMs": 3746,
+    "segs": [ {
+      "utf8": "what this matrix does in a particular attention head is challenging to parse."
+    } ]
+  }, {
+    "tStartMs": 443900,
+    "dDurationMs": 3996,
+    "segs": [ {
+      "utf8": "But for our sake, imagining an example that we might hope that it would learn,"
+    } ]
+  }, {
+    "tStartMs": 447896,
+    "dDurationMs": 3535,
+    "segs": [ {
+      "utf8": "we'll suppose that this query matrix maps the embeddings of nouns to"
+    } ]
+  }, {
+    "tStartMs": 451431,
+    "dDurationMs": 3484,
+    "segs": [ {
+      "utf8": "certain directions in this smaller query space that somehow encodes"
+    } ]
+  }, {
+    "tStartMs": 454915,
+    "dDurationMs": 3125,
+    "segs": [ {
+      "utf8": "the notion of looking for adjectives in preceding positions."
+    } ]
+  }, {
+    "tStartMs": 458780,
+    "dDurationMs": 2660,
+    "segs": [ {
+      "utf8": "As to what it does to other embeddings, who knows?"
+    } ]
+  }, {
+    "tStartMs": 461720,
+    "dDurationMs": 2620,
+    "segs": [ {
+      "utf8": "Maybe it simultaneously tries to accomplish some other goal with those."
+    } ]
+  }, {
+    "tStartMs": 464540,
+    "dDurationMs": 2620,
+    "segs": [ {
+      "utf8": "Right now, we're laser focused on the nouns."
+    } ]
+  }, {
+    "tStartMs": 467280,
+    "dDurationMs": 4318,
+    "segs": [ {
+      "utf8": "At the same time, associated with this is a second matrix called the key matrix,"
+    } ]
+  }, {
+    "tStartMs": 471598,
+    "dDurationMs": 3022,
+    "segs": [ {
+      "utf8": "which you also multiply by every one of the embeddings."
+    } ]
+  }, {
+    "tStartMs": 475280,
+    "dDurationMs": 3220,
+    "segs": [ {
+      "utf8": "This produces a second sequence of vectors that we call the keys."
+    } ]
+  }, {
+    "tStartMs": 479420,
+    "dDurationMs": 3720,
+    "segs": [ {
+      "utf8": "Conceptually, you want to think of the keys as potentially answering the queries."
+    } ]
+  }, {
+    "tStartMs": 483840,
+    "dDurationMs": 4124,
+    "segs": [ {
+      "utf8": "This key matrix is also full of tuneable parameters, and just like the query matrix,"
+    } ]
+  }, {
+    "tStartMs": 487964,
+    "dDurationMs": 3436,
+    "segs": [ {
+      "utf8": "it maps the embedding vectors to that same smaller dimensional space."
+    } ]
+  }, {
+    "tStartMs": 492200,
+    "dDurationMs": 4820,
+    "segs": [ {
+      "utf8": "You think of the keys as matching the queries whenever they closely align with each other."
+    } ]
+  }, {
+    "tStartMs": 497460,
+    "dDurationMs": 4693,
+    "segs": [ {
+      "utf8": "In our example, you would imagine that the key matrix maps the adjectives like fluffy and"
+    } ]
+  }, {
+    "tStartMs": 502153,
+    "dDurationMs": 4587,
+    "segs": [ {
+      "utf8": "blue to vectors that are closely aligned with the query produced by the word creature."
+    } ]
+  }, {
+    "tStartMs": 507200,
+    "dDurationMs": 2914,
+    "segs": [ {
+      "utf8": "To measure how well each key matches each query,"
+    } ]
+  }, {
+    "tStartMs": 510114,
+    "dDurationMs": 3886,
+    "segs": [ {
+      "utf8": "you compute a dot product between each possible key-query pair."
+    } ]
+  }, {
+    "tStartMs": 514480,
+    "dDurationMs": 2625,
+    "segs": [ {
+      "utf8": "I like to visualize a grid full of a bunch of dots,"
+    } ]
+  }, {
+    "tStartMs": 517105,
+    "dDurationMs": 3139,
+    "segs": [ {
+      "utf8": "where the bigger dots correspond to the larger dot products,"
+    } ]
+  }, {
+    "tStartMs": 520244,
+    "dDurationMs": 2316,
+    "segs": [ {
+      "utf8": "the places where the keys and queries align."
+    } ]
+  }, {
+    "tStartMs": 523280,
+    "dDurationMs": 4197,
+    "segs": [ {
+      "utf8": "For our adjective noun example, that would look a little more like this,"
+    } ]
+  }, {
+    "tStartMs": 527477,
+    "dDurationMs": 4955,
+    "segs": [ {
+      "utf8": "where if the keys produced by fluffy and blue really do align closely with the query"
+    } ]
+  }, {
+    "tStartMs": 532432,
+    "dDurationMs": 4839,
+    "segs": [ {
+      "utf8": "produced by creature, then the dot products in these two spots would be some large"
+    } ]
+  }, {
+    "tStartMs": 537271,
+    "dDurationMs": 1049,
+    "segs": [ {
+      "utf8": "positive numbers."
+    } ]
+  }, {
+    "tStartMs": 539100,
+    "dDurationMs": 3160,
+    "segs": [ {
+      "utf8": "In the lingo, machine learning people would say that this means the"
+    } ]
+  }, {
+    "tStartMs": 542260,
+    "dDurationMs": 3160,
+    "segs": [ {
+      "utf8": "embeddings of fluffy and blue attend to the embedding of creature."
+    } ]
+  }, {
+    "tStartMs": 546040,
+    "dDurationMs": 3426,
+    "segs": [ {
+      "utf8": "By contrast to the dot product between the key for some other"
+    } ]
+  }, {
+    "tStartMs": 549466,
+    "dDurationMs": 3427,
+    "segs": [ {
+      "utf8": "word like the and the query for creature would be some small"
+    } ]
+  }, {
+    "tStartMs": 552893,
+    "dDurationMs": 3707,
+    "segs": [ {
+      "utf8": "or negative value that reflects that are unrelated to each other."
+    } ]
+  }, {
+    "tStartMs": 557700,
+    "dDurationMs": 3632,
+    "segs": [ {
+      "utf8": "So we have this grid of values that can be any real number from"
+    } ]
+  }, {
+    "tStartMs": 561332,
+    "dDurationMs": 3804,
+    "segs": [ {
+      "utf8": "negative infinity to infinity, giving us a score for how relevant"
+    } ]
+  }, {
+    "tStartMs": 565136,
+    "dDurationMs": 3344,
+    "segs": [ {
+      "utf8": "each word is to updating the meaning of every other word."
+    } ]
+  }, {
+    "tStartMs": 569200,
+    "dDurationMs": 3318,
+    "segs": [ {
+      "utf8": "The way we're about to use these scores is to take a certain"
+    } ]
+  }, {
+    "tStartMs": 572518,
+    "dDurationMs": 3262,
+    "segs": [ {
+      "utf8": "weighted sum along each column, weighted by the relevance."
+    } ]
+  }, {
+    "tStartMs": 576520,
+    "dDurationMs": 3640,
+    "segs": [ {
+      "utf8": "So instead of having values range from negative infinity to infinity,"
+    } ]
+  }, {
+    "tStartMs": 580160,
+    "dDurationMs": 3799,
+    "segs": [ {
+      "utf8": "what we want is for the numbers in these columns to be between 0 and 1,"
+    } ]
+  }, {
+    "tStartMs": 583959,
+    "dDurationMs": 4221,
+    "segs": [ {
+      "utf8": "and for each column to add up to 1, as if they were a probability distribution."
+    } ]
+  }, {
+    "tStartMs": 589280,
+    "dDurationMs": 2940,
+    "segs": [ {
+      "utf8": "If you're coming in from the last chapter, you know what we need to do then."
+    } ]
+  }, {
+    "tStartMs": 592620,
+    "dDurationMs": 4680,
+    "segs": [ {
+      "utf8": "We compute a softmax along each one of these columns to normalize the values."
+    } ]
+  }, {
+    "tStartMs": 600060,
+    "dDurationMs": 3127,
+    "segs": [ {
+      "utf8": "In our picture, after you apply softmax to all of the columns,"
+    } ]
+  }, {
+    "tStartMs": 603187,
+    "dDurationMs": 2673,
+    "segs": [ {
+      "utf8": "we'll fill in the grid with these normalized values."
+    } ]
+  }, {
+    "tStartMs": 606780,
+    "dDurationMs": 3925,
+    "segs": [ {
+      "utf8": "At this point you're safe to think about each column as giving weights according"
+    } ]
+  }, {
+    "tStartMs": 610705,
+    "dDurationMs": 3875,
+    "segs": [ {
+      "utf8": "to how relevant the word on the left is to the corresponding value at the top."
+    } ]
+  }, {
+    "tStartMs": 615080,
+    "dDurationMs": 1760,
+    "segs": [ {
+      "utf8": "We call this grid an attention pattern."
+    } ]
+  }, {
+    "tStartMs": 618080,
+    "dDurationMs": 2155,
+    "segs": [ {
+      "utf8": "Now if you look at the original transformer paper,"
+    } ]
+  }, {
+    "tStartMs": 620235,
+    "dDurationMs": 2585,
+    "segs": [ {
+      "utf8": "there's a really compact way that they write this all down."
+    } ]
+  }, {
+    "tStartMs": 623880,
+    "dDurationMs": 3548,
+    "segs": [ {
+      "utf8": "Here the variables q and k represent the full arrays of query"
+    } ]
+  }, {
+    "tStartMs": 627428,
+    "dDurationMs": 3606,
+    "segs": [ {
+      "utf8": "and key vectors respectively, those little vectors you get by"
+    } ]
+  }, {
+    "tStartMs": 631034,
+    "dDurationMs": 3606,
+    "segs": [ {
+      "utf8": "multiplying the embeddings by the query and the key matrices."
+    } ]
+  }, {
+    "tStartMs": 635160,
+    "dDurationMs": 3903,
+    "segs": [ {
+      "utf8": "This expression up in the numerator is a really compact way to represent"
+    } ]
+  }, {
+    "tStartMs": 639063,
+    "dDurationMs": 3957,
+    "segs": [ {
+      "utf8": "the grid of all possible dot products between pairs of keys and queries."
+    } ]
+  }, {
+    "tStartMs": 644000,
+    "dDurationMs": 4035,
+    "segs": [ {
+      "utf8": "A small technical detail that I didn't mention is that for numerical stability,"
+    } ]
+  }, {
+    "tStartMs": 648035,
+    "dDurationMs": 3167,
+    "segs": [ {
+      "utf8": "it happens to be helpful to divide all of these values by the"
+    } ]
+  }, {
+    "tStartMs": 651202,
+    "dDurationMs": 2758,
+    "segs": [ {
+      "utf8": "square root of the dimension in that key query space."
+    } ]
+  }, {
+    "tStartMs": 654480,
+    "dDurationMs": 3329,
+    "segs": [ {
+      "utf8": "Then this softmax that's wrapped around the full expression"
+    } ]
+  }, {
+    "tStartMs": 657809,
+    "dDurationMs": 2991,
+    "segs": [ {
+      "utf8": "is meant to be understood to apply column by column."
+    } ]
+  }, {
+    "tStartMs": 661640,
+    "dDurationMs": 3060,
+    "segs": [ {
+      "utf8": "As to that v term, we'll talk about it in just a second."
+    } ]
+  }, {
+    "tStartMs": 665020,
+    "dDurationMs": 3440,
+    "segs": [ {
+      "utf8": "Before that, there's one other technical detail that so far I've skipped."
+    } ]
+  }, {
+    "tStartMs": 669040,
+    "dDurationMs": 3959,
+    "segs": [ {
+      "utf8": "During the training process, when you run this model on a given text example,"
+    } ]
+  }, {
+    "tStartMs": 672999,
+    "dDurationMs": 4370,
+    "segs": [ {
+      "utf8": "and all of the weights are slightly adjusted and tuned to either reward or punish it"
+    } ]
+  }, {
+    "tStartMs": 677369,
+    "dDurationMs": 4165,
+    "segs": [ {
+      "utf8": "based on how high a probability it assigns to the true next word in the passage,"
+    } ]
+  }, {
+    "tStartMs": 681534,
+    "dDurationMs": 3908,
+    "segs": [ {
+      "utf8": "it turns out to make the whole training process a lot more efficient if you"
+    } ]
+  }, {
+    "tStartMs": 685442,
+    "dDurationMs": 4113,
+    "segs": [ {
+      "utf8": "simultaneously have it predict every possible next token following each initial"
+    } ]
+  }, {
+    "tStartMs": 689555,
+    "dDurationMs": 2005,
+    "segs": [ {
+      "utf8": "subsequence of tokens in this passage."
+    } ]
+  }, {
+    "tStartMs": 691940,
+    "dDurationMs": 2936,
+    "segs": [ {
+      "utf8": "For example, with the phrase that we've been focusing on,"
+    } ]
+  }, {
+    "tStartMs": 694876,
+    "dDurationMs": 4224,
+    "segs": [ {
+      "utf8": "it might also be predicting what words follow creature and what words follow the."
+    } ]
+  }, {
+    "tStartMs": 699940,
+    "dDurationMs": 2885,
+    "segs": [ {
+      "utf8": "This is really nice, because it means what would otherwise"
+    } ]
+  }, {
+    "tStartMs": 702825,
+    "dDurationMs": 2735,
+    "segs": [ {
+      "utf8": "be a single training example effectively acts as many."
+    } ]
+  }, {
+    "tStartMs": 706100,
+    "dDurationMs": 3330,
+    "segs": [ {
+      "utf8": "For the purposes of our attention pattern, it means that you never"
+    } ]
+  }, {
+    "tStartMs": 709430,
+    "dDurationMs": 2725,
+    "segs": [ {
+      "utf8": "want to allow later words to influence earlier words,"
+    } ]
+  }, {
+    "tStartMs": 712155,
+    "dDurationMs": 3885,
+    "segs": [ {
+      "utf8": "since otherwise they could kind of give away the answer for what comes next."
+    } ]
+  }, {
+    "tStartMs": 716560,
+    "dDurationMs": 3002,
+    "segs": [ {
+      "utf8": "What this means is that we want all of these spots here,"
+    } ]
+  }, {
+    "tStartMs": 719562,
+    "dDurationMs": 3269,
+    "segs": [ {
+      "utf8": "the ones representing later tokens influencing earlier ones,"
+    } ]
+  }, {
+    "tStartMs": 722831,
+    "dDurationMs": 1769,
+    "segs": [ {
+      "utf8": "to somehow be forced to be zero."
+    } ]
+  }, {
+    "tStartMs": 725920,
+    "dDurationMs": 2791,
+    "segs": [ {
+      "utf8": "The simplest thing you might think to do is to set them equal to zero,"
+    } ]
+  }, {
+    "tStartMs": 728711,
+    "dDurationMs": 2553,
+    "segs": [ {
+      "utf8": "but if you did that the columns wouldn't add up to one anymore,"
+    } ]
+  }, {
+    "tStartMs": 731264,
+    "dDurationMs": 1156,
+    "segs": [ {
+      "utf8": "they wouldn't be normalized."
+    } ]
+  }, {
+    "tStartMs": 733120,
+    "dDurationMs": 3289,
+    "segs": [ {
+      "utf8": "So instead, a common way to do this is that before applying softmax,"
+    } ]
+  }, {
+    "tStartMs": 736409,
+    "dDurationMs": 2611,
+    "segs": [ {
+      "utf8": "you set all of those entries to be negative infinity."
+    } ]
+  }, {
+    "tStartMs": 739680,
+    "dDurationMs": 3879,
+    "segs": [ {
+      "utf8": "If you do that, then after applying softmax, all of those get turned into zero,"
+    } ]
+  }, {
+    "tStartMs": 743559,
+    "dDurationMs": 1621,
+    "segs": [ {
+      "utf8": "but the columns stay normalized."
+    } ]
+  }, {
+    "tStartMs": 746000,
+    "dDurationMs": 1540,
+    "segs": [ {
+      "utf8": "This process is called masking."
+    } ]
+  }, {
+    "tStartMs": 747540,
+    "dDurationMs": 3758,
+    "segs": [ {
+      "utf8": "There are versions of attention where you don't apply it, but in our GPT example,"
+    } ]
+  }, {
+    "tStartMs": 751298,
+    "dDurationMs": 3620,
+    "segs": [ {
+      "utf8": "even though this is more relevant during the training phase than it would be,"
+    } ]
+  }, {
+    "tStartMs": 754918,
+    "dDurationMs": 2459,
+    "segs": [ {
+      "utf8": "say, running it as a chatbot or something like that,"
+    } ]
+  }, {
+    "tStartMs": 757377,
+    "dDurationMs": 4083,
+    "segs": [ {
+      "utf8": "you do always apply this masking to prevent later tokens from influencing earlier ones."
+    } ]
+  }, {
+    "tStartMs": 762480,
+    "dDurationMs": 3291,
+    "segs": [ {
+      "utf8": "Another fact that's worth reflecting on about this attention"
+    } ]
+  }, {
+    "tStartMs": 765771,
+    "dDurationMs": 3729,
+    "segs": [ {
+      "utf8": "pattern is how its size is equal to the square of the context size."
+    } ]
+  }, {
+    "tStartMs": 769900,
+    "dDurationMs": 4099,
+    "segs": [ {
+      "utf8": "So this is why context size can be a really huge bottleneck for large language models,"
+    } ]
+  }, {
+    "tStartMs": 773999,
+    "dDurationMs": 1621,
+    "segs": [ {
+      "utf8": "and scaling it up is non-trivial."
+    } ]
+  }, {
+    "tStartMs": 776300,
+    "dDurationMs": 3775,
+    "segs": [ {
+      "utf8": "As you imagine, motivated by a desire for bigger and bigger context windows,"
+    } ]
+  }, {
+    "tStartMs": 780075,
+    "dDurationMs": 4073,
+    "segs": [ {
+      "utf8": "recent years have seen some variations to the attention mechanism aimed at making"
+    } ]
+  }, {
+    "tStartMs": 784148,
+    "dDurationMs": 4172,
+    "segs": [ {
+      "utf8": "context more scalable, but right here, you and I are staying focused on the basics."
+    } ]
+  }, {
+    "tStartMs": 790560,
+    "dDurationMs": 2365,
+    "segs": [ {
+      "utf8": "Okay, great, computing this pattern lets the model"
+    } ]
+  }, {
+    "tStartMs": 792925,
+    "dDurationMs": 2555,
+    "segs": [ {
+      "utf8": "deduce which words are relevant to which other words."
+    } ]
+  }, {
+    "tStartMs": 796020,
+    "dDurationMs": 2490,
+    "segs": [ {
+      "utf8": "Now you need to actually update the embeddings,"
+    } ]
+  }, {
+    "tStartMs": 798510,
+    "dDurationMs": 4290,
+    "segs": [ {
+      "utf8": "allowing words to pass information to whichever other words they're relevant to."
+    } ]
+  }, {
+    "tStartMs": 802800,
+    "dDurationMs": 3962,
+    "segs": [ {
+      "utf8": "For example, you want the embedding of Fluffy to somehow cause a change"
+    } ]
+  }, {
+    "tStartMs": 806762,
+    "dDurationMs": 4075,
+    "segs": [ {
+      "utf8": "to Creature that moves it to a different part of this 12,000-dimensional"
+    } ]
+  }, {
+    "tStartMs": 810837,
+    "dDurationMs": 3683,
+    "segs": [ {
+      "utf8": "embedding space that more specifically encodes a Fluffy creature."
+    } ]
+  }, {
+    "tStartMs": 815460,
+    "dDurationMs": 2863,
+    "segs": [ {
+      "utf8": "What I'm going to do here is first show you the most straightforward"
+    } ]
+  }, {
+    "tStartMs": 818323,
+    "dDurationMs": 2569,
+    "segs": [ {
+      "utf8": "way that you could do this, though there's a slight way that"
+    } ]
+  }, {
+    "tStartMs": 820892,
+    "dDurationMs": 2568,
+    "segs": [ {
+      "utf8": "this gets modified in the context of multi-headed attention."
+    } ]
+  }, {
+    "tStartMs": 824080,
+    "dDurationMs": 3035,
+    "segs": [ {
+      "utf8": "This most straightforward way would be to use a third matrix,"
+    } ]
+  }, {
+    "tStartMs": 827115,
+    "dDurationMs": 4330,
+    "segs": [ {
+      "utf8": "what we call the value matrix, which you multiply by the embedding of that first word,"
+    } ]
+  }, {
+    "tStartMs": 831445,
+    "dDurationMs": 995,
+    "segs": [ {
+      "utf8": "for example Fluffy."
+    } ]
+  }, {
+    "tStartMs": 833300,
+    "dDurationMs": 2586,
+    "segs": [ {
+      "utf8": "The result of this is what you would call a value vector,"
+    } ]
+  }, {
+    "tStartMs": 835886,
+    "dDurationMs": 3267,
+    "segs": [ {
+      "utf8": "and this is something that you add to the embedding of the second word,"
+    } ]
+  }, {
+    "tStartMs": 839153,
+    "dDurationMs": 2767,
+    "segs": [ {
+      "utf8": "in this case something you add to the embedding of Creature."
+    } ]
+  }, {
+    "tStartMs": 842600,
+    "dDurationMs": 4400,
+    "segs": [ {
+      "utf8": "So this value vector lives in the same very high-dimensional space as the embeddings."
+    } ]
+  }, {
+    "tStartMs": 847460,
+    "dDurationMs": 3320,
+    "segs": [ {
+      "utf8": "When you multiply this value matrix by the embedding of a word,"
+    } ]
+  }, {
+    "tStartMs": 850780,
+    "dDurationMs": 4531,
+    "segs": [ {
+      "utf8": "you might think of it as saying, if this word is relevant to adjusting the meaning of"
+    } ]
+  }, {
+    "tStartMs": 855311,
+    "dDurationMs": 4479,
+    "segs": [ {
+      "utf8": "something else, what exactly should be added to the embedding of that something else"
+    } ]
+  }, {
+    "tStartMs": 859790,
+    "dDurationMs": 1370,
+    "segs": [ {
+      "utf8": "in order to reflect this?"
+    } ]
+  }, {
+    "tStartMs": 862140,
+    "dDurationMs": 3828,
+    "segs": [ {
+      "utf8": "Looking back in our diagram, let's set aside all of the keys and the queries,"
+    } ]
+  }, {
+    "tStartMs": 865968,
+    "dDurationMs": 3480,
+    "segs": [ {
+      "utf8": "since after you compute the attention pattern you're done with those,"
+    } ]
+  }, {
+    "tStartMs": 869448,
+    "dDurationMs": 3430,
+    "segs": [ {
+      "utf8": "then you're going to take this value matrix and multiply it by every"
+    } ]
+  }, {
+    "tStartMs": 872878,
+    "dDurationMs": 3182,
+    "segs": [ {
+      "utf8": "one of those embeddings to produce a sequence of value vectors."
+    } ]
+  }, {
+    "tStartMs": 877120,
+    "dDurationMs": 1979,
+    "segs": [ {
+      "utf8": "You might think of these value vectors as being"
+    } ]
+  }, {
+    "tStartMs": 879099,
+    "dDurationMs": 2021,
+    "segs": [ {
+      "utf8": "kind of associated with the corresponding keys."
+    } ]
+  }, {
+    "tStartMs": 882320,
+    "dDurationMs": 3430,
+    "segs": [ {
+      "utf8": "For each column in this diagram, you multiply each of the"
+    } ]
+  }, {
+    "tStartMs": 885750,
+    "dDurationMs": 3490,
+    "segs": [ {
+      "utf8": "value vectors by the corresponding weight in that column."
+    } ]
+  }, {
+    "tStartMs": 890080,
+    "dDurationMs": 2682,
+    "segs": [ {
+      "utf8": "For example here, under the embedding of Creature,"
+    } ]
+  }, {
+    "tStartMs": 892762,
+    "dDurationMs": 4292,
+    "segs": [ {
+      "utf8": "you would be adding large proportions of the value vectors for Fluffy and Blue,"
+    } ]
+  }, {
+    "tStartMs": 897054,
+    "dDurationMs": 4506,
+    "segs": [ {
+      "utf8": "while all of the other value vectors get zeroed out, or at least nearly zeroed out."
+    } ]
+  }, {
+    "tStartMs": 902120,
+    "dDurationMs": 4631,
+    "segs": [ {
+      "utf8": "And then finally, the way to actually update the embedding associated with this column,"
+    } ]
+  }, {
+    "tStartMs": 906751,
+    "dDurationMs": 3141,
+    "segs": [ {
+      "utf8": "previously encoding some context-free meaning of Creature,"
+    } ]
+  }, {
+    "tStartMs": 909892,
+    "dDurationMs": 3247,
+    "segs": [ {
+      "utf8": "you add together all of these rescaled values in the column,"
+    } ]
+  }, {
+    "tStartMs": 913139,
+    "dDurationMs": 3513,
+    "segs": [ {
+      "utf8": "producing a change that you want to add, that I'll label delta-e,"
+    } ]
+  }, {
+    "tStartMs": 916652,
+    "dDurationMs": 2608,
+    "segs": [ {
+      "utf8": "and then you add that to the original embedding."
+    } ]
+  }, {
+    "tStartMs": 919680,
+    "dDurationMs": 3436,
+    "segs": [ {
+      "utf8": "Hopefully what results is a more refined vector encoding the more"
+    } ]
+  }, {
+    "tStartMs": 923116,
+    "dDurationMs": 3384,
+    "segs": [ {
+      "utf8": "contextually rich meaning, like that of a fluffy blue creature."
+    } ]
+  }, {
+    "tStartMs": 927380,
+    "dDurationMs": 2792,
+    "segs": [ {
+      "utf8": "And of course you don't just do this to one embedding,"
+    } ]
+  }, {
+    "tStartMs": 930172,
+    "dDurationMs": 3878,
+    "segs": [ {
+      "utf8": "you apply the same weighted sum across all of the columns in this picture,"
+    } ]
+  }, {
+    "tStartMs": 934050,
+    "dDurationMs": 4240,
+    "segs": [ {
+      "utf8": "producing a sequence of changes, adding all of those changes to the corresponding"
+    } ]
+  }, {
+    "tStartMs": 938290,
+    "dDurationMs": 3929,
+    "segs": [ {
+      "utf8": "embeddings, produces a full sequence of more refined embeddings popping out"
+    } ]
+  }, {
+    "tStartMs": 942219,
+    "dDurationMs": 1241,
+    "segs": [ {
+      "utf8": "of the attention block."
+    } ]
+  }, {
+    "tStartMs": 944860,
+    "dDurationMs": 4240,
+    "segs": [ {
+      "utf8": "Zooming out, this whole process is what you would describe as a single head of attention."
+    } ]
+  }, {
+    "tStartMs": 949600,
+    "dDurationMs": 4641,
+    "segs": [ {
+      "utf8": "As I've described things so far, this process is parameterized by three distinct"
+    } ]
+  }, {
+    "tStartMs": 954241,
+    "dDurationMs": 4699,
+    "segs": [ {
+      "utf8": "matrices, all filled with tunable parameters, the key, the query, and the value."
+    } ]
+  }, {
+    "tStartMs": 959500,
+    "dDurationMs": 3435,
+    "segs": [ {
+      "utf8": "I want to take a moment to continue what we started in the last chapter,"
+    } ]
+  }, {
+    "tStartMs": 962935,
+    "dDurationMs": 4151,
+    "segs": [ {
+      "utf8": "with the scorekeeping where we count up the total number of model parameters using the"
+    } ]
+  }, {
+    "tStartMs": 967086,
+    "dDurationMs": 954,
+    "segs": [ {
+      "utf8": "numbers from GPT-3."
+    } ]
+  }, {
+    "tStartMs": 969300,
+    "dDurationMs": 5737,
+    "segs": [ {
+      "utf8": "These key and query matrices each have 12,288 columns, matching the embedding dimension,"
+    } ]
+  }, {
+    "tStartMs": 975037,
+    "dDurationMs": 4563,
+    "segs": [ {
+      "utf8": "and 128 rows, matching the dimension of that smaller key query space."
+    } ]
+  }, {
+    "tStartMs": 980260,
+    "dDurationMs": 3960,
+    "segs": [ {
+      "utf8": "This gives us an additional 1.5 million or so parameters for each one."
+    } ]
+  }, {
+    "tStartMs": 984860,
+    "dDurationMs": 5263,
+    "segs": [ {
+      "utf8": "If you look at that value matrix by contrast, the way I've described things so"
+    } ]
+  }, {
+    "tStartMs": 990123,
+    "dDurationMs": 5736,
+    "segs": [ {
+      "utf8": "far would suggest that it's a square matrix that has 12,288 columns and 12,288 rows,"
+    } ]
+  }, {
+    "tStartMs": 995859,
+    "dDurationMs": 5061,
+    "segs": [ {
+      "utf8": "since both its inputs and outputs live in this very large embedding space."
+    } ]
+  }, {
+    "tStartMs": 1001500,
+    "dDurationMs": 3640,
+    "segs": [ {
+      "utf8": "If true, that would mean about 150 million added parameters."
+    } ]
+  }, {
+    "tStartMs": 1005660,
+    "dDurationMs": 1640,
+    "segs": [ {
+      "utf8": "And to be clear, you could do that."
+    } ]
+  }, {
+    "tStartMs": 1007420,
+    "dDurationMs": 2340,
+    "segs": [ {
+      "utf8": "You could devote orders of magnitude more parameters"
+    } ]
+  }, {
+    "tStartMs": 1009760,
+    "dDurationMs": 1980,
+    "segs": [ {
+      "utf8": "to the value map than to the key and query."
+    } ]
+  }, {
+    "tStartMs": 1012060,
+    "dDurationMs": 2932,
+    "segs": [ {
+      "utf8": "But in practice, it is much more efficient if instead you make"
+    } ]
+  }, {
+    "tStartMs": 1014992,
+    "dDurationMs": 2931,
+    "segs": [ {
+      "utf8": "it so that the number of parameters devoted to this value map"
+    } ]
+  }, {
+    "tStartMs": 1017923,
+    "dDurationMs": 2837,
+    "segs": [ {
+      "utf8": "is the same as the number devoted to the key and the query."
+    } ]
+  }, {
+    "tStartMs": 1021460,
+    "dDurationMs": 1830,
+    "segs": [ {
+      "utf8": "This is especially relevant in the setting of"
+    } ]
+  }, {
+    "tStartMs": 1023290,
+    "dDurationMs": 1870,
+    "segs": [ {
+      "utf8": "running multiple attention heads in parallel."
+    } ]
+  }, {
+    "tStartMs": 1026240,
+    "dDurationMs": 3860,
+    "segs": [ {
+      "utf8": "The way this looks is that the value map is factored as a product of two smaller matrices."
+    } ]
+  }, {
+    "tStartMs": 1031180,
+    "dDurationMs": 4155,
+    "segs": [ {
+      "utf8": "Conceptually, I would still encourage you to think about the overall linear map,"
+    } ]
+  }, {
+    "tStartMs": 1035335,
+    "dDurationMs": 3427,
+    "segs": [ {
+      "utf8": "one with inputs and outputs, both in this larger embedding space,"
+    } ]
+  }, {
+    "tStartMs": 1038762,
+    "dDurationMs": 4311,
+    "segs": [ {
+      "utf8": "for example taking the embedding of blue to this blueness direction that you would"
+    } ]
+  }, {
+    "tStartMs": 1043073,
+    "dDurationMs": 727,
+    "segs": [ {
+      "utf8": "add to nouns."
+    } ]
+  }, {
+    "tStartMs": 1047040,
+    "dDurationMs": 3298,
+    "segs": [ {
+      "utf8": "The first matrix on the right here has a smaller number of rows,"
+    } ]
+  }, {
+    "tStartMs": 1050338,
+    "dDurationMs": 2422,
+    "segs": [ {
+      "utf8": "typically the same size as the key-query space"
+    } ]
+  }, {
+    "tStartMs": 1053100,
+    "dDurationMs": 2645,
+    "segs": [ {
+      "utf8": "What this means is you can think of it as mapping the"
+    } ]
+  }, {
+    "tStartMs": 1055745,
+    "dDurationMs": 2695,
+    "segs": [ {
+      "utf8": "large embedding vectors down to a much smaller space."
+    } ]
+  }, {
+    "tStartMs": 1059040,
+    "dDurationMs": 3660,
+    "segs": [ {
+      "utf8": "This is not the conventional naming, but I'm going to call this the value down matrix."
+    } ]
+  }, {
+    "tStartMs": 1063400,
+    "dDurationMs": 3972,
+    "segs": [ {
+      "utf8": "The second matrix maps from this smaller space back up to the embedding space,"
+    } ]
+  }, {
+    "tStartMs": 1067372,
+    "dDurationMs": 3208,
+    "segs": [ {
+      "utf8": "producing the vectors that you use to make the actual updates."
+    } ]
+  }, {
+    "tStartMs": 1071000,
+    "dDurationMs": 3740,
+    "segs": [ {
+      "utf8": "I'm going to call this one the value up matrix, which again is not conventional."
+    } ]
+  }, {
+    "tStartMs": 1075160,
+    "dDurationMs": 2920,
+    "segs": [ {
+      "utf8": "The way that you would see this written in most papers looks a little different."
+    } ]
+  }, {
+    "tStartMs": 1078380,
+    "dDurationMs": 1140,
+    "segs": [ {
+      "utf8": "I'll talk about it in a minute."
+    } ]
+  }, {
+    "tStartMs": 1079700,
+    "dDurationMs": 2840,
+    "segs": [ {
+      "utf8": "In my opinion, it tends to make things a little more conceptually confusing."
+    } ]
+  }, {
+    "tStartMs": 1083260,
+    "dDurationMs": 3566,
+    "segs": [ {
+      "utf8": "To throw in linear algebra jargon here, what we're basically doing is"
+    } ]
+  }, {
+    "tStartMs": 1086826,
+    "dDurationMs": 3514,
+    "segs": [ {
+      "utf8": "constraining the overall value map to be a low rank transformation."
+    } ]
+  }, {
+    "tStartMs": 1091420,
+    "dDurationMs": 4680,
+    "segs": [ {
+      "utf8": "Turning back to the parameter count, all four of these matrices have the same size,"
+    } ]
+  }, {
+    "tStartMs": 1096100,
+    "dDurationMs": 4680,
+    "segs": [ {
+      "utf8": "and adding them all up we get about 6.3 million parameters for one attention head."
+    } ]
+  }, {
+    "tStartMs": 1102040,
+    "dDurationMs": 2154,
+    "segs": [ {
+      "utf8": "As a quick side note, to be a little more accurate,"
+    } ]
+  }, {
+    "tStartMs": 1104194,
+    "dDurationMs": 3252,
+    "segs": [ {
+      "utf8": "everything described so far is what people would call a self-attention head,"
+    } ]
+  }, {
+    "tStartMs": 1107446,
+    "dDurationMs": 3040,
+    "segs": [ {
+      "utf8": "to distinguish it from a variation that comes up in other models that's"
+    } ]
+  }, {
+    "tStartMs": 1110486,
+    "dDurationMs": 1014,
+    "segs": [ {
+      "utf8": "called cross-attention."
+    } ]
+  }, {
+    "tStartMs": 1112300,
+    "dDurationMs": 3432,
+    "segs": [ {
+      "utf8": "This isn't relevant to our GPT example, but if you're curious,"
+    } ]
+  }, {
+    "tStartMs": 1115732,
+    "dDurationMs": 4042,
+    "segs": [ {
+      "utf8": "cross-attention involves models that process two distinct types of data,"
+    } ]
+  }, {
+    "tStartMs": 1119774,
+    "dDurationMs": 4041,
+    "segs": [ {
+      "utf8": "like text in one language and text in another language that's part of an"
+    } ]
+  }, {
+    "tStartMs": 1123815,
+    "dDurationMs": 4152,
+    "segs": [ {
+      "utf8": "ongoing generation of a translation, or maybe audio input of speech and an"
+    } ]
+  }, {
+    "tStartMs": 1127967,
+    "dDurationMs": 1273,
+    "segs": [ {
+      "utf8": "ongoing transcription."
+    } ]
+  }, {
+    "tStartMs": 1130400,
+    "dDurationMs": 2300,
+    "segs": [ {
+      "utf8": "A cross-attention head looks almost identical."
+    } ]
+  }, {
+    "tStartMs": 1132980,
+    "dDurationMs": 4420,
+    "segs": [ {
+      "utf8": "The only difference is that the key and query maps act on different data sets."
+    } ]
+  }, {
+    "tStartMs": 1137840,
+    "dDurationMs": 4218,
+    "segs": [ {
+      "utf8": "In a model doing translation, for example, the keys might come from one language,"
+    } ]
+  }, {
+    "tStartMs": 1142058,
+    "dDurationMs": 4061,
+    "segs": [ {
+      "utf8": "while the queries come from another, and the attention pattern could describe"
+    } ]
+  }, {
+    "tStartMs": 1146119,
+    "dDurationMs": 3541,
+    "segs": [ {
+      "utf8": "which words from one language correspond to which words in another."
+    } ]
+  }, {
+    "tStartMs": 1150340,
+    "dDurationMs": 2545,
+    "segs": [ {
+      "utf8": "And in this setting there would typically be no masking,"
+    } ]
+  }, {
+    "tStartMs": 1152885,
+    "dDurationMs": 3455,
+    "segs": [ {
+      "utf8": "since there's not really any notion of later tokens affecting earlier ones."
+    } ]
+  }, {
+    "tStartMs": 1157180,
+    "dDurationMs": 3586,
+    "segs": [ {
+      "utf8": "Staying focused on self-attention though, if you understood everything so far,"
+    } ]
+  }, {
+    "tStartMs": 1160766,
+    "dDurationMs": 3908,
+    "segs": [ {
+      "utf8": "and if you were to stop here, you would come away with the essence of what attention"
+    } ]
+  }, {
+    "tStartMs": 1164674,
+    "dDurationMs": 506,
+    "segs": [ {
+      "utf8": "really is."
+    } ]
+  }, {
+    "tStartMs": 1165760,
+    "dDurationMs": 2954,
+    "segs": [ {
+      "utf8": "All that's really left to us is to lay out the sense"
+    } ]
+  }, {
+    "tStartMs": 1168714,
+    "dDurationMs": 2726,
+    "segs": [ {
+      "utf8": "in which you do this many many different times."
+    } ]
+  }, {
+    "tStartMs": 1172100,
+    "dDurationMs": 3032,
+    "segs": [ {
+      "utf8": "In our central example we focused on adjectives updating nouns,"
+    } ]
+  }, {
+    "tStartMs": 1175132,
+    "dDurationMs": 3754,
+    "segs": [ {
+      "utf8": "but of course there are lots of different ways that context can influence the"
+    } ]
+  }, {
+    "tStartMs": 1178886,
+    "dDurationMs": 914,
+    "segs": [ {
+      "utf8": "meaning of a word."
+    } ]
+  }, {
+    "tStartMs": 1180360,
+    "dDurationMs": 2835,
+    "segs": [ {
+      "utf8": "If the words they crashed the preceded the word car,"
+    } ]
+  }, {
+    "tStartMs": 1183195,
+    "dDurationMs": 3325,
+    "segs": [ {
+      "utf8": "it has implications for the shape and structure of that car."
+    } ]
+  }, {
+    "tStartMs": 1187200,
+    "dDurationMs": 2080,
+    "segs": [ {
+      "utf8": "And a lot of associations might be less grammatical."
+    } ]
+  }, {
+    "tStartMs": 1189760,
+    "dDurationMs": 3123,
+    "segs": [ {
+      "utf8": "If the word wizard is anywhere in the same passage as Harry,"
+    } ]
+  }, {
+    "tStartMs": 1192883,
+    "dDurationMs": 3020,
+    "segs": [ {
+      "utf8": "it suggests that this might be referring to Harry Potter,"
+    } ]
+  }, {
+    "tStartMs": 1195903,
+    "dDurationMs": 4060,
+    "segs": [ {
+      "utf8": "whereas if instead the words Queen, Sussex, and William were in that passage,"
+    } ]
+  }, {
+    "tStartMs": 1199963,
+    "dDurationMs": 4477,
+    "segs": [ {
+      "utf8": "then perhaps the embedding of Harry should instead be updated to refer to the prince."
+    } ]
+  }, {
+    "tStartMs": 1205040,
+    "dDurationMs": 3500,
+    "segs": [ {
+      "utf8": "For every different type of contextual updating that you might imagine,"
+    } ]
+  }, {
+    "tStartMs": 1208540,
+    "dDurationMs": 3402,
+    "segs": [ {
+      "utf8": "the parameters of these key and query matrices would be different to"
+    } ]
+  }, {
+    "tStartMs": 1211942,
+    "dDurationMs": 3353,
+    "segs": [ {
+      "utf8": "capture the different attention patterns, and the parameters of our"
+    } ]
+  }, {
+    "tStartMs": 1215295,
+    "dDurationMs": 3845,
+    "segs": [ {
+      "utf8": "value map would be different based on what should be added to the embeddings."
+    } ]
+  }, {
+    "tStartMs": 1219980,
+    "dDurationMs": 3137,
+    "segs": [ {
+      "utf8": "And again, in practice the true behavior of these maps is much more"
+    } ]
+  }, {
+    "tStartMs": 1223117,
+    "dDurationMs": 3231,
+    "segs": [ {
+      "utf8": "difficult to interpret, where the weights are set to do whatever the"
+    } ]
+  }, {
+    "tStartMs": 1226348,
+    "dDurationMs": 3792,
+    "segs": [ {
+      "utf8": "model needs them to do to best accomplish its goal of predicting the next token."
+    } ]
+  }, {
+    "tStartMs": 1231400,
+    "dDurationMs": 3788,
+    "segs": [ {
+      "utf8": "As I said before, everything we described is a single head of attention,"
+    } ]
+  }, {
+    "tStartMs": 1235188,
+    "dDurationMs": 3525,
+    "segs": [ {
+      "utf8": "and a full attention block inside a transformer consists of what's"
+    } ]
+  }, {
+    "tStartMs": 1238713,
+    "dDurationMs": 4419,
+    "segs": [ {
+      "utf8": "called multi-headed attention, where you run a lot of these operations in parallel,"
+    } ]
+  }, {
+    "tStartMs": 1243132,
+    "dDurationMs": 2788,
+    "segs": [ {
+      "utf8": "each with its own distinct key query and value maps."
+    } ]
+  }, {
+    "tStartMs": 1247420,
+    "dDurationMs": 4280,
+    "segs": [ {
+      "utf8": "GPT-3 for example uses 96 attention heads inside each block."
+    } ]
+  }, {
+    "tStartMs": 1252020,
+    "dDurationMs": 2451,
+    "segs": [ {
+      "utf8": "Considering that each one is already a bit confusing,"
+    } ]
+  }, {
+    "tStartMs": 1254471,
+    "dDurationMs": 1989,
+    "segs": [ {
+      "utf8": "it's certainly a lot to hold in your head."
+    } ]
+  }, {
+    "tStartMs": 1256760,
+    "dDurationMs": 4359,
+    "segs": [ {
+      "utf8": "Just to spell it all out very explicitly, this means you have 96 distinct"
+    } ]
+  }, {
+    "tStartMs": 1261119,
+    "dDurationMs": 3881,
+    "segs": [ {
+      "utf8": "key and query matrices producing 96 distinct attention patterns."
+    } ]
+  }, {
+    "tStartMs": 1265440,
+    "dDurationMs": 3474,
+    "segs": [ {
+      "utf8": "Then each head has its own distinct value matrices"
+    } ]
+  }, {
+    "tStartMs": 1268914,
+    "dDurationMs": 3266,
+    "segs": [ {
+      "utf8": "used to produce 96 sequences of value vectors."
+    } ]
+  }, {
+    "tStartMs": 1272460,
+    "dDurationMs": 4220,
+    "segs": [ {
+      "utf8": "These are all added together using the corresponding attention patterns as weights."
+    } ]
+  }, {
+    "tStartMs": 1277480,
+    "dDurationMs": 3918,
+    "segs": [ {
+      "utf8": "What this means is that for each position in the context, each token,"
+    } ]
+  }, {
+    "tStartMs": 1281398,
+    "dDurationMs": 4770,
+    "segs": [ {
+      "utf8": "every one of these heads produces a proposed change to be added to the embedding in"
+    } ]
+  }, {
+    "tStartMs": 1286168,
+    "dDurationMs": 852,
+    "segs": [ {
+      "utf8": "that position."
+    } ]
+  }, {
+    "tStartMs": 1287660,
+    "dDurationMs": 4350,
+    "segs": [ {
+      "utf8": "So what you do is you sum together all of those proposed changes, one for each head,"
+    } ]
+  }, {
+    "tStartMs": 1292010,
+    "dDurationMs": 3470,
+    "segs": [ {
+      "utf8": "and you add the result to the original embedding of that position."
+    } ]
+  }, {
+    "tStartMs": 1296660,
+    "dDurationMs": 5061,
+    "segs": [ {
+      "utf8": "This entire sum here would be one slice of what's outputted from this multi-headed"
+    } ]
+  }, {
+    "tStartMs": 1301721,
+    "dDurationMs": 5307,
+    "segs": [ {
+      "utf8": "attention block, a single one of those refined embeddings that pops out the other end"
+    } ]
+  }, {
+    "tStartMs": 1307028,
+    "dDurationMs": 432,
+    "segs": [ {
+      "utf8": "of it."
+    } ]
+  }, {
+    "tStartMs": 1308320,
+    "dDurationMs": 1868,
+    "segs": [ {
+      "utf8": "Again, this is a lot to think about, so don't"
+    } ]
+  }, {
+    "tStartMs": 1310188,
+    "dDurationMs": 1952,
+    "segs": [ {
+      "utf8": "worry at all if it takes some time to sink in."
+    } ]
+  }, {
+    "tStartMs": 1312380,
+    "dDurationMs": 3938,
+    "segs": [ {
+      "utf8": "The overall idea is that by running many distinct heads in parallel,"
+    } ]
+  }, {
+    "tStartMs": 1316318,
+    "dDurationMs": 4517,
+    "segs": [ {
+      "utf8": "you're giving the model the capacity to learn many distinct ways that context"
+    } ]
+  }, {
+    "tStartMs": 1320835,
+    "dDurationMs": 985,
+    "segs": [ {
+      "utf8": "changes meaning."
+    } ]
+  }, {
+    "tStartMs": 1323700,
+    "dDurationMs": 3567,
+    "segs": [ {
+      "utf8": "Pulling up our running tally for parameter count with 96 heads,"
+    } ]
+  }, {
+    "tStartMs": 1327267,
+    "dDurationMs": 3227,
+    "segs": [ {
+      "utf8": "each including its own variation of these four matrices,"
+    } ]
+  }, {
+    "tStartMs": 1330494,
+    "dDurationMs": 4586,
+    "segs": [ {
+      "utf8": "each block of multi-headed attention ends up with around 600 million parameters."
+    } ]
+  }, {
+    "tStartMs": 1336420,
+    "dDurationMs": 2606,
+    "segs": [ {
+      "utf8": "There's one added slightly annoying thing that I should really"
+    } ]
+  }, {
+    "tStartMs": 1339026,
+    "dDurationMs": 2774,
+    "segs": [ {
+      "utf8": "mention for any of you who go on to read more about transformers."
+    } ]
+  }, {
+    "tStartMs": 1342080,
+    "dDurationMs": 3512,
+    "segs": [ {
+      "utf8": "You remember how I said that the value map is factored out into these two"
+    } ]
+  }, {
+    "tStartMs": 1345592,
+    "dDurationMs": 3848,
+    "segs": [ {
+      "utf8": "distinct matrices, which I labeled as the value down and the value up matrices."
+    } ]
+  }, {
+    "tStartMs": 1349960,
+    "dDurationMs": 4268,
+    "segs": [ {
+      "utf8": "The way that I framed things would suggest that you see this pair of matrices"
+    } ]
+  }, {
+    "tStartMs": 1354228,
+    "dDurationMs": 4212,
+    "segs": [ {
+      "utf8": "inside each attention head, and you could absolutely implement it this way."
+    } ]
+  }, {
+    "tStartMs": 1358640,
+    "dDurationMs": 1280,
+    "segs": [ {
+      "utf8": "That would be a valid design."
+    } ]
+  }, {
+    "tStartMs": 1360260,
+    "dDurationMs": 2310,
+    "segs": [ {
+      "utf8": "But the way that you see this written in papers and the way"
+    } ]
+  }, {
+    "tStartMs": 1362570,
+    "dDurationMs": 2350,
+    "segs": [ {
+      "utf8": "that it's implemented in practice looks a little different."
+    } ]
+  }, {
+    "tStartMs": 1365340,
+    "dDurationMs": 5489,
+    "segs": [ {
+      "utf8": "All of these value up matrices for each head appear stapled together in one giant matrix"
+    } ]
+  }, {
+    "tStartMs": 1370829,
+    "dDurationMs": 5551,
+    "segs": [ {
+      "utf8": "that we call the output matrix, associated with the entire multi-headed attention block."
+    } ]
+  }, {
+    "tStartMs": 1376820,
+    "dDurationMs": 3766,
+    "segs": [ {
+      "utf8": "And when you see people refer to the value matrix for a given attention head,"
+    } ]
+  }, {
+    "tStartMs": 1380586,
+    "dDurationMs": 2592,
+    "segs": [ {
+      "utf8": "they're typically only referring to this first step,"
+    } ]
+  }, {
+    "tStartMs": 1383178,
+    "dDurationMs": 3962,
+    "segs": [ {
+      "utf8": "the one that I was labeling as the value down projection into the smaller space."
+    } ]
+  }, {
+    "tStartMs": 1388340,
+    "dDurationMs": 2700,
+    "segs": [ {
+      "utf8": "For the curious among you, I've left an on-screen note about it."
+    } ]
+  }, {
+    "tStartMs": 1391260,
+    "dDurationMs": 2334,
+    "segs": [ {
+      "utf8": "It's one of those details that runs the risk of distracting"
+    } ]
+  }, {
+    "tStartMs": 1393594,
+    "dDurationMs": 2453,
+    "segs": [ {
+      "utf8": "from the main conceptual points, but I do want to call it out"
+    } ]
+  }, {
+    "tStartMs": 1396047,
+    "dDurationMs": 2493,
+    "segs": [ {
+      "utf8": "just so that you know if you read about this in other sources."
+    } ]
+  }, {
+    "tStartMs": 1399240,
+    "dDurationMs": 4425,
+    "segs": [ {
+      "utf8": "Setting aside all the technical nuances, in the preview from the last chapter we saw how"
+    } ]
+  }, {
+    "tStartMs": 1403665,
+    "dDurationMs": 4375,
+    "segs": [ {
+      "utf8": "data flowing through a transformer doesn't just flow through a single attention block."
+    } ]
+  }, {
+    "tStartMs": 1408640,
+    "dDurationMs": 4060,
+    "segs": [ {
+      "utf8": "For one thing, it also goes through these other operations called multi-layer perceptrons."
+    } ]
+  }, {
+    "tStartMs": 1413120,
+    "dDurationMs": 1760,
+    "segs": [ {
+      "utf8": "We'll talk more about those in the next chapter."
+    } ]
+  }, {
+    "tStartMs": 1415180,
+    "dDurationMs": 4140,
+    "segs": [ {
+      "utf8": "And then it repeatedly goes through many many copies of both of these operations."
+    } ]
+  }, {
+    "tStartMs": 1419980,
+    "dDurationMs": 3925,
+    "segs": [ {
+      "utf8": "What this means is that after a given word imbibes some of its context,"
+    } ]
+  }, {
+    "tStartMs": 1423905,
+    "dDurationMs": 3316,
+    "segs": [ {
+      "utf8": "there are many more chances for this more nuanced embedding"
+    } ]
+  }, {
+    "tStartMs": 1427221,
+    "dDurationMs": 2819,
+    "segs": [ {
+      "utf8": "to be influenced by its more nuanced surroundings."
+    } ]
+  }, {
+    "tStartMs": 1430940,
+    "dDurationMs": 4007,
+    "segs": [ {
+      "utf8": "The further down the network you go, with each embedding taking in more and more"
+    } ]
+  }, {
+    "tStartMs": 1434947,
+    "dDurationMs": 4108,
+    "segs": [ {
+      "utf8": "meaning from all the other embeddings, which themselves are getting more and more"
+    } ]
+  }, {
+    "tStartMs": 1439055,
+    "dDurationMs": 3957,
+    "segs": [ {
+      "utf8": "nuanced, the hope is that there's the capacity to encode higher level and more"
+    } ]
+  }, {
+    "tStartMs": 1443012,
+    "dDurationMs": 4308,
+    "segs": [ {
+      "utf8": "abstract ideas about a given input beyond just descriptors and grammatical structure."
+    } ]
+  }, {
+    "tStartMs": 1447880,
+    "dDurationMs": 3832,
+    "segs": [ {
+      "utf8": "Things like sentiment and tone and whether it's a poem and what underlying"
+    } ]
+  }, {
+    "tStartMs": 1451712,
+    "dDurationMs": 3418,
+    "segs": [ {
+      "utf8": "scientific truths are relevant to the piece and things like that."
+    } ]
+  }, {
+    "tStartMs": 1456700,
+    "dDurationMs": 5288,
+    "segs": [ {
+      "utf8": "Turning back one more time to our scorekeeping, GPT-3 includes 96 distinct layers,"
+    } ]
+  }, {
+    "tStartMs": 1461988,
+    "dDurationMs": 5353,
+    "segs": [ {
+      "utf8": "so the total number of key query and value parameters is multiplied by another 96,"
+    } ]
+  }, {
+    "tStartMs": 1467341,
+    "dDurationMs": 4644,
+    "segs": [ {
+      "utf8": "which brings the total sum to just under 58 billion distinct parameters"
+    } ]
+  }, {
+    "tStartMs": 1471985,
+    "dDurationMs": 2515,
+    "segs": [ {
+      "utf8": "devoted to all of the attention heads."
+    } ]
+  }, {
+    "tStartMs": 1474980,
+    "dDurationMs": 2980,
+    "segs": [ {
+      "utf8": "That is a lot to be sure, but it's only about a third"
+    } ]
+  }, {
+    "tStartMs": 1477960,
+    "dDurationMs": 2980,
+    "segs": [ {
+      "utf8": "of the 175 billion that are in the network in total."
+    } ]
+  }, {
+    "tStartMs": 1481520,
+    "dDurationMs": 2577,
+    "segs": [ {
+      "utf8": "So even though attention gets all of the attention,"
+    } ]
+  }, {
+    "tStartMs": 1484097,
+    "dDurationMs": 4043,
+    "segs": [ {
+      "utf8": "the majority of parameters come from the blocks sitting in between these steps."
+    } ]
+  }, {
+    "tStartMs": 1488560,
+    "dDurationMs": 2415,
+    "segs": [ {
+      "utf8": "In the next chapter, you and I will talk more about those"
+    } ]
+  }, {
+    "tStartMs": 1490975,
+    "dDurationMs": 2585,
+    "segs": [ {
+      "utf8": "other blocks and also a lot more about the training process."
+    } ]
+  }, {
+    "tStartMs": 1494120,
+    "dDurationMs": 4644,
+    "segs": [ {
+      "utf8": "A big part of the story for the success of the attention mechanism is not so much any"
+    } ]
+  }, {
+    "tStartMs": 1498764,
+    "dDurationMs": 4207,
+    "segs": [ {
+      "utf8": "specific kind of behaviour that it enables, but the fact that it's extremely"
+    } ]
+  }, {
+    "tStartMs": 1502971,
+    "dDurationMs": 4753,
+    "segs": [ {
+      "utf8": "parallelizable, meaning that you can run a huge number of computations in a short time"
+    } ]
+  }, {
+    "tStartMs": 1507724,
+    "dDurationMs": 656,
+    "segs": [ {
+      "utf8": "using GPUs."
+    } ]
+  }, {
+    "tStartMs": 1509460,
+    "dDurationMs": 3851,
+    "segs": [ {
+      "utf8": "Given that one of the big lessons about deep learning in the last decade or two has"
+    } ]
+  }, {
+    "tStartMs": 1513311,
+    "dDurationMs": 4083,
+    "segs": [ {
+      "utf8": "been that scale alone seems to give huge qualitative improvements in model performance,"
+    } ]
+  }, {
+    "tStartMs": 1517394,
+    "dDurationMs": 3666,
+    "segs": [ {
+      "utf8": "there's a huge advantage to parallelizable architectures that let you do this."
+    } ]
+  }, {
+    "tStartMs": 1522040,
+    "dDurationMs": 3300,
+    "segs": [ {
+      "utf8": "If you want to learn more about this stuff, I've left lots of links in the description."
+    } ]
+  }, {
+    "tStartMs": 1525920,
+    "dDurationMs": 4120,
+    "segs": [ {
+      "utf8": "In particular, anything produced by Andrej Karpathy or Chris Ola tend to be pure gold."
+    } ]
+  }, {
+    "tStartMs": 1530560,
+    "dDurationMs": 3160,
+    "segs": [ {
+      "utf8": "In this video, I wanted to just jump into attention in its current form,"
+    } ]
+  }, {
+    "tStartMs": 1533720,
+    "dDurationMs": 2984,
+    "segs": [ {
+      "utf8": "but if you're curious about more of the history for how we got here"
+    } ]
+  }, {
+    "tStartMs": 1536704,
+    "dDurationMs": 2238,
+    "segs": [ {
+      "utf8": "and how you might reinvent this idea for yourself,"
+    } ]
+  }, {
+    "tStartMs": 1538942,
+    "dDurationMs": 3598,
+    "segs": [ {
+      "utf8": "my friend Vivek just put up a couple videos giving a lot more of that motivation."
+    } ]
+  }, {
+    "tStartMs": 1543120,
+    "dDurationMs": 2670,
+    "segs": [ {
+      "utf8": "Also, Britt Cruz from the channel The Art of the Problem has a"
+    } ]
+  }, {
+    "tStartMs": 1545790,
+    "dDurationMs": 2670,
+    "segs": [ {
+      "utf8": "really nice video about the history of large language models."
+    } ]
+  }, {
+    "tStartMs": 1564960,
+    "dDurationMs": 4240,
+    "segs": [ {
+      "utf8": "Thank you."
+    } ]
+  } ]
+}

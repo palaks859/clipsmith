@@ -1,0 +1,20 @@
+{
+  "license_policy": "Public domain, Creative Commons Attribution (CC-BY), or explicitly open educational lectures only.",
+  "sources": [
+    {"id": "src_01", "title": "Computerphile - How RSA Encryption Works", "url": "https://www.youtube.com/watch?v=JD72Ry60eP4", "category": "explainer", "length_bucket": "short", "noisy": false},
+    {"id": "src_02", "title": "freeCodeCamp Podcast - Joe Attardi", "url": "https://www.youtube.com/watch?v=07NdHM6pE6M", "category": "tech_interview", "length_bucket": "long", "noisy": false},
+    {"id": "src_03", "title": "3Blue1Brown - But how does bitcoin actually work?", "url": "https://www.youtube.com/watch?v=bBC-nXj3Ng4", "category": "explainer", "length_bucket": "medium", "noisy": false},
+    {"id": "src_04", "title": "Computerphile - Diffie Hellman Key Exchange", "url": "https://www.youtube.com/watch?v=NmM9HA2MQGI", "category": "explainer", "length_bucket": "short", "noisy": false},
+    {"id": "src_05", "title": "Andrej Karpathy - Intro to Large Language Models", "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g", "category": "technical_talk", "length_bucket": "long", "noisy": false},
+    {"id": "src_06", "title": "Blender Conference Keynote (CC-BY)", "url": "https://www.youtube.com/watch?v=2k0SmqbBIpQ", "category": "conference_talk", "length_bucket": "medium", "noisy": false},
+    {"id": "src_07", "title": "Stanford CS229 Machine Learning Lecture 1", "url": "https://www.youtube.com/watch?v=9vM4p9NN0Ts", "category": "lecture", "length_bucket": "long", "noisy": false},
+    {"id": "src_08", "title": "3Blue1Brown - But what is a neural network?", "url": "https://www.youtube.com/watch?v=aircAruvnKk", "category": "explainer", "length_bucket": "short", "noisy": false},
+    {"id": "src_09", "title": "3Blue1Brown - Attention in transformers", "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc", "category": "explainer", "length_bucket": "medium", "noisy": false},
+    {"id": "src_10", "title": "Harvard CS50 Lecture 0 - Scratch", "url": "https://www.youtube.com/watch?v=IDDmrzzB14M", "category": "lecture", "length_bucket": "long", "noisy": false},
+    {"id": "src_11", "title": "Computerphile - SQL Injection", "url": "https://www.youtube.com/watch?v=ciNHn38EyRc", "category": "explainer", "length_bucket": "short", "noisy": false},
+    {"id": "src_12", "title": "Linux Foundation Open Source Summit Talk", "url": "https://www.youtube.com/watch?v=o8NPllzkFhE", "category": "conference_talk", "length_bucket": "medium", "noisy": false},
+    {"id": "src_13", "title": "Y Combinator Startup School - How to Get Startup Ideas", "url": "https://www.youtube.com/watch?v=Th8JoIan4dg", "category": "startup_talk", "length_bucket": "medium", "noisy": false},
+    {"id": "src_14", "title": "Computerphile - Floating Point Numbers", "url": "https://www.youtube.com/watch?v=PZRI1IfStY0", "category": "explainer", "length_bucket": "short", "noisy": false},
+    {"id": "src_15", "title": "Noisy Live Hackathon / Panel Stress Test", "url": "https://www.youtube.com/watch?v=K98u8OsliF8", "category": "panel_noisy", "length_bucket": "medium", "noisy": true}
+  ]
+}

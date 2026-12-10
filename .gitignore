@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+data/raw_transcripts/*.mp4
+data/raw_transcripts/*.mp3
+data/raw_transcripts/*.wav
+data/raw_transcripts/*.m4a
+data/raw_transcripts/*.webm
+data/exports/
+*.db
+*.sqlite
