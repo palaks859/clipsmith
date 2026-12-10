@@ -1,0 +1,136 @@
+{
+  "source_id": "src_08",
+  "title": "But what is a neural network? | Deep learning chapter 1",
+  "model": "heuristic-baseline",
+  "total_candidates_scored": 25,
+  "mean_overall_score": 3.904,
+  "total_latency_ms": 3.4,
+  "total_retries": 0,
+  "top_5": [
+    {
+      "candidate": {
+        "candidate_id": "src_08_seg2_0_4",
+        "source_id": "src_08",
+        "segment_id": 2,
+        "start_sec": 163.38,
+        "end_sec": 194.22,
+        "duration_sec": 30.84,
+        "sentence_start_idx": 21,
+        "sentence_end_idx": 25,
+        "text": "As the name suggests neural networks are inspired by the brain, but let's break that down. What are the neurons, and in what sense are they linked together? Right now when I say neuron all I want you to think about is a thing that holds a number, specifically a number between 0 and 1. It's really not more than that. For example the network starts with a bunch of neurons corresponding to each of the 28x28 pixels of the input image, which is 784 neurons in total."
+      },
+      "score": {
+        "hook_strength": 4,
+        "self_contained": 4,
+        "insight_density": 5,
+        "emotional_pull": 4,
+        "clean_boundaries": 4,
+        "rationale": "Deterministic lexical-boundary baseline score."
+      },
+      "overall_score": 4.2,
+      "model_name": "heuristic-baseline",
+      "latency_ms": 0.07,
+      "retries_used": 0
+    },
+    {
+      "candidate": {
+        "candidate_id": "src_08_seg2_1_6",
+        "source_id": "src_08",
+        "segment_id": 2,
+        "start_sec": 168.52,
+        "end_sec": 214.16,
+        "duration_sec": 45.64,
+        "sentence_start_idx": 22,
+        "sentence_end_idx": 27,
+        "text": "What are the neurons, and in what sense are they linked together? Right now when I say neuron all I want you to think about is a thing that holds a number, specifically a number between 0 and 1. It's really not more than that. For example the network starts with a bunch of neurons corresponding to each of the 28x28 pixels of the input image, which is 784 neurons in total. Each one of these holds a number that represents the grayscale value of the corresponding pixel, ranging from 0 for black pixels up to 1 for white pixels. This number inside the neuron is called its activation, and the image you might have in mind here is that each neuron is lit up when its activation is a high number."
+      },
+      "score": {
+        "hook_strength": 4,
+        "self_contained": 4,
+        "insight_density": 5,
+        "emotional_pull": 4,
+        "clean_boundaries": 4,
+        "rationale": "Deterministic lexical-boundary baseline score."
+      },
+      "overall_score": 4.2,
+      "model_name": "heuristic-baseline",
+      "latency_ms": 0.1,
+      "retries_used": 0
+    },
+    {
+      "candidate": {
+        "candidate_id": "src_08_seg2_1_9",
+        "source_id": "src_08",
+        "segment_id": 2,
+        "start_sec": 168.52,
+        "end_sec": 242.12,
+        "duration_sec": 73.6,
+        "sentence_start_idx": 22,
+        "sentence_end_idx": 30,
+        "text": "What are the neurons, and in what sense are they linked together? Right now when I say neuron all I want you to think about is a thing that holds a number, specifically a number between 0 and 1. It's really not more than that. For example the network starts with a bunch of neurons corresponding to each of the 28x28 pixels of the input image, which is 784 neurons in total. Each one of these holds a number that represents the grayscale value of the corresponding pixel, ranging from 0 for black pixels up to 1 for white pixels. This number inside the neuron is called its activation, and the image you might have in mind here is that each neuron is lit up when its activation is a high number. So all of these 784 neurons make up the first layer of our network. Now jumping over to the last layer, this has 10 neurons, each representing one of the digits. The activation in these neurons, again some number that's between 0 and 1, represents how much the system thinks that a given image corresponds with a given digit."
+      },
+      "score": {
+        "hook_strength": 4,
+        "self_contained": 4,
+        "insight_density": 5,
+        "emotional_pull": 4,
+        "clean_boundaries": 4,
+        "rationale": "Deterministic lexical-boundary baseline score."
+      },
+      "overall_score": 4.2,
+      "model_name": "heuristic-baseline",
+      "latency_ms": 0.14,
+      "retries_used": 0
+    },
+    {
+      "candidate": {
+        "candidate_id": "src_08_seg0_0_5",
+        "source_id": "src_08",
+        "segment_id": 0,
+        "start_sec": 4.22,
+        "end_sec": 48.34,
+        "duration_sec": 44.12,
+        "sentence_start_idx": 0,
+        "sentence_end_idx": 5,
+        "text": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3. And I want you to take a moment to appreciate how crazy it is that brains can do this so effortlessly. I mean, this, this and this are also recognizable as 3s, even though the specific values of each pixel is very different from one image to the next. The particular light-sensitive cells in your eye that are firing when you see this 3 are very different from the ones firing when you see this 3. But something in that crazy-smart visual cortex of yours resolves these as representing the same idea, while at the same time recognizing other images as their own distinct ideas."
+      },
+      "score": {
+        "hook_strength": 4,
+        "self_contained": 4,
+        "insight_density": 5,
+        "emotional_pull": 3,
+        "clean_boundaries": 4,
+        "rationale": "Deterministic lexical-boundary baseline score."
+      },
+      "overall_score": 4.0,
+      "model_name": "heuristic-baseline",
+      "latency_ms": 0.38,
+      "retries_used": 0
+    },
+    {
+      "candidate": {
+        "candidate_id": "src_08_seg0_0_3",
+        "source_id": "src_08",
+        "segment_id": 0,
+        "start_sec": 4.22,
+        "end_sec": 28.32,
+        "duration_sec": 24.1,
+        "sentence_start_idx": 0,
+        "sentence_end_idx": 3,
+        "text": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3. And I want you to take a moment to appreciate how crazy it is that brains can do this so effortlessly. I mean, this, this and this are also recognizable as 3s, even though the specific values of each pixel is very different from one image to the next."
+      },
+      "score": {
+        "hook_strength": 4,
+        "self_contained": 4,
+        "insight_density": 5,
+        "emotional_pull": 3,
+        "clean_boundaries": 4,
+        "rationale": "Deterministic lexical-boundary baseline score."
+      },
+      "overall_score": 4.0,
+      "model_name": "heuristic-baseline",
+      "latency_ms": 0.12,
+      "retries_used": 0
+    }
+  ]
+}
