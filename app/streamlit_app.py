@@ -67,4 +67,4 @@ with tab3:
         m1.metric("Cost Savings vs Cloud-Only", f"{bench['cost_savings_hybrid_vs_cloud_pct']:.1f}%")
         m2.metric("Latency Reduction", f"{bench['latency_reduction_hybrid_vs_cloud_pct']:.1f}%")
         m3.metric("Grounding Pass Rate", f"{bench['grounding_verified_rate_pct']:.1f}%")
-        st.dataframe(bench["policies"], use_container_width=True)
+        st.dataframe(bench["policies"], width="stretch")
