@@ -27,7 +27,7 @@ class OllamaProvider:
         self,
         model_name: str = "llama3.2",
         base_url: str = "http://localhost:11434",
-        timeout_sec: float = 45.0,
+        timeout_sec: float = 90.0,
     ) -> None:
         self.provider_name = "ollama"
         self.model_name = model_name
@@ -42,7 +42,7 @@ class OllamaProvider:
             "model": self.model_name,
             "format": "json",
             "stream": False,
-            "options": {"temperature": temperature},
+            "options": {"temperature": temperature, "num_predict": 512, "repeat_penalty": 1.15},
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},

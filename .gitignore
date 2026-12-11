@@ -14,3 +14,7 @@ data/processed_transcripts/*.json
 data/exports/
 *.db
 *.sqlite
+runs/
+data/raw_videos/
+data/exports/
+

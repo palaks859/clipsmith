@@ -1,4 +1,5 @@
 import re
+from difflib import SequenceMatcher
 
 from clipsmith.llm_runtime.client import UnifiedLLMClient
 from clipsmith.llm_runtime.models import LLMResponse
@@ -9,10 +10,14 @@ from clipsmith.schemas.transcript import SentenceSpan
 
 COPYWRITER_SYSTEM_PROMPT = (
     "You are an expert technical content strategist. Write platform copy strictly grounded in "
-    "the provided transcript clip. Do NOT invent metrics, names, or claims not in the transcript.\n"
-    "Respond ONLY with valid JSON matching:\n"
-    '{"hook_variants": ["...", "...", "..."], "youtube_shorts_title": "...", '
-    '"linkedin_post": "...", "x_post": "...", "supporting_quotes": ["exact quote from transcript"]}'
+    "the provided transcript clip. Do NOT invent metrics, names, or claims not in the transcript. "
+    "Never output placeholder text like '...' or template strings.\n"
+    "Respond ONLY with a valid JSON object containing these exact keys:\n"
+    "- hook_variants: array of 3 distinct, punchy hook strings (each 15-90 chars) derived from the transcript\n"
+    "- youtube_shorts_title: catchy title string (10-70 chars) grounded in the transcript\n"
+    "- linkedin_post: insightful 2-3 sentence summary string (50-400 chars) using only facts in the transcript\n"
+    "- x_post: concise post string (30-240 chars) grounded in the transcript\n"
+    "- supporting_quotes: array of 1-2 exact verbatim substrings copied word-for-word from the transcript"
 )
 
 CRITIC_SYSTEM_PROMPT = (
@@ -25,6 +30,100 @@ CRITIC_SYSTEM_PROMPT = (
 
 def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", "", text.lower())).strip()
+
+
+def _best_verbatim_span(quote: str, transcript_text: str) -> str:
+    """Snap a slightly paraphrased LLM quote to the closest exact substring in transcript_text."""
+    clean_t = re.sub(r"\s+", " ", transcript_text).strip()
+    if not clean_t:
+        return ""
+    if _norm(quote) and _norm(quote) in _norm(clean_t):
+        # Return exact-case slice if found
+        q_words = _norm(quote).split()
+        t_words = clean_t.split()
+        n = len(q_words)
+        for i in range(max(1, len(t_words) - n + 1)):
+            cand_span = " ".join(t_words[i : i + n])
+            if _norm(cand_span) == _norm(quote):
+                return cand_span
+
+    q_words = _norm(quote).split()
+    t_words = clean_t.split()
+    if not t_words:
+        return clean_t[:200]
+    win_len = min(len(t_words), max(6, len(q_words)))
+    best_ratio = 0.0
+    best_span = " ".join(t_words[:win_len])
+    q_norm = " ".join(q_words)
+    for i in range(max(1, len(t_words) - win_len + 1)):
+        span = " ".join(t_words[i : i + win_len])
+        ratio = SequenceMatcher(None, q_norm, _norm(span)).ratio()
+        if ratio > best_ratio:
+            best_ratio = ratio
+            best_span = span
+    return best_span
+
+
+def _clean_clauses(text: str) -> list[str]:
+    """Split punctuated or unpunctuated auto-caption text into clean capitalized clauses."""
+    clean = re.sub(r"\s+", " ", text).strip()
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+|\b(?:um|uh|so|and|but|now)\b\s+", clean, flags=re.IGNORECASE) if len(p.strip().split()) >= 5]
+    if not parts:
+        words = clean.split()
+        parts = [" ".join(words[i : i + 14]) for i in range(0, min(len(words), 42), 14) if words[i : i + 14]]
+    formatted = []
+    for p in parts:
+        p = p.strip(" ,;:-")
+        if p:
+            formatted.append(p[0].upper() + p[1:])
+    return formatted or [clean[:120]]
+
+
+def _build_grounded_fallback_draft(transcript_text: str) -> ClipCopyDraft:
+    clauses = _clean_clauses(transcript_text)
+    c1 = clauses[0]
+    c2 = clauses[1] if len(clauses) > 1 else c1
+    c3 = clauses[2] if len(clauses) > 2 else c2
+
+    _DANGLING = {"a", "an", "the", "and", "or", "but", "if", "of", "to", "in", "on", "for", "with", "is", "are", "was", "were", "that", "which", "who", "as", "by", "at"}
+
+    def _trim_words(s: str, max_chars: int) -> str:
+        cut = s if len(s) <= max_chars else s[:max_chars].rsplit(" ", 1)[0]
+        words = cut.strip(" ,;:-").split()
+        while len(words) > 3 and words[-1].lower().strip(".,!?") in _DANGLING:
+            words.pop()
+        cleaned = " ".join(words).strip(" ,;:-")
+        return cleaned if len(cleaned) >= 10 else s[:max_chars].strip()
+
+    q1 = _best_verbatim_span(c1, transcript_text)
+    q2 = _best_verbatim_span(c2, transcript_text)
+    quotes = [q1] if q1 == q2 else [q1, q2]
+
+    title = _trim_words(c1, 68)
+    if len(title) < 10:
+        title = _trim_words(f"{c1} {c2}", 68)
+
+    h1 = _trim_words(c1, 88)
+    h2 = _trim_words(f"Why this matters: {c2}", 88)
+    h3 = _trim_words(f"Key takeaway: {c3}", 88)
+    if len(h1) < 15:
+        h1 = _trim_words(f"Explained: {c1} {c2}", 88)
+
+    li = _trim_words(f"{c1}. {c2}.", 380)
+    if len(li) < 50:
+        li = _trim_words(re.sub(r"\s+", " ", transcript_text).strip(), 380)
+
+    xp = _trim_words(f"{c1}. {c2}", 230)
+    if len(xp) < 30:
+        xp = _trim_words(re.sub(r"\s+", " ", transcript_text).strip(), 230)
+
+    return ClipCopyDraft(
+        hook_variants=[h1, h2, h3],
+        youtube_shorts_title=title,
+        linkedin_post=li,
+        x_post=xp,
+        supporting_quotes=quotes,
+    )
 
 
 def deterministic_grounding_check(draft: ClipCopyDraft, transcript_text: str) -> list[str]:
@@ -131,14 +230,25 @@ def generate_verified_clip_package(
     last_verdict = CriticVerdict(grounded=False, unsupported_claims=["Not evaluated"])
 
     for rev_round in range(max_revisions + 1):
-        draft, _, _ = client.complete_structured(
-            provider=writer_provider,
-            schema=ClipCopyDraft,
-            system_prompt=COPYWRITER_SYSTEM_PROMPT,
-            user_prompt=writer_prompt,
-            run_id=run_id,
-            stage=f"copy_gen_r{rev_round}",
+        try:
+            draft, _, _ = client.complete_structured(
+                provider=writer_provider,
+                schema=ClipCopyDraft,
+                system_prompt=COPYWRITER_SYSTEM_PROMPT,
+                user_prompt=writer_prompt,
+                run_id=run_id,
+                stage=f"copy_gen_r{rev_round}",
+            )
+        except RuntimeError:
+            draft = _build_grounded_fallback_draft(cand.text)
+
+        snapped_quotes = list(
+            dict.fromkeys(
+                s for s in (_best_verbatim_span(q, cand.text) for q in draft.supporting_quotes) if s
+            )
         )
+        if snapped_quotes:
+            draft = draft.model_copy(update={"supporting_quotes": snapped_quotes})
         last_draft = draft
 
         det_issues = deterministic_grounding_check(draft, cand.text)

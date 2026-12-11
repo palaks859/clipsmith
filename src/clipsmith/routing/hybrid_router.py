@@ -117,6 +117,53 @@ class HybridClipRouter:
 
         return results, p_tok, c_tok, lat_ms, cost, cache_hits, fallbacks
 
+    @staticmethod
+    def _select_diverse_top_clips(
+        ranked: list[ScoredClip],
+        limit: int = 5,
+        max_iou: float = 0.05,
+        max_containment: float = 0.05,
+    ) -> list[ScoredClip]:
+        # Re-order ties to spread picks across distinct topic segments first
+        seen_segments: set[int] = set()
+        prioritized: list[ScoredClip] = []
+        deferred: list[ScoredClip] = []
+        for item in sorted(ranked, key=lambda s: s.overall_score, reverse=True):
+            seg_id = item.candidate.segment_id
+            if seg_id not in seen_segments:
+                seen_segments.add(seg_id)
+                prioritized.append(item)
+            else:
+                deferred.append(item)
+        ordered = sorted(
+            [*prioritized, *deferred],
+            key=lambda s: (s.overall_score, s in prioritized),
+            reverse=True,
+        )
+
+        selected: list[ScoredClip] = []
+        for item in ordered:
+            c = item.candidate
+            c_dur = max(c.end_sec - c.start_sec, 1e-6)
+            overlaps = False
+            for kept in selected:
+                k = kept.candidate
+                k_dur = max(k.end_sec - k.start_sec, 1e-6)
+                inter = max(0.0, min(c.end_sec, k.end_sec) - max(c.start_sec, k.start_sec))
+                if inter <= 0.0:
+                    continue
+                union = c_dur + k_dur - inter
+                iou = inter / max(union, 1e-6)
+                containment = inter / min(c_dur, k_dur)
+                if iou >= max_iou or containment >= max_containment:
+                    overlaps = True
+                    break
+            if not overlaps:
+                selected.append(item)
+                if len(selected) >= limit:
+                    break
+        return selected
+
     def rank_candidates(self, candidates: list[ClipCandidate]) -> RunMetrics:
         run_id = uuid.uuid4().hex[:12]
         mode = self.policy.mode
@@ -138,7 +185,7 @@ class HybridClipRouter:
                 total_cost_usd=round(cost, 6),
                 cache_hits=hits,
                 fallback_events=fb,
-                top_clips=ranked[:5],
+                top_clips=self._select_diverse_top_clips(ranked, limit=5),
             )
 
         if mode == "cloud-only":
@@ -163,7 +210,7 @@ class HybridClipRouter:
                 total_cost_usd=round(cost, 6),
                 cache_hits=hits,
                 fallback_events=fb,
-                top_clips=ranked[:5],
+                top_clips=self._select_diverse_top_clips(ranked, limit=5),
             )
 
         # Hybrid: Stage 1 local filter drops bottom ~70%, Stage 2 cloud re-ranks top survivors
@@ -175,7 +222,7 @@ class HybridClipRouter:
             self.policy.max_cloud_candidates,
             max(1, math.ceil(len(s1_ranked) * self.policy.stage1_keep_ratio)),
         )
-        survivors = [item.candidate for item in s1_ranked[:keep_n]]
+        survivors = [item.candidate for item in self._select_diverse_top_clips(s1_ranked, limit=keep_n)]
 
         s2_scored, p2, c2, lat2, cost2, hits2, fb2 = self._score_batch(
             survivors,
@@ -198,5 +245,5 @@ class HybridClipRouter:
             total_cost_usd=round(cost1 + cost2, 6),
             cache_hits=hits1 + hits2,
             fallback_events=fb1 + fb2,
-            top_clips=s2_ranked[:5],
+            top_clips=self._select_diverse_top_clips(s2_ranked, limit=5),
         )

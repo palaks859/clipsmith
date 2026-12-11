@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 from datetime import UTC
 from pathlib import Path
@@ -109,7 +109,7 @@ def _resolve_completer(model: str, allow_fallback: bool) -> tuple[TextCompleter,
                 "messages": [{"role": "user", "content": "ping"}],
                 "options": {"num_predict": 1},
             },
-            timeout=5.0,
+            timeout=20.0,
         )
         if probe.status_code == 200:
             return OllamaCompleter(model=model), f"ollama/{model}"
@@ -170,7 +170,7 @@ def baseline(
     }
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    table = Table(title=f"Top 5 Baseline Clips — {source_id} ({active_model})")
+    table = Table(title=f"Top 5 Baseline Clips â€” {source_id} ({active_model})")
     table.add_column("Rank", justify="right")
     table.add_column("Window (s)")
     table.add_column("Score", justify="right")
@@ -182,7 +182,7 @@ def baseline(
         preview = (c.text[:75] + "...") if len(c.text) > 75 else c.text
         table.add_row(
             str(idx),
-            f"{c.start_sec:.1f}–{c.end_sec:.1f} ({c.duration_sec:.0f}s)",
+            f"{c.start_sec:.1f}â€“{c.end_sec:.1f} ({c.duration_sec:.0f}s)",
             f"{item.overall_score:.2f}",
             preview,
             item.score.rationale,
@@ -225,7 +225,7 @@ def _build_providers(
                 "messages": [{"role": "user", "content": "ping"}],
                 "options": {"num_predict": 1},
             },
-            timeout=5.0,
+            timeout=20.0,
         )
         if probe.status_code != 200:
             raise RuntimeError(f"Ollama returned status {probe.status_code}")
@@ -273,10 +273,10 @@ def route_compare(
     )
     candidates = generate_candidates(transcript)[:max_candidates]
     local_prov, cloud_prov = _build_providers(
-        local_model="llama3.2", cloud_model="gpt-4o-mini", simulate=simulate
+        local_model="llama3.2:1b", cloud_model="gpt-4o-mini", simulate=simulate
     )
 
-    table = Table(title=f"Phase 3 Routing Comparison — {source_id} ({len(candidates)} candidates)")
+    table = Table(title=f"Phase 3 Routing Comparison â€” {source_id} ({len(candidates)} candidates)")
     table.add_column("Mode")
     table.add_column("Stage 1 Calls", justify="right")
     table.add_column("Stage 2 Calls", justify="right")
@@ -343,7 +343,7 @@ def generate_pack(
     )
     candidates = generate_candidates(transcript)[:20]
     local_prov, cloud_prov = _build_providers(
-        local_model="llama3.2", cloud_model="gpt-4o-mini", simulate=simulate
+        local_model="llama3.2:1b", cloud_model="gpt-4o-mini", simulate=simulate
     )
     store = TelemetryStore(db_path=Path("data/clipsmith.db"))
     client = UnifiedLLMClient(store=store, use_cache=True)
@@ -376,7 +376,7 @@ def generate_pack(
 
     out_path = export_verified_pack(transcript, packages, out_root=export_dir)
 
-    table = Table(title=f"Phase 4 Verified Clip Export Pack — {source_id}")
+    table = Table(title=f"Phase 4 Verified Clip Export Pack â€” {source_id}")
     table.add_column("Rank", justify="right")
     table.add_column("Window (s)")
     table.add_column("Score", justify="right")
@@ -388,7 +388,7 @@ def generate_pack(
         c = pkg.scored_clip.candidate
         table.add_row(
             str(pkg.rank),
-            f"{c.start_sec:.1f}–{c.end_sec:.1f}",
+            f"{c.start_sec:.1f}â€“{c.end_sec:.1f}",
             f"{pkg.scored_clip.overall_score:.2f}",
             pkg.verification_status,
             str(pkg.revision_rounds_used),
@@ -414,7 +414,7 @@ def generate_pack(
     with sqlite3.connect("data/clipsmith.db") as conn:
         conn.row_factory = sqlite3.Row
         rows = conn.execute(
-            "SELECT * FROM llm_calls WHERE run_id = ? ORDER BY id ASC", (metrics.run_id,)
+            "SELECT * FROM model_calls WHERE run_id = ? ORDER BY id ASC", (metrics.run_id,)
         ).fetchall()
         (run_bundle_dir / "model_calls.json").write_text(
             json.dumps([dict(r) for r in rows], indent=2), encoding="utf-8"
@@ -425,6 +425,20 @@ def generate_pack(
         meta_file = Path("data/raw_transcripts") / f"{source_id}.meta.json"
         if meta_file.exists():
             source_url = json.loads(meta_file.read_text(encoding="utf-8")).get("url")
+    if not source_url:
+        sources_file = Path("data/sources.json")
+        if sources_file.exists():
+            sources_data = json.loads(sources_file.read_text(encoding="utf-8")).get("sources", [])
+            for item in sources_data:
+                if item.get("id") == source_id:
+                    source_url = item.get("url")
+                    break
+    if source_url:
+        st_path = run_bundle_dir / "source_and_transcript.json"
+        if st_path.exists():
+            st_data = json.loads(st_path.read_text(encoding="utf-8"))
+            st_data["source_url"] = source_url
+            st_path.write_text(json.dumps(st_data, indent=2), encoding="utf-8")
     if cut_clips and source_url:
         import imageio_ffmpeg  # type: ignore[import-untyped]
 
@@ -436,6 +450,8 @@ def generate_pack(
             subprocess.run(
                 [
                     "yt-dlp",
+                    "--ffmpeg-location",
+                    ffmpeg_exe,
                     "-f",
                     "bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a]/best[ext=mp4][height<=720]/best",
                     "--merge-output-format",
@@ -500,7 +516,7 @@ def eval_all(
     shutil.rmtree(out_dir / "sqlite_runs", ignore_errors=True)
     out_dir.mkdir(parents=True, exist_ok=True)
     local_prov, cloud_prov = _build_providers(
-        local_model="llama3.2", cloud_model="gpt-4o-mini", simulate=simulate
+        local_model="llama3.2:1b", cloud_model="gpt-4o-mini", simulate=simulate
     )
     report = run_corpus_benchmark(
         processed_dir=processed_dir,
@@ -544,3 +560,4 @@ def eval_all(
 
 if __name__ == "__main__":
     app()
+
