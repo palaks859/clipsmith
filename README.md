@@ -1,5 +1,8 @@
 # ClipSmith
 
+> **Benchmark Transparency Notice (Updated Dec 11, 2026):** All 15-source corpus numbers below (`66.3%` cost reduction, `58.2%` latency reduction, `100.0%` grounding) are **SIMULATED** (generated via deterministic offline simulators `ollama_sim` / `cloud_sim` for CI regression testing). **MEASURED** live inference runs (`ollama/llama3.2` + cloud APIs) are logged per-run under `runs/`.
+
+
 **ClipSmith** is a hybrid local-cloud AI pipeline that ingests long-form technical video transcripts, segments them by semantic topic drift, ranks highlight-worthy short clips using a two-stage local/cloud router, verifies social copy against source transcripts via a deterministic + LLM critic loop, and exports ready-to-publish JSON, Markdown, and `.srt` subtitle packs.
 
 ## Architecture
@@ -10,7 +13,7 @@
 - **Phase 4 (Grounded Copywriter + Critic Loop):** Generates 3 hooks, YouTube Shorts title, LinkedIn and X posts with verbatim quotes, verified by a deterministic + LLM critic auto-revision loop.
 - **Phase 5 (Eval Harness, Streamlit UI & CI):** Multi-source corpus evaluation (`eval-all`), interactive Streamlit studio, and GitHub Actions CI.
 
-## Multi-Source Benchmark (15 Real Video Transcripts, 204 Candidates)
+## Multi-Source Benchmark [SIMULATED] (15 Real Video Transcripts, 204 Candidates)
 
 | Routing Policy | Stage 1 (Local) | Stage 2 (Cloud) | Mean Top-1 Score | Top-3 Overlap vs. Cloud | Grounding Pass Rate |
 | :--- | ---: | ---: | ---: | ---: | ---: |

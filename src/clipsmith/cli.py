@@ -1,5 +1,6 @@
 import json
 import os
+from datetime import UTC
 from pathlib import Path
 from typing import Annotated
 
@@ -191,8 +192,30 @@ def baseline(
     console.print(f"[green]Saved baseline report to {report_path}[/green]")
 
 
-def _build_providers(local_model: str, cloud_model: str) -> tuple[LLMProvider, LLMProvider]:
-    local_prov: LLMProvider
+def _build_providers(
+    local_model: str, cloud_model: str, simulate: bool = False
+) -> tuple[LLMProvider, LLMProvider]:
+    if simulate:
+        console.print(
+            f"[bold yellow][MODE: SIMULATED][/bold yellow] Using offline simulators "
+            f"(ollama_sim/{local_model}, cloud_sim/{cloud_model})"
+        )
+        return (
+            SimulatedProvider(
+                provider_name="ollama_sim",
+                model_name=local_model,
+                pricing=ModelPricing(input_per_1m_usd=0.0, output_per_1m_usd=0.0),
+                simulated_latency_ms=14.0,
+            ),
+            SimulatedProvider(
+                provider_name="cloud_sim",
+                model_name=cloud_model,
+                pricing=ModelPricing(input_per_1m_usd=0.15, output_per_1m_usd=0.60),
+                simulated_latency_ms=165.0,
+                quality_boost=1,
+            ),
+        )
+
     try:
         probe = httpx.post(
             "http://localhost:11434/api/chat",
@@ -202,29 +225,28 @@ def _build_providers(local_model: str, cloud_model: str) -> tuple[LLMProvider, L
                 "messages": [{"role": "user", "content": "ping"}],
                 "options": {"num_predict": 1},
             },
-            timeout=4.0,
+            timeout=5.0,
         )
-        if probe.status_code == 200:
-            local_prov = OllamaProvider(model_name=local_model)
-        else:
-            raise RuntimeError("Ollama returned non-200")
-    except Exception:
-        local_prov = SimulatedProvider(
-            provider_name="ollama_sim",
-            model_name=local_model,
-            pricing=ModelPricing(input_per_1m_usd=0.0, output_per_1m_usd=0.0),
-            simulated_latency_ms=14.0,
-        )
+        if probe.status_code != 200:
+            raise RuntimeError(f"Ollama returned status {probe.status_code}")
+    except Exception as exc:
+        raise typer.BadParameter(
+            f"Live Ollama ({local_model}) is not responding on localhost:11434 ({exc}). "
+            "Start Ollama or pass --simulate explicitly."
+        ) from exc
 
+    local_prov: LLMProvider = OllamaProvider(model_name=local_model)
     if os.getenv("CLIPSMITH_CLOUD_API_KEY"):
         cloud_prov: LLMProvider = OpenAICompatibleCloudProvider(model_name=cloud_model)
+        console.print(
+            f"[bold green][MODE: LIVE][/bold green] Stage 1: ollama/{local_model} | "
+            f"Stage 2: cloud/{cloud_model}"
+        )
     else:
-        cloud_prov = SimulatedProvider(
-            provider_name="cloud_sim",
-            model_name=cloud_model,
-            pricing=ModelPricing(input_per_1m_usd=0.15, output_per_1m_usd=0.60),
-            simulated_latency_ms=165.0,
-            quality_boost=1,
+        cloud_prov = OllamaProvider(model_name=local_model)
+        console.print(
+            f"[bold green][MODE: LIVE (LOCAL-ONLY)][/bold green] Stage 1 & 2: ollama/{local_model} "
+            "(set CLIPSMITH_CLOUD_API_KEY for cloud Stage 2)"
         )
     return local_prov, cloud_prov
 
@@ -237,6 +259,9 @@ def route_compare(
     ),
     out_dir: Annotated[Path, typer.Option(help="Router reports dir")] = Path("data/router_reports"),
     max_candidates: Annotated[int, typer.Option(help="Max candidates to evaluate")] = 20,
+    simulate: Annotated[
+        bool, typer.Option("--simulate", help="Use offline simulators instead of live models")
+    ] = False,
 ) -> None:
     """Compare local-only, cloud-only, and two-stage hybrid routing with SQLite cost tracking."""
     transcript_path = processed_dir / f"{source_id}.json"
@@ -247,7 +272,9 @@ def route_compare(
         transcript_path.read_text(encoding="utf-8")
     )
     candidates = generate_candidates(transcript)[:max_candidates]
-    local_prov, cloud_prov = _build_providers(local_model="llama3.2", cloud_model="gpt-4o-mini")
+    local_prov, cloud_prov = _build_providers(
+        local_model="llama3.2", cloud_model="gpt-4o-mini", simulate=simulate
+    )
 
     table = Table(title=f"Phase 3 Routing Comparison — {source_id} ({len(candidates)} candidates)")
     table.add_column("Mode")
@@ -299,6 +326,12 @@ def generate_pack(
         "data/exports"
     ),
     top_k: Annotated[int, typer.Option(help="Number of top clips to export")] = 3,
+    simulate: Annotated[
+        bool, typer.Option("--simulate", help="Use offline simulators instead of live models")
+    ] = False,
+    cut_clips: Annotated[
+        bool, typer.Option("--cut-clips", help="Download source video and cut MP4 clips via ffmpeg")
+    ] = False,
 ) -> None:
     """Rank clips via hybrid router, generate grounded copy, and export SRT/MD/JSON."""
     transcript_path = processed_dir / f"{source_id}.json"
@@ -309,7 +342,9 @@ def generate_pack(
         transcript_path.read_text(encoding="utf-8")
     )
     candidates = generate_candidates(transcript)[:20]
-    local_prov, cloud_prov = _build_providers(local_model="llama3.2", cloud_model="gpt-4o-mini")
+    local_prov, cloud_prov = _build_providers(
+        local_model="llama3.2", cloud_model="gpt-4o-mini", simulate=simulate
+    )
     store = TelemetryStore(db_path=Path("data/clipsmith.db"))
     client = UnifiedLLMClient(store=store, use_cache=True)
 
@@ -322,12 +357,8 @@ def generate_pack(
     metrics = router.rank_candidates(candidates)
     selected = metrics.top_clips[:top_k]
 
-    writer_prov: LLMProvider = (
-        cloud_prov if os.getenv("CLIPSMITH_CLOUD_API_KEY") else GroundedCopySimulator()
-    )
-    critic_prov: LLMProvider = (
-        cloud_prov if os.getenv("CLIPSMITH_CLOUD_API_KEY") else GroundedCopySimulator()
-    )
+    writer_prov: LLMProvider = GroundedCopySimulator() if simulate else cloud_prov
+    critic_prov: LLMProvider = GroundedCopySimulator() if simulate else cloud_prov
 
     packages: list[VerifiedClipPackage] = []
     for idx, scored in enumerate(selected, start=1):
@@ -367,6 +398,89 @@ def generate_pack(
     console.print(table)
     console.print(f"[green]Exported JSON, Markdown, and SRT files to {out_path}[/green]")
 
+    import sqlite3
+    import subprocess
+    from datetime import datetime
+
+    stamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
+    run_bundle_dir = Path("runs") / f"{stamp}_{source_id}"
+    run_bundle_dir.mkdir(parents=True, exist_ok=True)
+    (run_bundle_dir / "source_and_transcript.json").write_text(
+        transcript.model_dump_json(indent=2), encoding="utf-8"
+    )
+    (run_bundle_dir / "picked_clips.json").write_text(
+        json.dumps([pkg.model_dump() for pkg in packages], indent=2), encoding="utf-8"
+    )
+    with sqlite3.connect("data/clipsmith.db") as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT * FROM llm_calls WHERE run_id = ? ORDER BY id ASC", (metrics.run_id,)
+        ).fetchall()
+        (run_bundle_dir / "model_calls.json").write_text(
+            json.dumps([dict(r) for r in rows], indent=2), encoding="utf-8"
+        )
+
+    source_url = getattr(transcript, "url", None) or getattr(transcript, "source_url", None)
+    if not source_url:
+        meta_file = Path("data/raw_transcripts") / f"{source_id}.meta.json"
+        if meta_file.exists():
+            source_url = json.loads(meta_file.read_text(encoding="utf-8")).get("url")
+    if cut_clips and source_url:
+        import imageio_ffmpeg  # type: ignore[import-untyped]
+
+        ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+        cache_video = Path("data/raw_videos") / f"{source_id}.mp4"
+        cache_video.parent.mkdir(parents=True, exist_ok=True)
+        if not cache_video.exists():
+            console.print(f"[cyan]Downloading source video for {source_id} via yt-dlp...[/cyan]")
+            subprocess.run(
+                [
+                    "yt-dlp",
+                    "-f",
+                    "bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a]/best[ext=mp4][height<=720]/best",
+                    "--merge-output-format",
+                    "mp4",
+                    "-o",
+                    str(cache_video),
+                    str(source_url),
+                ],
+                check=True,
+            )
+        clips_dir = run_bundle_dir / "clips"
+        clips_dir.mkdir(parents=True, exist_ok=True)
+        for pkg in packages:
+            c = pkg.scored_clip.candidate
+            clip_mp4 = clips_dir / f"clip_{pkg.rank:02d}_{c.start_sec:.1f}s_{c.end_sec:.1f}s.mp4"
+            subprocess.run(
+                [
+                    ffmpeg_exe,
+                    "-y",
+                    "-ss",
+                    f"{c.start_sec:.2f}",
+                    "-to",
+                    f"{c.end_sec:.2f}",
+                    "-i",
+                    str(cache_video),
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "fast",
+                    "-crf",
+                    "23",
+                    "-c:a",
+                    "aac",
+                    str(clip_mp4),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        console.print(f"[green]Cut {len(packages)} MP4 clips into {clips_dir}[/green]")
+
+    console.print(
+        f"[bold green]Saved complete per-run evidence bundle to {run_bundle_dir}[/bold green]"
+    )
+
 
 @app.command("eval-all")
 def eval_all(
@@ -376,13 +490,18 @@ def eval_all(
     out_dir: Annotated[Path, typer.Option(help="Evaluation reports dir")] = Path(
         "data/eval_reports"
     ),
+    simulate: Annotated[
+        bool, typer.Option("--simulate", help="Use offline simulators instead of live models")
+    ] = False,
 ) -> None:
     """Benchmark local-only, cloud-only, and hybrid routing across all processed transcripts."""
     import shutil
 
     shutil.rmtree(out_dir / "sqlite_runs", ignore_errors=True)
     out_dir.mkdir(parents=True, exist_ok=True)
-    local_prov, cloud_prov = _build_providers(local_model="llama3.2", cloud_model="gpt-4o-mini")
+    local_prov, cloud_prov = _build_providers(
+        local_model="llama3.2", cloud_model="gpt-4o-mini", simulate=simulate
+    )
     report = run_corpus_benchmark(
         processed_dir=processed_dir,
         local_provider=local_prov,
