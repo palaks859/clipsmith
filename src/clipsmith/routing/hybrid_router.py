@@ -65,7 +65,7 @@ class HybridClipRouter:
 
         effective_fallback = None if self.policy.strict else fallback_provider
         for cand in candidates:
-            active_provider = provider
+            active_provider: LLMProvider = provider
             active_stage = stage
             if (
                 effective_fallback is not None

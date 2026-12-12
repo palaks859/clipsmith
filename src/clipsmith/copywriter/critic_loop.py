@@ -13,11 +13,14 @@ COPYWRITER_SYSTEM_PROMPT = (
     "the provided transcript clip. Do NOT invent metrics, names, or claims not in the transcript. "
     "Never output placeholder text like '...' or template strings.\n"
     "Respond ONLY with a valid JSON object containing these exact keys:\n"
-    "- hook_variants: array of 3 distinct, punchy hook strings (each 15-90 chars) derived from the transcript\n"
+    "- hook_variants: array of 3 distinct, punchy hook strings (each 15-90 chars) "
+    "derived from the transcript\n"
     "- youtube_shorts_title: catchy title string (10-70 chars) grounded in the transcript\n"
-    "- linkedin_post: insightful 2-3 sentence summary string (50-400 chars) using only facts in the transcript\n"
+    "- linkedin_post: insightful 2-3 sentence summary string (50-400 chars) "
+    "using only facts in the transcript\n"
     "- x_post: concise post string (30-240 chars) grounded in the transcript\n"
-    "- supporting_quotes: array of 1-2 exact verbatim substrings copied word-for-word from the transcript"
+    "- supporting_quotes: array of 1-2 exact verbatim substrings "
+    "copied word-for-word from the transcript"
 )
 
 CRITIC_SYSTEM_PROMPT = (
