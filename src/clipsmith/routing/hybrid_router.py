@@ -224,7 +224,9 @@ class HybridClipRouter:
             self.policy.max_cloud_candidates,
             max(1, math.ceil(len(s1_ranked) * self.policy.stage1_keep_ratio)),
         )
-        survivors = [item.candidate for item in self._select_diverse_top_clips(s1_ranked, limit=keep_n)]
+        survivors = [
+            item.candidate for item in self._select_diverse_top_clips(s1_ranked, limit=keep_n)
+        ]
 
         s2_scored, p2, c2, lat2, cost2, hits2, fb2 = self._score_batch(
             survivors,

@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 from datetime import UTC
 from pathlib import Path
@@ -134,7 +134,9 @@ def baseline(
     ),
     model: Annotated[str, typer.Option(help="Ollama model name")] = "llama3.2:1b",
     max_candidates: Annotated[int, typer.Option(help="Max candidates to score")] = 25,
-    allow_fallback: Annotated[bool, typer.Option(help="Allow heuristic fallback if Ollama offline")] = False,
+    allow_fallback: Annotated[
+        bool, typer.Option(help="Allow heuristic fallback if Ollama offline")
+    ] = False,
 ) -> None:
     """Generate candidates, score with single model + Pydantic retries, and print top 5 clips."""
     transcript_path = processed_dir / f"{source_id}.json"
@@ -276,7 +278,9 @@ def route_compare(
         local_model="llama3.2:1b", cloud_model="gpt-4o-mini", simulate=simulate
     )
 
-    table = Table(title=f"Phase 3 Routing Comparison â€” {source_id} ({len(candidates)} candidates)")
+    table = Table(
+        title=f"Phase 3 Routing Comparison â€” {source_id} ({len(candidates)} candidates)"
+    )
     table.add_column("Mode")
     table.add_column("Stage 1 Calls", justify="right")
     table.add_column("Stage 2 Calls", justify="right")
@@ -568,4 +572,3 @@ def eval_all(
 
 if __name__ == "__main__":
     app()
-

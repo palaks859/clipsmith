@@ -67,10 +67,20 @@ def _best_verbatim_span(quote: str, transcript_text: str) -> str:
 def _clean_clauses(text: str) -> list[str]:
     """Split punctuated or unpunctuated auto-caption text into clean capitalized clauses."""
     clean = re.sub(r"\s+", " ", text).strip()
-    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+|\b(?:um|uh|so|and|but|now)\b\s+", clean, flags=re.IGNORECASE) if len(p.strip().split()) >= 5]
+    parts = [
+        p.strip()
+        for p in re.split(
+            r"(?<=[.!?])\s+|\b(?:um|uh|so|and|but|now)\b\s+", clean, flags=re.IGNORECASE
+        )
+        if len(p.strip().split()) >= 5
+    ]
     if not parts:
         words = clean.split()
-        parts = [" ".join(words[i : i + 14]) for i in range(0, min(len(words), 42), 14) if words[i : i + 14]]
+        parts = [
+            " ".join(words[i : i + 14])
+            for i in range(0, min(len(words), 42), 14)
+            if words[i : i + 14]
+        ]
     formatted = []
     for p in parts:
         p = p.strip(" ,;:-")
@@ -85,7 +95,31 @@ def _build_grounded_fallback_draft(transcript_text: str) -> ClipCopyDraft:
     c2 = clauses[1] if len(clauses) > 1 else c1
     c3 = clauses[2] if len(clauses) > 2 else c2
 
-    _DANGLING = {"a", "an", "the", "and", "or", "but", "if", "of", "to", "in", "on", "for", "with", "is", "are", "was", "were", "that", "which", "who", "as", "by", "at"}
+    _DANGLING = {
+        "a",
+        "an",
+        "the",
+        "and",
+        "or",
+        "but",
+        "if",
+        "of",
+        "to",
+        "in",
+        "on",
+        "for",
+        "with",
+        "is",
+        "are",
+        "was",
+        "were",
+        "that",
+        "which",
+        "who",
+        "as",
+        "by",
+        "at",
+    }
 
     def _trim_words(s: str, max_chars: int) -> str:
         cut = s if len(s) <= max_chars else s[:max_chars].rsplit(" ", 1)[0]
