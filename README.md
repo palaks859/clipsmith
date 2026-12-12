@@ -1,6 +1,6 @@
 # ClipSmith
 
-> **Measured vs. Simulated Transparency:** All multi-source corpus numbers in the `[SIMULATED]` section below (`66.3%` cost reduction, `58.2%` latency reduction, `100.0%` grounding) were generated via deterministic offline simulators (`ollama_sim` / `cloud_sim`) for CI regression testing. Real live inference results (`ollama/llama3.2:1b`) are documented in [`docs/real_run_src_01.md`](docs/real_run_src_01.md) and logged per-run under `runs/`.
+> **Measured vs. Simulated Transparency:** All multi-source corpus numbers in the `[SIMULATED]` section below (`66.3%` cost reduction, `58.2%` latency reduction, `100.0%` grounding) were generated via deterministic offline simulators (`ollama_sim` / `cloud_sim`) for CI regression testing. Real live inference results (`ollama/llama3.2:1b`) are documented in [`docs/real_run_src_01.md`](docs/real_run_src_01.md) | [Measured 14-Source Live & Human-IoU Benchmark](docs/live_corpus_benchmark.md) and logged per-run under `runs/`.
 
 **ClipSmith** is a hybrid local-cloud AI pipeline that ingests long-form technical video transcripts, segments them by semantic topic drift, ranks highlight-worthy short clips using a two-stage local/cloud router, verifies social copy against source transcripts via a deterministic + LLM critic loop, and exports ready-to-publish JSON, Markdown, `.srt` subtitles, and cut `.mp4` clips.
 

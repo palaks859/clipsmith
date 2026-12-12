@@ -1,0 +1,27 @@
+{
+  "src_01": [
+    {"start_sec": 0.1, "end_sec": 49.0, "note": "Why 91 looks prime hook and primality testing"},
+    {"start_sec": 49.0, "end_sec": 114.9, "note": "Computational asymmetry of verifying vs factoring primes"},
+    {"start_sec": 261.3, "end_sec": 310.3, "note": "600-digit RSA modulus challenge and funded PhD hook"}
+  ],
+  "src_04": [
+    {"start_sec": 71.6, "end_sec": 124.2, "note": "Why Diffie-Hellman creates a shared secret without sending a key"},
+    {"start_sec": 229.3, "end_sec": 285.1, "note": "Color-mixing one-way function analogy"},
+    {"start_sec": 405.0, "end_sec": 465.7, "note": "How Alice and Bob arrive at the identical shared secret"}
+  ],
+  "src_08": [
+    {"start_sec": 4.2, "end_sec": 66.2, "note": "Handwritten digit 3 hook: trivial for brains, hard to code"},
+    {"start_sec": 163.4, "end_sec": 221.9, "note": "What a neuron actually is: activations from 0 to 1"},
+    {"start_sec": 738.3, "end_sec": 795.0, "note": "13,000 weights and biases: what learning actually tunes"}
+  ],
+  "src_11": [
+    {"start_sec": 100.0, "end_sec": 156.8, "note": "How unescaped PHP queries break on a single quote"},
+    {"start_sec": 315.6, "end_sec": 366.0, "note": "Using semicolon comment injection to dump all shop products"},
+    {"start_sec": 645.7, "end_sec": 708.5, "note": "UNION SELECT against information_schema.tables"}
+  ],
+  "src_14": [
+    {"start_sec": 0.0, "end_sec": 37.3, "note": "Why 0.1 + 0.2 outputs 0.300000000...1 in code"},
+    {"start_sec": 221.4, "end_sec": 279.3, "note": "Why binary cannot represent 0.1 without 23-bit truncation"},
+    {"start_sec": 459.4, "end_sec": 504.0, "note": "Why floats break currency and storing cents as integers fixes it"}
+  ]
+}
