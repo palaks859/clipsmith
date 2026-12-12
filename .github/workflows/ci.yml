@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: uv sync --frozen || uv pip install --system -e ".[dev]"
+        run: uv pip install --system -e ".[dev]"
       - name: Lint with Ruff
         run: ruff check .
       - name: Check formatting with Ruff
