@@ -15,6 +15,7 @@ class RoutingPolicy(BaseModel):
     max_cloud_candidates: int = Field(default=8, ge=1)
     max_run_budget_usd: float = Field(default=0.05, ge=0.0)
     min_confidence_spread: float = Field(default=0.05, ge=0.0)
+    strict: bool = Field(default=True)
 
 
 class RunMetrics(BaseModel):
@@ -62,12 +63,13 @@ class HybridClipRouter:
         cache_hits = 0
         fallbacks = 0
 
+        effective_fallback = None if self.policy.strict else fallback_provider
         for cand in candidates:
             active_provider = provider
             active_stage = stage
             if (
-                fallback_provider is not None
-                and provider.provider_name != fallback_provider.provider_name
+                effective_fallback is not None
+                and provider.provider_name != effective_fallback.provider_name
                 and cost >= budget_remaining_usd
             ):
                 active_provider = fallback_provider
@@ -85,11 +87,11 @@ class HybridClipRouter:
                     stage=active_stage,
                 )
             except Exception:
-                if fallback_provider is None:
+                if effective_fallback is None:
                     raise
                 fallbacks += 1
                 rubric, resp, retries = self.client.complete_structured(
-                    provider=fallback_provider,
+                    provider=effective_fallback,
                     schema=ClipRubricScore,
                     system_prompt=RUBRIC_SYSTEM_PROMPT,
                     user_prompt=user_prompt,

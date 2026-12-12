@@ -132,9 +132,9 @@ def baseline(
     out_dir: Annotated[Path, typer.Option(help="Baseline results dir")] = Path(
         "data/baseline_results"
     ),
-    model: Annotated[str, typer.Option(help="Ollama model name")] = "llama3.2",
+    model: Annotated[str, typer.Option(help="Ollama model name")] = "llama3.2:1b",
     max_candidates: Annotated[int, typer.Option(help="Max candidates to score")] = 25,
-    allow_fallback: Annotated[bool, typer.Option(help="Fallback if Ollama offline")] = True,
+    allow_fallback: Annotated[bool, typer.Option(help="Allow heuristic fallback if Ollama offline")] = False,
 ) -> None:
     """Generate candidates, score with single model + Pydantic retries, and print top 5 clips."""
     transcript_path = processed_dir / f"{source_id}.json"
@@ -348,11 +348,19 @@ def generate_pack(
     store = TelemetryStore(db_path=Path("data/clipsmith.db"))
     client = UnifiedLLMClient(store=store, use_cache=True)
 
+    effective_mode = (
+        "hybrid" if (simulate or os.getenv("CLIPSMITH_CLOUD_API_KEY")) else "local-only"
+    )
     router = HybridClipRouter(
         local_provider=local_prov,
         cloud_provider=cloud_prov,
         client=client,
-        policy=RoutingPolicy(mode="hybrid", stage1_keep_ratio=0.30, max_run_budget_usd=0.25),
+        policy=RoutingPolicy(
+            mode=effective_mode,
+            stage1_keep_ratio=0.30,
+            max_run_budget_usd=0.25,
+            strict=not simulate,
+        ),
     )
     metrics = router.rank_candidates(candidates)
     selected = metrics.top_clips[:top_k]
