@@ -452,7 +452,7 @@ def generate_pack(
             st_data["source_url"] = source_url
             st_path.write_text(json.dumps(st_data, indent=2), encoding="utf-8")
     if cut_clips and source_url:
-        import imageio_ffmpeg  # type: ignore[import-untyped]
+        import imageio_ffmpeg
 
         ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
         cache_video = Path("data/raw_videos") / f"{source_id}.mp4"

@@ -55,5 +55,5 @@ strict = true
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["sentence_transformers.*", "faster_whisper.*", "yt_dlp.*"]
+module = ["sentence_transformers.*", "faster_whisper.*", "yt_dlp.*", "imageio_ffmpeg.*"]
 ignore_missing_imports = true
