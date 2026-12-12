@@ -65,7 +65,7 @@ class HybridClipRouter:
 
         effective_fallback = None if self.policy.strict else fallback_provider
         for cand in candidates:
-            active_provider: LLMProvider = provider
+            active_provider: LLMProvider | None = provider
             active_stage = stage
             if (
                 effective_fallback is not None
@@ -76,6 +76,7 @@ class HybridClipRouter:
                 active_stage = f"{stage}_budget_fallback"
                 fallbacks += 1
 
+            assert active_provider is not None
             user_prompt = f"DURATION: {cand.duration_sec:.1f}s\nTRANSCRIPT:\n{cand.text}"
             try:
                 rubric, resp, retries = self.client.complete_structured(
