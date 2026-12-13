@@ -13,6 +13,7 @@ T = TypeVar("T", bound=BaseModel)
 
 def _validate_with_clamp(schema: type[T], raw_text: str) -> T:
     import json as _json
+
     obj = _json.loads(_extract_json_blob(raw_text))
     if isinstance(obj, dict):
         for fn, fi in schema.model_fields.items():
