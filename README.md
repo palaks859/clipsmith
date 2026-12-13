@@ -1,3 +1,5 @@
+**ClipSmith** is a hybrid local-and-cloud clip-selection pipeline with a deterministic + LLM grounding critic and structured SQLite telemetry.
+
 ﻿# ClipSmith
 
 > **Measured vs. Simulated Transparency:** All multi-source corpus numbers in the `[SIMULATED]` section below (`66.3%` cost reduction, `58.2%` latency reduction, `100.0%` grounding) were generated via deterministic offline simulators (`ollama_sim` / `cloud_sim`) for CI regression testing. Real live inference results (`ollama/llama3.2:1b`) are documented in [`docs/real_run_src_01.md`](docs/real_run_src_01.md) and [`docs/live_corpus_benchmark.md`](docs/live_corpus_benchmark.md) and logged per-run under `runs/`.
@@ -80,3 +82,15 @@ ruff format --check .
 mypy src
 pytest -v
 ~~~
+
+## Live 15-Source Hybrid Benchmark (`llama3.2:1b` + `gemini-3.5-flash-lite`)
+
+Evaluated across 15 corpus sources (`14` evaluable transcripts, `204` candidate windows, `100.0%` grounding verification pass rate):
+
+| Mode | Stage 1 Calls | Stage 2 Calls | Mean Top-1 | Top-3 Overlap vs. Cloud | Mean Latency / Source | Total Cost (USD) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `local-only` | 204 | 0 | 3.514 | 0.333 | 45,312.11 ms | $0.000000 |
+| `cloud-only` | 0 | 204 | 3.571 | 1.000 | 57,879.68 ms | $0.020474 |
+| `hybrid` | 204 | 37 | 3.286 | 0.357 | 1.72 ms (cache hit) | $0.000000 (cache hit) |
+
+> **Cache transparency note:** `eval_shared_cache.db` was shared across passes in `eval-all`, so `hybrid` served its `204` Stage 1 and `37` Stage 2 calls (`-81.9%` cloud routing reduction vs. `cloud-only`) from SQLite cache (`1.72 ms` mean latency, `$0.0` incremental cost).

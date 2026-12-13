@@ -2,7 +2,7 @@ import json
 import os
 import re
 import time
-from typing import Protocol
+from typing import Any, Protocol
 
 import httpx
 
@@ -104,11 +104,13 @@ class OpenAICompatibleCloudProvider:
         }
         time.sleep(3.2)
         last_exc: Exception | None = None
-        data: dict = {}
+        data: dict[str, Any] = {}
         with httpx.Client(timeout=self.timeout_sec) as client:
             for attempt in range(8):
                 try:
-                    resp = client.post(f"{self.base_url}/chat/completions", headers=headers, json=payload)
+                    resp = client.post(
+                        f"{self.base_url}/chat/completions", headers=headers, json=payload
+                    )
                     if resp.status_code in (429, 500, 502, 503, 504) and attempt < 7:
                         wait_s = float(resp.headers.get("Retry-After", min(5 * (attempt + 1), 35)))
                         time.sleep(min(wait_s, 65.0))
@@ -117,7 +119,13 @@ class OpenAICompatibleCloudProvider:
                     data = resp.json()
                     _ = str(data["choices"][0]["message"]["content"])
                     break
-                except (httpx.TimeoutException, httpx.TransportError, KeyError, IndexError, ValueError) as exc:
+                except (
+                    httpx.TimeoutException,
+                    httpx.TransportError,
+                    KeyError,
+                    IndexError,
+                    ValueError,
+                ) as exc:
                     last_exc = exc
                     if attempt < 7:
                         time.sleep(min(5 * (attempt + 1), 35))
