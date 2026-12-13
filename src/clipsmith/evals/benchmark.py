@@ -168,16 +168,21 @@ def run_corpus_benchmark(
 def save_benchmark_markdown(report: FullBenchmarkReport, out_path: Path) -> None:
     lat_pct = report.latency_reduction_hybrid_vs_cloud_pct
     cost_pct = report.cost_savings_hybrid_vs_cloud_pct
-    evaluated_count = report.policies[0].sources_evaluated if report.policies else report.sources_count
+    evaluated_count = (
+        report.policies[0].sources_evaluated if report.policies else report.sources_count
+    )
     lines = [
         "### ClipSmith Multi-Source Evaluation Benchmark",
         "",
         f"- **Sources:** {report.sources_count} loaded, {evaluated_count} evaluated",
         f"- **Hybrid vs. Cloud-Only Estimated Cloud Spend Reduction:** {cost_pct:.1f}%",
-        f"- **Hybrid vs. Cloud-Only Wall-Clock Latency Reduction (incl. 3.2s pacing):** {lat_pct:.1f}%",
-        f"- **Grounding Verification Pass Rate (simulated critic, not live):** {report.grounding_verified_rate_pct:.1f}%",
+        f- **Hybrid vs. Cloud-Only Wall-Clock Latency Reduction f"- **Hybrid vs. Cloud-Only Wall-Clock Latency Reduction "
+        f"(incl. 3.2s pacing):** {lat_pct:.1f}%",
+        f"- **Grounding Verification Pass Rate "
+        f"(simulated critic, not live):** {report.grounding_verified_rate_pct:.1f}%",
         "",
-        "| Mode | Stage 1 | Stage 2 | Mean Top-1 | Top-3 Overlap | Mean Wall Latency (ms) | Est. Cost @ $0.15/$0.60 per 1M tok (USD) |",
+        "| Mode | Stage 1 | Stage 2 | Mean Top-1 | Top-3 Overlap "
+        "| Mean Wall Latency (ms) | Est. Cost @ $0.15/$0.60 per 1M tok (USD) |",
         "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for p in report.policies:
