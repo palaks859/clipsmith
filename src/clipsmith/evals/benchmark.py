@@ -55,7 +55,7 @@ def run_corpus_benchmark(
     total_checked_clips = 0
 
     for mode in ("local-only", "cloud-only", "hybrid"):
-        store = TelemetryStore(db_path=work_dir / "eval_shared_cache.db")
+        store = TelemetryStore(db_path=work_dir / f"eval_{mode.replace('-', '_')}.db")
         client = UnifiedLLMClient(store=store, use_cache=True)
         router = HybridClipRouter(
             local_provider=local_provider,
