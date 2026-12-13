@@ -176,13 +176,19 @@ def save_benchmark_markdown(report: FullBenchmarkReport, out_path: Path) -> None
         "",
         f"- **Sources:** {report.sources_count} loaded, {evaluated_count} evaluated",
         f"- **Hybrid vs. Cloud-Only Estimated Cloud Spend Reduction:** {cost_pct:.1f}%",
-        f- **Hybrid vs. Cloud-Only Wall-Clock Latency Reduction f"- **Hybrid vs. Cloud-Only Wall-Clock Latency Reduction "
-        f"(incl. 3.2s pacing):** {lat_pct:.1f}%",
-        f"- **Grounding Verification Pass Rate "
-        f"(simulated critic, not live):** {report.grounding_verified_rate_pct:.1f}%",
+        (
+            f"- **Hybrid vs. Cloud-Only Wall-Clock Latency Reduction "
+            f"(incl. 3.2s pacing):** {lat_pct:.1f}%"
+        ),
+        (
+            f"- **Grounding Verification Pass Rate "
+            f"(simulated critic, not live):** {report.grounding_verified_rate_pct:.1f}%"
+        ),
         "",
-        "| Mode | Stage 1 | Stage 2 | Mean Top-1 | Top-3 Overlap "
-        "| Mean Wall Latency (ms) | Est. Cost @ $0.15/$0.60 per 1M tok (USD) |",
+        (
+            "| Mode | Stage 1 | Stage 2 | Mean Top-1 | Top-3 Overlap "
+            "| Mean Wall Latency (ms) | Est. Cost @ $0.15/$0.60 per 1M tok (USD) |"
+        ),
         "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for p in report.policies:
