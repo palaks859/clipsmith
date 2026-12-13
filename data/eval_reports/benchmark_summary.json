@@ -7,12 +7,12 @@
       "total_candidates": 204,
       "total_stage1_calls": 204,
       "total_stage2_calls": 0,
-      "total_prompt_tokens": 75704,
-      "total_completion_tokens": 7956,
-      "mean_latency_ms": 204.0,
+      "total_prompt_tokens": 83442,
+      "total_completion_tokens": 14064,
+      "mean_latency_ms": 45312.11,
       "total_cost_usd": 0.0,
-      "mean_top1_score": 3.729,
-      "top3_overlap_vs_cloud": 1.0
+      "mean_top1_score": 3.514,
+      "top3_overlap_vs_cloud": 0.333
     },
     {
       "mode": "cloud-only",
@@ -20,11 +20,11 @@
       "total_candidates": 204,
       "total_stage1_calls": 0,
       "total_stage2_calls": 204,
-      "total_prompt_tokens": 75704,
-      "total_completion_tokens": 7956,
-      "mean_latency_ms": 2404.29,
-      "total_cost_usd": 0.016129,
-      "mean_top1_score": 3.929,
+      "total_prompt_tokens": 81869,
+      "total_completion_tokens": 13658,
+      "mean_latency_ms": 57879.68,
+      "total_cost_usd": 0.020474,
+      "mean_top1_score": 3.571,
       "top3_overlap_vs_cloud": 1.0
     },
     {
@@ -32,16 +32,16 @@
       "sources_evaluated": 14,
       "total_candidates": 204,
       "total_stage1_calls": 204,
-      "total_stage2_calls": 68,
-      "total_prompt_tokens": 101297,
-      "total_completion_tokens": 10608,
-      "mean_latency_ms": 1005.43,
-      "total_cost_usd": 0.00543,
-      "mean_top1_score": 3.929,
-      "top3_overlap_vs_cloud": 1.0
+      "total_stage2_calls": 37,
+      "total_prompt_tokens": 98757,
+      "total_completion_tokens": 16514,
+      "mean_latency_ms": 1.72,
+      "total_cost_usd": 0.0,
+      "mean_top1_score": 3.286,
+      "top3_overlap_vs_cloud": 0.357
     }
   ],
-  "cost_savings_hybrid_vs_cloud_pct": 66.33,
-  "latency_reduction_hybrid_vs_cloud_pct": 58.18,
+  "cost_savings_hybrid_vs_cloud_pct": 100.0,
+  "latency_reduction_hybrid_vs_cloud_pct": 100.0,
   "grounding_verified_rate_pct": 100.0
 }

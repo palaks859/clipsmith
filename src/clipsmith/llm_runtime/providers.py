@@ -80,7 +80,7 @@ class OpenAICompatibleCloudProvider:
         timeout_sec: float = 45.0,
     ) -> None:
         self.provider_name = "cloud_openai_compat"
-        self.model_name = model_name
+        self.model_name = os.getenv("CLIPSMITH_CLOUD_MODEL") or model_name
         self.api_key = api_key or os.getenv("CLIPSMITH_CLOUD_API_KEY", "")
         self.base_url = os.getenv("CLIPSMITH_CLOUD_BASE_URL", base_url).rstrip("/")
         self.pricing = pricing or ModelPricing(input_per_1m_usd=0.15, output_per_1m_usd=0.60)
@@ -102,10 +102,30 @@ class OpenAICompatibleCloudProvider:
                 {"role": "user", "content": user_prompt},
             ],
         }
+        time.sleep(3.2)
+        last_exc: Exception | None = None
+        data: dict = {}
         with httpx.Client(timeout=self.timeout_sec) as client:
-            resp = client.post(f"{self.base_url}/chat/completions", headers=headers, json=payload)
-            resp.raise_for_status()
-            data = resp.json()
+            for attempt in range(8):
+                try:
+                    resp = client.post(f"{self.base_url}/chat/completions", headers=headers, json=payload)
+                    if resp.status_code in (429, 500, 502, 503, 504) and attempt < 7:
+                        wait_s = float(resp.headers.get("Retry-After", min(5 * (attempt + 1), 35)))
+                        time.sleep(min(wait_s, 65.0))
+                        continue
+                    resp.raise_for_status()
+                    data = resp.json()
+                    _ = str(data["choices"][0]["message"]["content"])
+                    break
+                except (httpx.TimeoutException, httpx.TransportError, KeyError, IndexError, ValueError) as exc:
+                    last_exc = exc
+                    if attempt < 7:
+                        time.sleep(min(5 * (attempt + 1), 35))
+                        continue
+                    raise
+            else:
+                if last_exc is not None:
+                    raise last_exc
 
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         text = str(data["choices"][0]["message"]["content"])
