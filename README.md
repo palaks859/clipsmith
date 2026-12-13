@@ -1,6 +1,6 @@
-**ClipSmith** is a hybrid local-and-cloud clip-selection pipeline with a deterministic + LLM grounding critic and structured SQLite telemetry.
-
 # ClipSmith
+
+**ClipSmith** is a hybrid local-and-cloud clip-selection pipeline with a deterministic + LLM grounding critic and structured SQLite telemetry.
 
 > **Measured vs. Simulated Transparency:** All multi-source corpus numbers in the `[SIMULATED]` section below (`66.3%` cost reduction, `58.2%` latency reduction, `100.0%` grounding) were generated via deterministic offline simulators (`ollama_sim` / `cloud_sim`) for CI regression testing. Real live inference results (`ollama/llama3.2:1b`) are documented in [`docs/real_run_src_01.md`](docs/real_run_src_01.md) and [`docs/live_corpus_benchmark.md`](docs/live_corpus_benchmark.md) and logged per-run under `runs/`.
 >
@@ -83,37 +83,25 @@ mypy src
 pytest -v
 ~~~
 
-## Live 15-Source Hybrid Benchmark (`llama3.2:1b` + `gemini-3.5-flash-lite`)
-
-Evaluated across 15 corpus sources (`14` evaluable transcripts, `204` candidate windows, `100.0%` grounding verification pass rate):
-
-| Mode | Stage 1 Calls | Stage 2 Calls | Mean Top-1 | Top-3 Overlap vs. Cloud | Mean Latency / Source | Total Cost (USD) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `local-only` | 204 | 0 | 3.514 | 0.333 | 45,312.11 ms | $0.000000 |
-| `cloud-only` | 0 | 204 | 3.571 | 1.000 | 57,879.68 ms | $0.020474 |
-| `hybrid` | 204 | 37 | 3.286 | 0.357 | 1.72 ms (cache hit) | $0.000000 (cache hit) |
-
-> **Cache transparency note:** `eval_shared_cache.db` was shared across passes in `eval-all`, so `hybrid` served its `204` Stage 1 and `37` Stage 2 calls (`-81.9%` cloud routing reduction vs. `cloud-only`) from SQLite cache (`1.72 ms` mean latency, `$0.0` incremental cost).
-
 ## Live 14-Source Cold Hybrid Benchmark (`llama3.2:1b` + `gemini-3.5-flash-lite`)
 
-Quality against human picks is reported separately in the section below; the table below summarizes routing volume, overlap with `cloud-only`, measured end-to-end latency, and token-based cost across one cold run per mode on 15 corpus files (`14` evaluable sources with candidates, `204` candidate windows):
+Quality against human picks is reported separately in the section below; the table below summarizes routing volume, overlap with `cloud-only`, measured end-to-end wall latency, and estimated token cost across one cold run per mode on 15 corpus files (`15` loaded, `14` evaluable sources with candidates, `204` candidate windows):
 
-# ClipSmith Multi-Source Evaluation Benchmark
+### ClipSmith Multi-Source Evaluation Benchmark
 
-- **Sources Evaluated:** 15
-- **Hybrid vs. Cloud-Only Cost Savings:** 80.9%
-- **Hybrid vs. Cloud-Only Latency Reduction:** 23.1%
-- **Grounding Verification Pass Rate:** 100.0%
+- **Sources:** 15 loaded, 14 evaluated
+- **Hybrid vs. Cloud-Only Estimated Cloud Spend Reduction:** 80.9%
+- **Hybrid vs. Cloud-Only Wall-Clock Latency Reduction (incl. 3.2s pacing):** 23.1%
+- **Grounding Verification Pass Rate (simulated critic, not live):** 100.0%
 
-| Mode | Stage 1 | Stage 2 | Mean Top-1 | Top-3 Overlap | Latency (ms) | Cost (USD) |
+| Mode | Stage 1 | Stage 2 | Mean Top-1 | Top-3 Overlap | Mean Wall Latency (ms) | Est. Cost @ $0.15/$0.60 per 1M tok (USD) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | local-only | 204 | 0 | 3.57 | 0.38 | 46277.4 | $0.000000 |
 | cloud-only | 0 | 204 | 3.50 | 1.00 | 75691.7 | $0.020521 |
 | hybrid | 204 | 38 | 3.21 | 0.37 | 58179.9 | $0.003912 |
 
-- **Trade-off summary:** `hybrid` cut cloud calls by `81.4%` (`38` Stage 2 calls vs. `204` in `cloud-only`) and reduced cloud spend by `80.9%` on this run, but its Top-3 overlap with `cloud-only` is `0.37` (and `0.38` with `local-only`), so its picks diverge substantially from `cloud-only`. Treat `mean_top1_score` (`3.57` vs. `3.50` vs. `3.21`) as non-comparable across models/modes rather than a quality ranking.
-- **Methodology & caveats:** Each mode ran once cold on a separate empty SQLite database (`eval_local_only.db`, `eval_cloud_only.db`, `eval_hybrid.db`). Measured latency includes `3.2s` cloud pacing sleeps before requests (plus any retry backoffs), so fewer cloud calls in `hybrid` partly lowers wall-clock latency alongside compute time. Cost uses `OpenAICompatibleCloudProvider`'s default `ModelPricing` (`$0.15` / `$0.60` per 1M tokens) unless overridden. Grounding (`100.0%`) in `benchmark.py` currently runs via `GroundedCopySimulator` (simulated critic check), not live model calls.
+- **Trade-off summary:** `hybrid` cut Stage 2 cloud calls by `81.4%` (`38` Stage 2 calls vs. `204` in `cloud-only`) and reduced estimated cloud spend by `80.9%` on this run, but its Top-3 overlap with `cloud-only` is `0.37` (and `0.38` with `local-only`), so its picks diverge substantially from `cloud-only`. Treat `mean_top1_score` (`3.57` vs. `3.50` vs. `3.21`) as non-comparable across models/modes rather than a quality ranking.
+- **Methodology & caveats:** Each mode ran once cold on a separate empty SQLite database (`eval_local_only.db`, `eval_cloud_only.db`, `eval_hybrid.db`). Measured wall latency includes `3.2s` cloud pacing sleeps before requests (plus any retry backoffs), so fewer cloud calls in `hybrid` partly lowers wall-clock latency alongside compute time. Cost is estimated using `OpenAICompatibleCloudProvider`'s fallback `ModelPricing` (`$0.15` input / `$0.60` output per 1M tokens) applied to logged token counts (`82,256` prompt / `13,638` completion tokens in `cloud-only`; `98,906` prompt / `16,515` completion tokens across Stage 1 + Stage 2 in `hybrid`). Grounding (`100.0%`) in `benchmark.py` runs via `GroundedCopySimulator` (simulated critic check, not live model calls).
 
 ## Quality Against Human Picks (Precision@3) & Error Analysis
 
