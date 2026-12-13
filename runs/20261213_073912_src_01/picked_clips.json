@@ -1,0 +1,148 @@
+[
+  {
+    "rank": 1,
+    "scored_clip": {
+      "candidate": {
+        "candidate_id": "src_01_seg0_0_4",
+        "source_id": "src_01",
+        "segment_id": 0,
+        "start_sec": 0.08,
+        "end_sec": 48.998,
+        "duration_sec": 48.918,
+        "sentence_start_idx": 0,
+        "sentence_end_idx": 4,
+        "text": "tim welcome back to computer files slightly different circumstances we were doing mega fave numbers in the last one right that's right yes i was talking about my favorite number um which many people were disappointed i didn't know by heart um but it is still my favorite topic to talk about big numbers um in the video i mentioned uh prime numbers in particular and the big number i selected for that video was a prime number and i said i'll come back and talk about how they relate to computer science prime numbers in computer science are interesting for various reasons one of them is it's not always easy to find whether something is a prime number or not and if i give you a number not like 91 can you instantly tell whether it's a"
+      },
+      "score": {
+        "hook_strength": 4,
+        "self_contained": 3,
+        "insight_density": 2,
+        "emotional_pull": 1,
+        "clean_boundaries": 5,
+        "rationale": "The speaker starts with a clear topic (prime numbers in computer science) and provides some context before diving into the main point."
+      },
+      "overall_score": 3.0,
+      "model_name": "ollama/llama3.2:1b",
+      "latency_ms": 3072.39,
+      "retries_used": 0
+    },
+    "copy_draft": {
+      "hook_variants": [
+        "Prime Numbers: The Unsung Heroes of Computer Science",
+        "The Math Behind Mega Fave Numbers",
+        "Computer Science's Hidden Gems: Prime Numbers"
+      ],
+      "youtube_shorts_title": "Prime Numbers: A Game-Changer for Computer Scientists",
+      "linkedin_post": "In computer science, prime numbers play a crucial role in various applications. Here are some reasons why they're essential.",
+      "x_post": "Prime numbers have been a topic of interest in computer science for centuries. They're not always easy to find, but their significance cannot be overstated.",
+      "supporting_quotes": [
+        "is a prime number or not"
+      ]
+    },
+    "critic_verdict": {
+      "grounded": true,
+      "unsupported_claims": [],
+      "revision_instructions": ""
+    },
+    "revision_rounds_used": 1,
+    "verification_status": "verified"
+  },
+  {
+    "rank": 2,
+    "scored_clip": {
+      "candidate": {
+        "candidate_id": "src_01_seg0_5_9",
+        "source_id": "src_01",
+        "segment_id": 0,
+        "start_sec": 48.998,
+        "end_sec": 114.924,
+        "duration_sec": 65.926,
+        "sentence_start_idx": 5,
+        "sentence_end_idx": 9,
+        "text": "prime number or not um then again if i tell you that 7 times 13 is 91 you can quite quickly verify that that's right and therefore 91 is not a prime number um so there's various shortcuts that people found to quickly be able to determine whether something is a prime number but no one has found a shortcut to be able to find the actual prime factors so telling that 91 is not a prime number is fairly easy for a computer to do finding the number 7 and 13 is relatively difficult of course i say relatively here because for a computer it's peanuts to find seven and thirteen um so that makes it interesting for computer science um but what makes it even more interesting is its application its application is mostly in cryptography if i want to communicate in secret with you then i want to be able to do that so one example of where prime numbers are used in"
+      },
+      "score": {
+        "hook_strength": 4,
+        "self_contained": 3,
+        "insight_density": 2,
+        "emotional_pull": 1,
+        "clean_boundaries": 5,
+        "rationale": "The transcript starts with a clear statement about the topic and provides some context for why it's interesting to computer scientists."
+      },
+      "overall_score": 3.0,
+      "model_name": "ollama/llama3.2:1b",
+      "latency_ms": 3213.53,
+      "retries_used": 0
+    },
+    "copy_draft": {
+      "hook_variants": [
+        "Prime Numbers: The Secret Code",
+        "The Math Behind Encryption",
+        "Unlocking the Power of Prime Numbers"
+      ],
+      "youtube_shorts_title": "How Prime Numbers Are Used In Cryptography",
+      "linkedin_post": "In cryptography, prime numbers play a crucial role in secure communication. Here's why.",
+      "x_post": "Prime numbers are used to create unbreakable codes, but have you ever wondered how they're generated?",
+      "supporting_quotes": [
+        "is mostly in cryptography if i",
+        "prime number or not um then again"
+      ]
+    },
+    "critic_verdict": {
+      "grounded": true,
+      "unsupported_claims": [],
+      "revision_instructions": ""
+    },
+    "revision_rounds_used": 0,
+    "verification_status": "verified"
+  },
+  {
+    "rank": 3,
+    "scored_clip": {
+      "candidate": {
+        "candidate_id": "src_01_seg0_10_13",
+        "source_id": "src_01",
+        "segment_id": 0,
+        "start_sec": 114.924,
+        "end_sec": 162.04,
+        "duration_sec": 47.116,
+        "sentence_start_idx": 10,
+        "sentence_end_idx": 13,
+        "text": "cryptography is the diffie-hellman key exchange which is something that mike pound was spoke about about three years ago on this channel a very interesting video watch it but another important application that uses prime numbers is rsa which stands for revest shamir edelman the three developers of the algorithm and it's heavily based on prime numbers we see rsa everywhere don't we it's connecting to the internet we are almost always using rsa at some point is that would i be right in saying that exactly right yes thank you um so public key cryptography is the general class that rsa is in there was a video about this a long time ago by robert miles and he explains what public key crypto is but one"
+      },
+      "score": {
+        "hook_strength": 4,
+        "self_contained": 3,
+        "insight_density": 2,
+        "emotional_pull": 1,
+        "clean_boundaries": 5,
+        "rationale": "The transcript starts with a brief introduction to cryptography and RSA, followed by a clear statement of the connection between RSA and public key crypto."
+      },
+      "overall_score": 3.0,
+      "model_name": "ollama/llama3.2:1b",
+      "latency_ms": 3160.23,
+      "retries_used": 0
+    },
+    "copy_draft": {
+      "hook_variants": [
+        "Cryptography is the diffie-hellman key exchange which is something that mike pound",
+        "Why this matters: Another important application that uses prime numbers is rsa",
+        "Key takeaway: It's heavily based on prime numbers we see rsa everywhere don't we it's"
+      ],
+      "youtube_shorts_title": "Cryptography is the diffie-hellman key exchange which is something",
+      "linkedin_post": "Cryptography is the diffie-hellman key exchange which is something that mike pound was spoke about about three years ago on this channel a very interesting video watch it. Another important application that uses prime numbers is rsa which stands for revest shamir edelman the three developers of the algorithm.",
+      "x_post": "Cryptography is the diffie-hellman key exchange which is something that mike pound was spoke about about three years ago on this channel a very interesting video watch it. Another important application that uses prime numbers",
+      "supporting_quotes": [
+        "cryptography is the diffie-hellman key exchange which is something that mike pound was spoke about about three years ago on this channel a very interesting video watch it",
+        "another important application that uses prime numbers is rsa which stands for revest shamir edelman the three developers of the algorithm"
+      ]
+    },
+    "critic_verdict": {
+      "grounded": true,
+      "unsupported_claims": [],
+      "revision_instructions": ""
+    },
+    "revision_rounds_used": 0,
+    "verification_status": "verified"
+  }
+]

@@ -1,18 +1,32 @@
-# ClipSmith
+﻿# ClipSmith
 
-> **Measured vs. Simulated Transparency:** All multi-source corpus numbers in the `[SIMULATED]` section below (`66.3%` cost reduction, `58.2%` latency reduction, `100.0%` grounding) were generated via deterministic offline simulators (`ollama_sim` / `cloud_sim`) for CI regression testing. Real live inference results (`ollama/llama3.2:1b`) are documented in [`docs/real_run_src_01.md`](docs/real_run_src_01.md) | [Measured 14-Source Live & Human-IoU Benchmark](docs/live_corpus_benchmark.md) and logged per-run under `runs/`.
+> **Measured vs. Simulated Transparency:** All multi-source corpus numbers in the `[SIMULATED]` section below (`66.3%` cost reduction, `58.2%` latency reduction, `100.0%` grounding) were generated via deterministic offline simulators (`ollama_sim` / `cloud_sim`) for CI regression testing. Real live inference results (`ollama/llama3.2:1b`) are documented in [`docs/real_run_src_01.md`](docs/real_run_src_01.md) and [`docs/live_corpus_benchmark.md`](docs/live_corpus_benchmark.md) and logged per-run under `runs/`.
+>
+> **Source Corpus & License Note:** All 15 benchmark videos listed in [`data/sources.json`](data/sources.json) are publicly available educational and technical YouTube videos audited under the **Standard YouTube License** and used strictly for private research and local evaluation. Cut `.mp4` clips are generated locally and excluded from git.
 
 **ClipSmith** is a hybrid local-cloud AI pipeline that ingests long-form technical video transcripts, segments them by semantic topic drift, ranks highlight-worthy short clips using a two-stage local/cloud router, verifies social copy against source transcripts via a deterministic + LLM critic loop, and exports ready-to-publish JSON, Markdown, `.srt` subtitles, and cut `.mp4` clips.
 
-## Measured Live Run (`src_01` - `ollama/llama3.2:1b`, Local-Only)
+## Measured Live Run (`src_01` - `ollama/llama3.2:1b`, Clean-Cache Local-Only)
 
-Full report, telemetry breakdown, and honest failure analysis: **[`docs/real_run_src_01.md`](docs/real_run_src_01.md)**.
+Full report, telemetry breakdown (`runs/20261213_073912_src_01`, 27 cold calls, `0` cache hits, `85,787.2 ms`), and clip-by-clip failure analysis: **[`docs/real_run_src_01.md`](docs/real_run_src_01.md)**.
 
-| Rank | Window (s) | Score | Model | Status | Shorts Title |
-| :--- | :--- | ---: | :--- | :--- | :--- |
-| 1 | `0.1s - 49.0s` | `4.00` | `ollama/llama3.2:1b` | `verified` | How to Find if a Number is Prime or Not! |
-| 2 | `49.0s - 114.9s` | `4.00` | `ollama/llama3.2:1b` | `verified` | Unlocking the Secrets of Prime Numbers |
-| 3 | `114.9s - 162.0s` | `4.00` | `ollama/llama3.2:1b` | `verified` | Cryptography is the diffie-hellman key exchange |
+| Rank | Window (s) | Score | Model | Status | Revisions | Shorts Title |
+| :--- | :--- | ---: | :--- | :--- | ---: | :--- |
+| 1 | `0.1s - 49.0s` | `3.00` | `ollama/llama3.2:1b` | `verified` | 1 | Prime Numbers: A Game-Changer for Computer Scientists |
+| 2 | `49.0s - 114.9s` | `3.00` | `ollama/llama3.2:1b` | `verified` | 0 | How Prime Numbers Are Used In Cryptography |
+| 3 | `114.9s - 162.0s` | `3.00` | `ollama/llama3.2:1b` | `verified` | 0 | Cryptography is the diffie-hellman key exchange which i |
+
+## Number Provenance & Regeneration Audit
+
+Every metric published in this repository traces to a single regenerating command:
+
+| Metric / Claim | Value | Mode & Model | Source File | Regenerating Command |
+| :--- | :--- | :--- | :--- | :--- |
+| Clean-cache `src_01` calls & latency | `27` calls (`0` cache hits), `85,787.2 ms`, `$0.000000` | Live (`ollama/llama3.2:1b`, `strict=True`) | `runs/20261213_073912_src_01/model_calls.json` | `clipsmith generate-pack --source-id src_01 --cut-clips` (after backing up `data/clipsmith.db`) |
+| 14-source live corpus calls & latency | `261` calls, `3,193.4 ms` mean latency, `$0.000000` | Live (`ollama/llama3.2:1b`, `strict=True`) | `docs/live_corpus_benchmark.md` (`live_corpus_benchmark.db`) | `python scripts/generate_live_benchmark.py` |
+| Live Top-3 deterministic grounding rate | `34 / 34` (`100.0%`) | Live (`ollama/llama3.2:1b`, `strict=True`) | `docs/live_corpus_benchmark.md` | `python scripts/generate_live_benchmark.py` |
+| Human-aligned Precision@3 (`IoU >= 0.50`) | `5 / 14` (`35.7%`) across 5 sources (15 gold windows) | Live (`ollama/llama3.2:1b`, `strict=True`) | `docs/live_corpus_benchmark.md` & `data/human_picks.json` | `python scripts/generate_live_benchmark.py` |
+| Multi-source cost & latency reduction | `66.3%` cost reduction, `58.2%` latency reduction | `[SIMULATED]` (`ollama_sim` + `cloud_sim`) | `data/eval_reports/benchmark_report.md` | `clipsmith eval-all --simulate` |
 
 ## Architecture
 
@@ -30,11 +44,11 @@ Full report, telemetry breakdown, and honest failure analysis: **[`docs/real_run
 | `cloud-only` | 0 | 204 | 3.93 / 5.00 | 1.00 | - |
 | `hybrid` (Stage 1 30% gate) | 204 | 68 | 3.93 / 5.00 | 1.00 | **100.0%** |
 
-*Simulated CI baseline (`ollama_sim` + `cloud_sim`):* routing the top 30% of Stage 1 candidates cuts Stage 2 calls by **66.7%** (68 vs. 204), simulated API cost by **66.3%** ($0.005430 vs. $0.016129), and simulated latency by **58.2%** (1005.4 ms vs. 2404.3 ms). Live multi-source corpus benchmarks are tracked separately.
+*Simulated CI baseline (`ollama_sim` + `cloud_sim`):* routing the top 30% of Stage 1 candidates cuts Stage 2 calls by **66.7%** (68 vs. 204), simulated API cost by **66.3%** (\$0.005430 vs. \$0.016129), and simulated latency by **58.2%** (1005.4 ms vs. 2404.3 ms). Live multi-source corpus results are tracked in [`docs/live_corpus_benchmark.md`](docs/live_corpus_benchmark.md).
 
 ## Quickstart (Windows PowerShell)
 
-```powershell
+~~~powershell
 uv venv --python 3.12
 .venv\Scripts\Activate.ps1
 uv pip install -e ".[dev]"
@@ -45,11 +59,14 @@ ollama pull llama3.2:1b
 clipsmith ingest-all
 clipsmith generate-pack --source-id src_01 --cut-clips
 
+# Regenerate 14-source live corpus & human-IoU benchmark
+python scripts/generate_live_benchmark.py
+
 # Offline CI / deterministic simulation mode
 clipsmith route-compare --source-id src_08 --simulate
 clipsmith generate-pack --source-id src_08 --simulate
 clipsmith eval-all --simulate
-```
+~~~
 
 ## Optional Cloud Stage 2 Provider
 
@@ -57,9 +74,9 @@ Set `CLIPSMITH_CLOUD_API_KEY` (and optional `CLIPSMITH_CLOUD_BASE_URL`) to route
 
 ## Quality & CI Checks
 
-```powershell
+~~~powershell
 ruff check .
 ruff format --check .
 mypy src
 pytest -v
-```
+~~~
